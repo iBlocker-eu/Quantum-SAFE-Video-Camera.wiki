@@ -13,6 +13,10 @@ cpan -i Device::Modem
 
 cpan -i Device::SerialPort
 
+rc-service apache2 start
+
+rc-update add apache2 
+
 iBlocker *html and *cgi scripts copied to Alpine Linux, and LTE modem attached via USB cable.
 
 
