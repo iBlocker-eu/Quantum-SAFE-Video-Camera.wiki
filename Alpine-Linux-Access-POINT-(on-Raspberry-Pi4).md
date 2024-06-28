@@ -36,7 +36,7 @@ Would you like to use it? sys  - Disk is erased and file system created
 ## ACCESS POINT
 
 
-### 1. Configure NW interfaces:
+### Configure NW interfaces:
 
 **cat /etc/network/interfaces**
 
