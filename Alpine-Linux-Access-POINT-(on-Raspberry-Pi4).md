@@ -73,9 +73,9 @@ iface wlan0 inet6 static
 
 ### DNS - OPTIONAL
 
-search dd-nnsnn.org   - Replace it with your DNS Server
+search yourdomain.xyz 
 
-nameserver 85.a.b.c
+nameserver x.a.b.c
 
 Uncomment  below line 
 
@@ -102,9 +102,9 @@ edit /etc/dhcp/dhcpd.conf   - **content is below**
 
 **/etc/dhcp/dhcpd.conf** should contain below lines:
 
-option domain-name "d-ns.org";
+option domain-name "yourdpmain.xyz";
 
-option domain-name-servers www.d-ns.org;
+option domain-name-servers yourserver.xyz;
 
 
 default-lease-time 600;
@@ -123,7 +123,7 @@ subnet 172.25.1.0 netmask 255.255.255.0 {
 
   range 172.25.1.10 172.25.1.200;
 
- option domain-name-servers www.d-ns.org; 
+ option domain-name-servers yourserver.xyz; 
 
   option routers 172.25.1.1;
 
