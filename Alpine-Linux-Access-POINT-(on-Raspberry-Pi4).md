@@ -18,7 +18,9 @@ Then copy untarred .gz to /tmp/fat32 and umount /tmp/32
 - select openssh as ssh server
 
 
+
 ### DISK & install
+
 
 Try boot media /media/mmcblk0p1?  yes
 
@@ -31,38 +33,42 @@ Which disks would you like to use? mmcblk0
 Would you like to use it? sys  - Disk is erased and file system created
 
 
+## ACCESS POINT
 
-## ## ACCESS POINT
 
-1.Configure interfaces:
+### 1. Configure NW interfaces:
 
- cat /etc/network/interfaces 
+**cat /etc/network/interfaces**
 
 auto lo
+
 iface lo inet loopback
 
+
 auto eth0
+
 iface eth0 inet dhcp
+
 iface eth0 inet6 dhcp
+
 echo 2 > /proc/sys/net/ipv6/conf/eth0/accept_ra 
 
+
 auto wlan0
+
 iface wlan0 inet static
+
 	address 172.25.1.1/24
+
 iface wlan0 inet6 static
+
         address fdda:8765:4321:fdda::1
+
         netmask 64
 
 
-cat /etc/hosts  - de verificat daca trebuie
-127.0.0.1	alpine.fritz.box alpine localhost.localdomain localhost
-::1		localhost localhost.localdomain
-:1             localhost ipv6-localhost ipv6-loopback
-fe00::0         ipv6-localnet
-ff00::0         ipv6-mcastprefix
-ff02::1         ipv6-allnodes
-ff02::2         ipv6-allrouters
-ff02::3         ipv6-allhosts
+
+
 --------------------------------------------------------------------------
 
 DNS - OPTIONAL:
