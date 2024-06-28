@@ -36,7 +36,7 @@ Would you like to use it? sys  - Disk is erased and file system created
 ## ACCESS POINT
 
 
-### Configure NW interfaces:
+### Configure NW interfaces
 
 **cat /etc/network/interfaces**
 
@@ -71,7 +71,7 @@ iface wlan0 inet6 static
 
 --------------------------------------------------------------------------
 
-**DNS - OPTIONAL:**
+### DNS - OPTIONAL
 
 search dd-nnsnn.org   - Replace it with your DNS Server
 
@@ -86,8 +86,8 @@ Uncomment  below line
 
 ------------------------------------------------------------------------
 
+###  DHCP SERVER
 
-## DHCP SERVER:
 Install dhcp: **apk add dhcp**
 
 edit /etc/dhcp/dhcpd.conf   - **content is below**
