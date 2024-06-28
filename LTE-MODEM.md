@@ -1,0 +1,39 @@
+## Prerequsites
+
+**Alpine Linux installed**
+
+**Packets:**
+apk add --no-cache musl-dev
+
+cpan -i Device::Modem
+
+cpan -i Device::Serialport
+
+iBlocker *html and *cgi scripts copied to Alpine Linux, and LTE modem attached via USB cable.
+
+
+## Add Group
+
+addgroup apache dialout
+
+Reboot
+
+------------------------------------------------
+
+## httpd.conf
+
+
+Add ExecCGI in line "Options Indexes FollowSymLinks ExecCGI"  in httpd.conf
+
+Uncomment below lines:
+
+ LoadModule cgid_module modules/mod_cgid.so
+
+ LoadModule cgi_module modules/mod_cgi.so
+
+ ScriptAlias /cgi-bin/ "/var/www/localhost/cgi-bin/"
+
+
+in httpd.conf
+
+------------------------------------------------
