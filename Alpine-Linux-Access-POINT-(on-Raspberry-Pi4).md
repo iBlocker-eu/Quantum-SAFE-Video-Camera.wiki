@@ -195,7 +195,7 @@ ip6tables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 
 
  
- **/etc/hostapd/hostapd.conf ** should contain below lines:
+ **/etc/hostapd/hostapd.conf** should contain below lines:
 
 -----------------------------------//------------------------------------------  
 
