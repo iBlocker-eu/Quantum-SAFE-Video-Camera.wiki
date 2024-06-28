@@ -100,7 +100,7 @@ edit /etc/dhcp/dhcpd.conf   - **content is below**
 
 ------------------------------------------------------------------------
 
-/etc/dhcp/dhcpd.conf should contain below lines:
+**/etc/dhcp/dhcpd.conf **should contain below lines:
 
 option domain-name "d-ns.org";
 
@@ -116,7 +116,7 @@ authoritative;
 log-facility local7;
 
 
-# This is a very basic subnet declaration.
+#####This is a very basic subnet declaration.
 
 
 subnet 172.25.1.0 netmask 255.255.255.0 {
@@ -136,7 +136,7 @@ subnet 172.25.1.0 netmask 255.255.255.0 {
 Here is how to enable Network Address Translation (NAT) on an Alpine Linux server:
 
 
-## enable IPv4 routing
+### IPv4
 
 echo "net.ipv4.ip_forward=1" | tee -a /etc/sysctl.conf
 
@@ -145,18 +145,15 @@ sysctl -w   - save
 sysctl -p    - display
 
 
-
-**IPv4**
-
- apk add iptables
+apk add iptables
 
  rc-update add iptables
 
-# wlan0 is the internal interface
+#### wlan0 is the internal interface
 
  iptables -A FORWARD -i wlan0 -j ACCEPT
 
-# eth0 is the external interface (connected to the internet)
+##### eth0 is the external interface (connected to the internet)
 
  iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 
@@ -166,31 +163,39 @@ sysctl -p    - display
  
 **IPv6**
 
+
 echo "net.ipv6.conf.all.forwarding=1" | tee -a /etc/sysctl.conf
+
 sysctl -w   - save
+
 sysctl -p    - display
- 
-IPv6: 
+
 apk add ip6tables 
+
 rc-update add ip6tables
+
 ip6tables -A FORWARD -i wlan0 -j ACCEPT
+
 ip6tables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+
 /etc/init.d/ip6tables save
+
  
  
- net.ipv6.conf.all.forwarding= 1
-net.ipv6.conf.he-ipv6.accept_ra=2
+------------------------------------------------------------------------
  
+## HOSTAPD
  
- -----------------------------------------
- 
-HOSTAPD 
  apk add hostapd
+
  rc-service hostapd start
+
  rc-update add hostapd
-##### grep -v '^#' hostapd.conf   - print file without lines starting with #
+
+
  
- /etc/hostapd/hostapd.conf should contain below lines:
+ **/etc/hostapd/hostapd.conf** should contain below lines:
+
 -----------------------------------//------------------------------------------  
 interface=wlan0
 logger_syslog=-1
