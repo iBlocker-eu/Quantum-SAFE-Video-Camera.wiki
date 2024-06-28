@@ -3,7 +3,11 @@
 **Alpine Linux installed, Apache Server installed and CGI enabled**
 
 **Packets:**
-apk add --no-cache musl-dev
+apk add --no-cache musl-dev apache2 
+
+ apk add --no-cache openrc perl perl-dev make gcc
+
+apk add --no-cache musl-dev     -mandatory for next cpan commands
 
 cpan -i Device::Modem
 
