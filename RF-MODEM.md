@@ -1,6 +1,6 @@
 ## Prerequsites
 
-**Alpine Linux installed**
+**Alpine Linux installed, Apache Server installed and CGI enabled**
 
 **Packets:**
 apk add --no-cache musl-dev
