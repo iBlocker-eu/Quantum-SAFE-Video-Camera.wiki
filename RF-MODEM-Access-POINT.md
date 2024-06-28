@@ -11,7 +11,7 @@ apk add --no-cache musl-dev     -mandatory for next cpan commands
 
 cpan -i Device::Modem
 
-cpan -i Device::Serialport
+cpan -i Device::SerialPort
 
 iBlocker *html and *cgi scripts copied to Alpine Linux, and LTE modem attached via USB cable.
 
