@@ -12,7 +12,7 @@ cpan -i Device::Serialport
 iBlocker *html and *cgi scripts copied to Alpine Linux, and LTE modem attached via USB cable.
 
 
-## Add Group
+## Group
 
 addgroup apache dialout
 
