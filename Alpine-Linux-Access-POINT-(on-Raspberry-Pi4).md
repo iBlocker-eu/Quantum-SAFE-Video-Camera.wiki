@@ -100,7 +100,7 @@ edit /etc/dhcp/dhcpd.conf   - **content is below**
 
 ------------------------------------------------------------------------
 
-**/etc/dhcp/dhcpd.conf **should contain below lines:
+**/etc/dhcp/dhcpd.conf** should contain below lines:
 
 option domain-name "d-ns.org";
 
