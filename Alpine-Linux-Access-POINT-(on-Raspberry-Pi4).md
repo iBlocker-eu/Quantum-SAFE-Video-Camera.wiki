@@ -149,11 +149,11 @@ apk add iptables
 
  rc-update add iptables
 
-#### wlan0 is the internal interface
+--- wlan0 is the internal interface ---
 
  iptables -A FORWARD -i wlan0 -j ACCEPT
 
-##### eth0 is the external interface (connected to the internet)
+--- eth0 is the external interface (connected to the internet) ---
 
  iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 
@@ -194,54 +194,100 @@ ip6tables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 
 
  
- **/etc/hostapd/hostapd.conf** should contain below lines:
+ **/etc/hostapd/hostapd.conf ** should contain below lines:
 
 -----------------------------------//------------------------------------------  
+
 interface=wlan0
+
 logger_syslog=-1
+
 logger_syslog_level=2
+
 logger_stdout=-1
+
 logger_stdout_level=2
+
 ctrl_interface=/var/run/hostapd
+
 ctrl_interface_group=0
+
 ssid=iBlocker-ALPINE
+
 hw_mode=g
+
 channel=1
+
 beacon_int=100
+
 dtim_period=2
+
 max_num_sta=255
+
 rts_threshold=-1
+
 fragm_threshold=-1
+
 macaddr_acl=0
+
 auth_algs=3
+
 ignore_broadcast_ssid=0
+
 wmm_enabled=1
+
 wmm_ac_bk_cwmin=4
+
 wmm_ac_bk_cwmax=10
+
 wmm_ac_bk_aifs=7
+
 wmm_ac_bk_txop_limit=0
+
 wmm_ac_bk_acm=0
+
 wmm_ac_be_aifs=3
+
 wmm_ac_be_cwmin=4
+
 wmm_ac_be_cwmax=10
+
 wmm_ac_be_txop_limit=0
+
 wmm_ac_be_acm=0
+
 wmm_ac_vi_aifs=2
+
 wmm_ac_vi_cwmin=3
+
 wmm_ac_vi_cwmax=4
+
 wmm_ac_vi_txop_limit=94
+
 wmm_ac_vi_acm=0
+
 wmm_ac_vo_aifs=2
+
 wmm_ac_vo_cwmin=2
+
 wmm_ac_vo_cwmax=3
+
 wmm_ac_vo_txop_limit=47
+
 wmm_ac_vo_acm=0
+
 eapol_key_index_workaround=0
+
 eap_server=0
+
 own_ip_addr=127.0.0.1
+
 wpa=2
+
 wpa_passphrase=Test#1234
 
 -----------------------------------//-----------------------------------------
 
-####################################################################################
+
+After reeboot the iBlocker-ALPINE should be available.
+Attach your Wifi device using passw=Test#1234 and check the Internet connectivity, including the https://test-ipv6.com/
