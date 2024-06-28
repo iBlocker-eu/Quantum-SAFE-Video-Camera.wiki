@@ -71,71 +71,101 @@ iface wlan0 inet6 static
 
 --------------------------------------------------------------------------
 
-DNS - OPTIONAL:
-search d-ns.org
-nameserver 85.214.172.223
+**DNS - OPTIONAL:**
+
+search dd-nnsnn.org   - Replace it with your DNS Server
+
+nameserver 85.a.b.c
+
 Uncomment  below line 
-#RESOLV_CONF="no"  in file /etc/udhcpc/udhcpc.conf
-Reboot
 
-###############################################################################
-DHCP SERVER:
-https://cylab.be/blog/221/a-light-nat-router-and-dhcp-server-with-alpine-linux
+#RESOLV_CONF="no"  in file **/etc/udhcpc/udhcpc.conf**
 
-apk add dhcp
-edit /etc/dhcp/dhcpd.conf
-apk add dhcpcd
-rc-update add dhcpd
-rc-service dhcpd start  - or started after reboot!!!
--------------------------
 
------------------------------
+**Reboot**
 
+------------------------------------------------------------------------
+
+
+## DHCP SERVER:
+Install dhcp: **apk add dhcp**
+
+edit /etc/dhcp/dhcpd.conf   - **content is below**
+
+**apk add dhcpcd**
+
+**rc-update add dhcpd**
+
+**rc-service dhcpd start**- or started after reboot!!!
+
+------------------------------------------------------------------------
 
 /etc/dhcp/dhcpd.conf should contain below lines:
+
 option domain-name "d-ns.org";
+
 option domain-name-servers www.d-ns.org;
 
+
 default-lease-time 600;
+
 max-lease-time 7200;
+
 authoritative;
 
-# Use this to send dhcp log messages to a different log file (you also
-# have to hack syslog.conf to complete the redirection).
 log-facility local7;
 
 
 # This is a very basic subnet declaration.
 
+
 subnet 172.25.1.0 netmask 255.255.255.0 {
+
   range 172.25.1.10 172.25.1.200;
+
  option domain-name-servers www.d-ns.org; 
+
   option routers 172.25.1.1;
+
 }
 
+------------------------------------------------------------------------
 
+## Enable NAT
 
-#######################################################################
-
-Enable NAT
 Here is how to enable Network Address Translation (NAT) on an Alpine Linux server:
 
+
 ## enable IPv4 routing
+
 echo "net.ipv4.ip_forward=1" | tee -a /etc/sysctl.conf
+
 sysctl -w   - save
+
 sysctl -p    - display
 
-IPv4:
+
+
+**IPv4**
+
  apk add iptables
+
  rc-update add iptables
+
 # wlan0 is the internal interface
+
  iptables -A FORWARD -i wlan0 -j ACCEPT
+
 # eth0 is the external interface (connected to the internet)
+
  iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+
  /etc/init.d/iptables save
+
  
  
-### enable IPv6 routing 
+**IPv6**
+
 echo "net.ipv6.conf.all.forwarding=1" | tee -a /etc/sysctl.conf
 sysctl -w   - save
 sysctl -p    - display
