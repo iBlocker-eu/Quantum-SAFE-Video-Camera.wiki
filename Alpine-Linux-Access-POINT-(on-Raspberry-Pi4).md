@@ -72,6 +72,7 @@ iface wlan0 inet6 static
 --------------------------------------------------------------------------
 
 ### DNS - OPTIONAL
+Edit **/etc/resolv.conf**
 
 search yourdomain.xyz 
 
