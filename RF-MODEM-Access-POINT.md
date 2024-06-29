@@ -37,8 +37,6 @@ Add ExecCGI in line "Options Indexes FollowSymLinks ExecCGI"  in httpd.conf
 
 Uncomment below lines:
 
- LoadModule cgid_module modules/mod_cgid.so
-
  LoadModule cgi_module modules/mod_cgi.so
 
  ScriptAlias /cgi-bin/ "/var/www/localhost/cgi-bin/"
