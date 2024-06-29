@@ -11,6 +11,8 @@ apk add --no-cache musl-dev     -mandatory for next cpan commands
 
 cpan -i Device::Modem
 
+cpan -i CGI
+
 cpan -i Device::SerialPort
 
 rc-service apache2 start
