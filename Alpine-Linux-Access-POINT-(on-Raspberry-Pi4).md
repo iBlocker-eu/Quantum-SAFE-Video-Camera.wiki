@@ -181,8 +181,26 @@ ip6tables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 
 /etc/init.d/ip6tables save
 
- 
- 
+
+### TEST IPV6 Connectivity
+
+On ubuntu for example: 
+
+ip addr add dev wlan0 fdda:8765:4321:fdda::10/64
+
+ip -6 route add default via fdda:8765:4321:fdda::1
+
+
+Then test-ipv6 is ok:
+
+traceroute6 www.google.com or http://test-ipv6.com
+
+traceroute to www.google.com (2a00:1450:4001:806::2004) from fdda:8765:4321:fdda::10, 30 hops max, 24 byte packets
+
+ 1  gateway (fdda:8765:4321:fdda::1)  4,0680 ms  1,0228 ms  0,9290 ms
+
+ 2  200116b826cb26009a9bcbfffe026 (2001:16b8:26cb:2600:9a9b:cbff:fe02:6c4e)
+
 ------------------------------------------------------------------------
  
 ## HOSTAPD
