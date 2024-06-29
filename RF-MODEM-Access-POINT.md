@@ -45,3 +45,9 @@ Uncomment below lines:
 in httpd.conf
 
 ------------------------------------------------
+
+## RIGHTS
+
+mkdir /home/iblocker/BACKUP
+
+chown apache:www-data /home/iblocker/BACKUP/
