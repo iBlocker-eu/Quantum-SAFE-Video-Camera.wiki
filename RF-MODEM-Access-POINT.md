@@ -51,3 +51,40 @@ in httpd.conf
 mkdir /home/iblocker/BACKUP
 
 chown apache:www-data /home/iblocker/BACKUP/
+
+------------------------------------------------
+
+## ROUTING
+
+Add below lines in /etc/network/interfaces
+
+
+auto usb0
+
+iface usb0 inet dhcp
+
+iface usb0 inet6 dhcp
+
+echo 2 > /proc/sys/net/ipv6/conf/usb0/accept_ra
+
+
+**IPv4**
+
+iptables -A FORWARD -i usb0 -j ACCEPT
+
+iptables -t nat -A POSTROUTING -o usb0 -j MASQUERADE
+
+/etc/init.d/iptables save
+
+
+**IPv6** 
+
+ip6tables -A FORWARD -i usb0 -j ACCEPT
+
+ip6tables -t nat -A POSTROUTING -o usb0 -j MASQUERADE
+
+/etc/init.d/ip6tables save
+
+
+**Reboot**
+
