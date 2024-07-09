@@ -105,7 +105,7 @@ ip6tables -t nat -A POSTROUTING -o usb0 -j MASQUERADE
 
 ------------------------------------------------
 
-## LTE Cell ID
+## Cell ID
 
 ![](https://www.2transfer.eu/github/cellid.jpg)
 
