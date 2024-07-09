@@ -101,6 +101,8 @@ ip6tables -t nat -A POSTROUTING -o usb0 -j MASQUERADE
 
 ![](https://www.2transfer.eu/github/modem.jpg)
 
+![](https://www.2transfer.eu/github/pi.jpg)
+
 ------------------------------------------------
 
 ## CellID
