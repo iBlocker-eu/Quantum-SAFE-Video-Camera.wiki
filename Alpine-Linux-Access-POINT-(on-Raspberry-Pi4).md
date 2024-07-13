@@ -146,7 +146,7 @@ sysctl -w   - save
 sysctl -p    - display
 
 
-apk add iptables
+apk add iptables ipset
 
  rc-update add iptables
 
