@@ -19,7 +19,7 @@ rc-service apache2 start
 
 rc-update add apache2 
 
-mkdir -p /opt/IB/BLOCKED_COUNTRIES
+mkdir -p /opt/IB/BLOCKED_COUNTRIES/IPSETS
 
 iBlocker *html and *cgi scripts copied to Alpine Linux, and LTE modem attached via USB cable.
 
