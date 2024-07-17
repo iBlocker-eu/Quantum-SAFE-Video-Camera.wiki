@@ -1,4 +1,4 @@
-## Prerequsites
+## Prerequisite
 
 **Alpine Linux installed, Apache Server installed and CGI enabled**
 
