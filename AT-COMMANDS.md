@@ -23,5 +23,5 @@ Note: IPv6 address obtained on LTE will be prefixed with a constant 8 byte addre
    is  +CSQ: 20,99  when attached to LTE
 
 
-## at+creg? - > 0,1  
- 1 means registerd home network
+## at+creg?
+-> 0,1.  1 means registered to home network
