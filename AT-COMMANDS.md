@@ -1,6 +1,6 @@
 ## MODEM IP ADDRESS
 
-AT+CGPADDR 
+**AT+CGPADDR **
 
 Reply: +CGPADDR: 1,10.32.120.201,42.0.15.188.225.106.144.217.0.0.0.0.0.0.0.2  
 
@@ -14,3 +14,14 @@ Note: IPv6 address obtained on LTE will be prefixed with a constant 8 byte addre
 
 "FE.80.00.00.00.00.00.00" if network has not provided
 
+**AT+IPADDR  **
+
++IP ERROR: Network not opened
+
+## at+csq 
+
+   is  +CSQ: 20,99  when attached to LTE
+
+
+## at+creg? - > 0,1  
+ 1 means registerd home network
