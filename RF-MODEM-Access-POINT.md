@@ -3,7 +3,7 @@
 **Alpine Linux installed, Apache Server installed and CGI enabled**
 
 **Packets:**
-apk add --no-cache musl-dev apache2 
+apk add --no-cache musl-dev apache2 curl
 
  apk add --no-cache openrc perl perl-dev make gcc
 
