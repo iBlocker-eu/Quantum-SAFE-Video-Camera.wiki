@@ -21,6 +21,10 @@ rc-update add apache2
 
 mkdir -p /opt/IB/BLOCKED_COUNTRIES/IPSETS
 
+mkdir -p /var/www/localhost/cgi-bin/piwall/INSERTED
+
+chown apache:www-data /var/www/localhost/cgi-bin/piwall/INSERTED
+
 iBlocker *html and *cgi scripts copied to Alpine Linux, and LTE modem attached via USB cable.
 
 
