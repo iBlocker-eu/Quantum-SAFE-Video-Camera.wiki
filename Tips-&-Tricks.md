@@ -39,3 +39,15 @@ ssh-keyscan -H localhost  >> /var/www/.ssh/known_hosts
 **Check:** ssh root@localhost
 
 ----------------------------//-----------------------------
+
+## DNS ISSUE - "request is not signed"
+
+Solution: 
+
+systemctl stop named.service
+
+rm -r /var/cache/bind/*
+
+systemctl start named.service
+
+----------------------------//-----------------------------
