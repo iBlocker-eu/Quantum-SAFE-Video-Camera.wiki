@@ -180,6 +180,7 @@ ip6tables -A FORWARD -i wlan0 -j ACCEPT
 ip6tables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 
 /etc/init.d/ip6tables save
+**Note**: DHCP IPv6 server not ready yet.
 
 
 ### TEST IPV6 Connectivity
