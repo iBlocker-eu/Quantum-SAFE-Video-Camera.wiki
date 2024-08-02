@@ -32,6 +32,9 @@ Which disks would you like to use? mmcblk0
 
 Would you like to use it? sys  - Disk is erased and file system created
 
+Then add a new user iblocker:
+
+adduser -h /home/iblocker iblocker
 
 ## ACCESS POINT
 
