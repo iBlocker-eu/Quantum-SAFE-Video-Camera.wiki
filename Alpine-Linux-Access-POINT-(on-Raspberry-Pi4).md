@@ -171,9 +171,9 @@ apk add iptables ipset
 
 echo "net.ipv6.conf.all.forwarding=1" | tee -a /etc/sysctl.conf
 
-sysctl -w   - save
-
-sysctl -p    - display
+Save: sysctl -w
+   
+Display: sysctl -p   
 
 apk add ip6tables 
 
