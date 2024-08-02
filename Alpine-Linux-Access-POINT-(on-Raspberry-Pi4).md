@@ -145,9 +145,9 @@ Here is how to enable Network Address Translation (NAT) on an Alpine Linux serve
 
 echo "net.ipv4.ip_forward=1" | tee -a /etc/sysctl.conf
 
-sysctl -w   - save
+Save: sysctl -w 
 
-sysctl -p    - display
+Display: sysctl -p 
 
 
 apk add iptables ipset
