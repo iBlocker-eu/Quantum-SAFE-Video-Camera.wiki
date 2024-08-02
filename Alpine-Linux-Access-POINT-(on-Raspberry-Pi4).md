@@ -96,8 +96,6 @@ Install dhcp: **apk add dhcp**
 
 edit /etc/dhcp/dhcpd.conf   - **content is below**
 
-**apk add dhcpcd**
-
 **rc-update add dhcpd**
 
 **rc-service dhcpd start**- or started after reboot!!!
