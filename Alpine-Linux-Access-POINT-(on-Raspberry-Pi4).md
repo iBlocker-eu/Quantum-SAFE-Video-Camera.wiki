@@ -307,7 +307,7 @@ eap_server=0
 
 own_ip_addr=127.0.0.1
 
-wpa=2
+wpa=2    ### if commented, no pass asked by Wifi AP
 
 wpa_passphrase=Test#1234
 
