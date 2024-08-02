@@ -96,12 +96,6 @@ Install dhcp: **apk add dhcp**
 
 edit /etc/dhcp/dhcpd.conf   - **content is below**
 
-**rc-update add dhcpd**
-
-**rc-service dhcpd start**- or started after reboot!!!
-
-**Note**: DHCP IPv6 server not ready yet.
-
 ------------------------------------------------------------------------
 
 **/etc/dhcp/dhcpd.conf** should contain below lines:
@@ -132,6 +126,13 @@ subnet 172.25.1.0 netmask 255.255.255.0 {
   option routers 172.25.1.1;
 
 }
+
+**rc-update add dhcpd**
+
+**rc-service dhcpd start**- or started after reboot!!!
+
+**Note**: DHCP IPv6 server not ready yet.
+
 
 ------------------------------------------------------------------------
 
