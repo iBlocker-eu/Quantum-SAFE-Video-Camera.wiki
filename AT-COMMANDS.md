@@ -24,11 +24,8 @@ Note: IPv6 address obtained on LTE will be prefixed with a constant 8 byte addre
 
 "FE.80.00.00.00.00.00.00" if network has not provided
 
-**AT+IPADDR**
 
-+IP ERROR: Network not opened
-
-**at+csq **
+**at+csq**
 
    is  +CSQ: 20,99  when attached to LTE
 
