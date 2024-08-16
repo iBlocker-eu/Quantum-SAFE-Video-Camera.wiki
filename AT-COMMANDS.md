@@ -1,6 +1,8 @@
 
 ### Attach to LTE:
 
+**AT+CNMP**  - 38 means LTE only
+
 **at+cgdcont=1,"ip","live.vodafone.com"**
 
 Then use Attach button.
