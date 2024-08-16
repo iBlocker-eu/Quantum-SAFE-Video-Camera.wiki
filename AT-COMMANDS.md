@@ -1,4 +1,3 @@
-## MODEM IP ADDRESS
 
 ### Attach to LTE:
 
