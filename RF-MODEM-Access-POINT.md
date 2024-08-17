@@ -30,7 +30,9 @@ iBlocker *html and *cgi scripts copied to Alpine Linux, and LTE modem attached v
 
 ## Group
 
-addgroup apache dialout
+~# addgroup apache dialout
+
+~# addgroup iblocker apache
 
 Reboot
 
