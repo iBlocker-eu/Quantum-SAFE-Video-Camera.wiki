@@ -1,10 +1,10 @@
-## Grep
+### Grep
 
 grep -v '^#' hostapd.conf   - print file without lines starting with #
 
 ----------------------------//-----------------------------
 
-## SSH
+### SSH
 
 rm -rf /root/.ssh
 
@@ -40,7 +40,7 @@ ssh-keyscan -H localhost  >> /var/www/.ssh/known_hosts
 
 ----------------------------//-----------------------------
 
-## DNS ISSUE - "request is not signed"
+### DNS ISSUE - "request is not signed"
 
 Solution: 
 
