@@ -52,7 +52,7 @@ systemctl start named.service
 
 ----------------------------//-----------------------------
 
-**SET TIME**
+### SET TIME
 
 alpine:~# date --set="2024-08-14 10:07:00"
 
@@ -60,7 +60,7 @@ Wed Aug 14 10:07:00 CEST 2024
 
 ----------------------------//-----------------------------
 
-**Disable service**
+### Disable service
 
  rc-update del acpid
 
