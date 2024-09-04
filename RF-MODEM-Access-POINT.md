@@ -94,7 +94,7 @@ ip6tables -t nat -A POSTROUTING -o **usb0** -j MASQUERADE
 /etc/init.d/ip6tables save
 
 
-**Reboot**
+**Reboot.**
 
 **NOTE: in case eth0 is used (instead of usb0), below commands should be used:**
 
