@@ -87,7 +87,7 @@ iptables -t nat -A POSTROUTING -o **usb0** -j MASQUERADE
 
 **IPv6** 
 
-ip6tables -A FORWARD -i** usb0** -j ACCEPT
+ip6tables -A FORWARD -i **usb0** -j ACCEPT
 
 ip6tables -t nat -A POSTROUTING -o **usb0** -j MASQUERADE
 
