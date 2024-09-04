@@ -78,18 +78,18 @@ echo 2 > /proc/sys/net/ipv6/conf/usb0/accept_ra
 
 **IPv4**
 
-iptables -A FORWARD -i usb0 -j ACCEPT
+iptables -A FORWARD -i **usb0** -j ACCEPT
 
-iptables -t nat -A POSTROUTING -o usb0 -j MASQUERADE
+iptables -t nat -A POSTROUTING -o **usb0** -j MASQUERADE
 
 /etc/init.d/iptables save
 
 
 **IPv6** 
 
-ip6tables -A FORWARD -i usb0 -j ACCEPT
+ip6tables -A FORWARD -i** usb0** -j ACCEPT
 
-ip6tables -t nat -A POSTROUTING -o usb0 -j MASQUERADE
+ip6tables -t nat -A POSTROUTING -o **usb0** -j MASQUERADE
 
 /etc/init.d/ip6tables save
 
@@ -98,11 +98,11 @@ ip6tables -t nat -A POSTROUTING -o usb0 -j MASQUERADE
 
 **NOTE: in case eth0 is used (instead of usb0), below commands should be used:**
 
-iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+iptables -t nat -A POSTROUTING -o **eth0** -j MASQUERADE
 
 /etc/init.d/iptables save
 
-ip6tables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+ip6tables -t nat -A POSTROUTING -o **eth0** -j MASQUERADE
 
 /etc/init.d/ip6tables save
 
