@@ -96,6 +96,15 @@ Install dhcp: **apk add dhcp**
 
 edit /etc/dhcp/dhcpd.conf   - **content is below**
 
+
+## Enable ipv6 on eth0
+
+apk add dhcpcd
+
+rc-update add dhcpcd
+
+rc-service  dhcpcd start
+
 ------------------------------------------------------------------------
 
 **/etc/dhcp/dhcpd.conf** should contain below lines:
