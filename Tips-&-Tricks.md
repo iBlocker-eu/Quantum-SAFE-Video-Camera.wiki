@@ -110,3 +110,13 @@ Wed Aug 14 10:07:00 CEST 2024
  rc-update del acpid
 
 ----------------------------//-----------------------------
+
+### Enable service
+
+apk add dhcpcd  - for IPv6 on eth0 or usb0
+
+rc-update add dhcpcd
+
+rc-service  dhcpcd start
+
+rc-status
