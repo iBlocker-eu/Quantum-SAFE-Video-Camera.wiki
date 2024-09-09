@@ -1,3 +1,23 @@
+### Alpine IMAGES
+
+Backup the 2 partitions from SD card  to .img files
+
+ dd bs=4M if=/dev/sdb1 of=Alpine_sdb1.img
+
+ dd bs=4M if=/dev/sdb2 of=Alpine_sdb2.img
+
+--------------------
+
+Write the .img files to a new SD card, formatted with 2 partitions: sdb1=FAT32, 400 MB, and sdb2=ext4, the rest of the card
+
+   dd if=Alpine_sdb1.img of=/dev/sdb1 bs=4M
+
+   dd if=Alpine_sdb2.img of=/dev/sdb2 bs=4M
+
+
+
+----------------------------//-----------------------------
+
 ### Grep
 
 grep -v '^#' hostapd.conf   - print file without lines starting with #
