@@ -1,3 +1,13 @@
+### Resize the partition
+
+apk add --no-cache e2fsprogs-extra
+
+resize2fs /dev/mmcblk0p2
+
+The partition will be resized to maximum size 
+
+----------------------------//-----------------------------
+
 ### Alpine IMAGES
 
 Backup the 2 partitions from SD card  to .img files
