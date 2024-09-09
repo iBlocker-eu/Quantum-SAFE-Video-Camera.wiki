@@ -7,6 +7,21 @@ resize2fs /dev/mmcblk0p2
 The partition will be resized to maximum size 
 
 ----------------------------//-----------------------------
+### iptables and ip6tables
+
+List:
+
+iptables -t nat -v -L -n --line-number
+
+ip6tables -t nat -v -L -n --line-number
+
+Delete rule:
+
+ iptables -t nat -D POSTROUTING 2
+
+ ip6tables -t nat -D POSTROUTING 2
+
+----------------------------//-----------------------------
 
 ### Alpine IMAGES
 
