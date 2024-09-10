@@ -2,6 +2,14 @@
 
 **Alpine Linux installed, Apache Server installed and CGI enabled**
 
+/etc/hostname contains line:
+
+iblocker80xy
+
+where 80xy is the port on which the camera will be tunneled to server 8x.ab4.17z.22x:80xy
+
+The same hostname should be added also in /etc/hosts.
+
 **Packets:**
 apk add --no-cache musl-dev apache2 curl
 
