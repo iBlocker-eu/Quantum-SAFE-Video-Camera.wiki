@@ -165,7 +165,7 @@ stream_authentication user:password
 
 ---------------------------------------------------------------------------
 
-**Port 8081 SSH Tunneling from iblocker to a public server **
+**Port 8081 SSH Tunneling from iblocker to a public server**
 
 Add user iblocker to group root:
 
