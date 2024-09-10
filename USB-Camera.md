@@ -248,7 +248,7 @@ Script should contain one line (outside #!/bin/sh):
 
 2. Delete files older than 1 day:
 
-**find  /opt/IB/MOTION/ -name "*" -type f -mtime +1 -delete **
+**find  /opt/IB/MOTION/ -name "*" -type f -mtime +1 -delete**
 
 3. As root use  crontab -e and add below lines:
 
