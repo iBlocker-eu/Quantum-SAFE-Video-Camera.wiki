@@ -6,7 +6,7 @@
 
 iblocker80xy
 
-where 80xy is the port on which the camera will be tunneled to server 8x.ab4.17z.22x:80xy
+where 80xy is the port on which the camera will be tunneled to server 8x.ab4.17z.22x:80xy. 80xy is the variable=remote_port.
 
 The same hostname should be added also in /etc/hosts.
 
