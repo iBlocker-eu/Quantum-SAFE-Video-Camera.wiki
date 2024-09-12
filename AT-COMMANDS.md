@@ -1,5 +1,5 @@
 
-### Attach to LTE:
+### Attach to LTE
 
 **AT+CNMP**  - 38 means LTE only
 
