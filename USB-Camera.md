@@ -54,6 +54,10 @@ starslash15    *       *       *       *       run-parts /etc/periodic/15min/emp
 
 Save and exit.
 
+or add below command in crontab (instead of check_ssh_tunnel script):
+
+@reboot autossh -M 0 -q -i /home/iblocker/.ssh/id_ed25519 iblocker@8x.ab4.17z.22x -N -o "ServerAliveInterval 60" -o "ServerAliveCountMax 3" -R 8085:localhost:8081 &
+
 -----------------------------------
 iBlocker is configured for an USB camera: a daemon will automatically detect it and use it via motion. Used port for video is 8081.
 
