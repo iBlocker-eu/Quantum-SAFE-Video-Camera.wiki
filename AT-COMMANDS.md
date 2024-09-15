@@ -5,6 +5,10 @@
 
 **at+cgdcont=1,"ip","live.vodafone.com"**
 
+or
+
+**at+cgdcont=1,"ip","internet"**
+
 Then use Attach button.
 
 
