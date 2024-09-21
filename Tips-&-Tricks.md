@@ -125,6 +125,6 @@ rc-status
 
 ### SED
 
-sed -E '/(^$|^#)/d' input.file > input1.file  -- delete lines containing # as first character
+sed -E '/(^$|^#)/d' input.file > input1.file  -- delete lines containing # as first character and empty lines
 
 ----------------------------//----------------------------
