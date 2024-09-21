@@ -120,3 +120,11 @@ rc-update add dhcpcd
 rc-service  dhcpcd start
 
 rc-status
+
+----------------------------//----------------------------
+
+### SED
+
+sed -E '/(^$|^#)/d' input.file > input1.file  -- delete lines containing # as first character
+
+----------------------------//----------------------------
