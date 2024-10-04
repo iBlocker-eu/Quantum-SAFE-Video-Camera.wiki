@@ -112,8 +112,6 @@ Adjust below lines according to your settings:
 **user = your_ID@gmail.com**
 
 
-
-
 -----------//-------------
 
 Enable 2 step verification in your gmail account
@@ -138,6 +136,7 @@ ehlo_identity = dashboard.example.com
 ```
 
 The Grafana alerts would be received by your_ID@gmail.com
+
 -----------//-------------
 
 Install Node Exporter on iBlocker
