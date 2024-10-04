@@ -112,9 +112,7 @@ user = your_ID@gmail.com
 ```
 -----------//-------------
 
-Enable 2 step verification in your gmail account
-
-SMTP Section
+Enable 2 step verification in your gmail account, SMTP Section
 
 Adjust smtp section as below:
 
