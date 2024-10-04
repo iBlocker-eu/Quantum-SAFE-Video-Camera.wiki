@@ -102,20 +102,17 @@ Start it via:  docker-compose up
 Launch  **docker exec -it grafana**
 
 and uncomment below line in /etc/grafana/grafana.ini:
-
-**ssl_mode = disable**
-
+```
+ssl_mode = disable
+```
 Adjust below lines according to your settings:
-
-**host = smtp.gmail.com:465**
-
-**user = your_ID@gmail.com**
-
-
+```
+host = smtp.gmail.com:465
+user = your_ID@gmail.com
+```
 -----------//-------------
 
 Enable 2 step verification in your gmail account
-
 
 SMTP Section
 
