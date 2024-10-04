@@ -33,7 +33,7 @@ make install
 
 As root edit crontab (crontab -e) and add below lines:
 ```
-*/5    *       *       *       *       run-parts /etc/periodic/15min/empty_motion
+*/15    *       *       *       *       run-parts /etc/periodic/15min/empty_motion
 
 0       *       *       *       *       run-parts /etc/periodic/hourly
 
@@ -55,9 +55,9 @@ As root edit crontab (crontab -e) and add below lines:
 Save and exit.
 
 or add below command in crontab (instead of check_ssh_tunnel script):
-
+```
 @reboot autossh -M 0 -q -i /home/iblocker/.ssh/id_ed25519 iblocker@8x.ab4.17z.22x -N -o "ServerAliveInterval 60" -o "ServerAliveCountMax 3" -R 80xy:localhost:8081 &
-
+```
 -----------------------------------
 iBlocker is configured for an USB camera: a daemon will automatically detect it and use it via motion. Used port for video is 8081.
 
@@ -124,22 +124,22 @@ stream_authentication user:password
 **Port 8081 SSH Tunneling from iblocker to a public server**
 
 Add user iblocker to group root:
-
+```
 ~# adduser iblocker root
-
+```
 As user=iblocker generate public/private rsa key pair
-
+```
 ~$ ssh-keygen -b 4096
-
+```
 Note: Leave password blank
 
 You will need to copy id_*.pub file from iblocker /home/autossh/.ssh/ to the /home/iblocker/.ssh/authorized_keys file on the remote system 
 you want to connect to for the tunnel - 8x.ab4.17z.22x. 
 
 or 
-
+```
 ssh-copy-id -i /home/iblocker/.ssh/id_ed25519 iblocker@8x.ab4.17z.22x 
-
+```
 Make a test connection: ~$ ssh iblocker@8x.ab4.17z.22x   
 The authenticity of host '8x.ab4.17z.22x  (8x.ab4.17z.22x)' can't be established.
 ED25519 key fingerprint is SHA256:fjuh8QWIkAXQWDYXob9DniytS0Ofg+1pKHUEWol.
@@ -148,17 +148,13 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 ~$ exit
 
 **Create SSH tunnel:**
-
+```
 ssh -f -N -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -o ExitOnForwardFailure=yes -R 80xy:localhost:8081 iblocker@8x.ab4.17z.22x -i /home/iblocker/.ssh/id_ed25519   - creates a SSH tunnel
-
+```
 As iblocker edit crontab (crontab -e) and add below line:
-
+```
 @reboot ssh -f -N -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -o ExitOnForwardFailure=yes -R 80xy:localhost:8081 iblocker@8x.ab4.17z.22x -i /home/iblocker/.ssh/id_ed25519 &
-
-or below command:
-
-@reboot autossh -M 0 -q -i /home/iblocker/.ssh/id_ed25519 [iblocker@8x.ab4.17z.22x](mailto:iblocker@8x.ab4.17z.22x) -N -o "ServerAliveInterval 60" -o "ServerAliveCountMax 3" -R 80xy:localhost:8081 &
-
+```
 
 Save and exit.
 
@@ -168,11 +164,10 @@ pgrep -f 8081  - returns Process_ID for the SSH tunnel
 The command - **kill -9 `pgrep -f 8081`** - will stop the SSH tunnel created on port 8081
 
 On server 8x.ab4.17z.22x,  change below lines from **/etc/sshd_config**:
-
-**AllowTcpForwarding yes**
-
-**GatewayPorts yes**
-
+```
+AllowTcpForwarding yes
+GatewayPorts yes
+```
 then **systemctl ssh.service restart**
 
 Then on server 8x.ab4.17z.22x, port 8081 is open and could be accessed as   http://8x.ab4.17z.22x:8081
@@ -190,9 +185,9 @@ Then on server 8x.ab4.17z.22x, port 8081 is open and could be accessed as   http
 - **-R 8080:localhost:80** - Specifies that the given port on the remote (server) host is to be forwarded to the given host and port on the local side. In this case, it means forward port 80 of the remote server to port 8080 of the client.
 
 **e.g. Open SSH to iBlocker on port 2022:**
-
+```
 ssh -f -N -o ServerAliveInterval=60 -o ServerAliveCountMax=10 -o ExitOnForwardFailure=yes -R 2022:localhost:22 iblocker@8x.ab4.17z.22x
-
+```
 Then ssh iblocker@8x.ab4.17z.22x
 
 ------------------------------
@@ -204,16 +199,16 @@ Create a script (empty_motion.sh, chmod 755 empty_motion.sh) in /etc/periodic/ho
 Script should contain one line (outside #!/bin/sh):
 
 1. Delete files older than 12 hours:
-
-**find /opt/IB/MOTION/ -name "*" -type f -mmin +720 -delete**
-
+```
+find /opt/IB/MOTION/ -name "*" -type f -mmin +720 -delete
+```
 2. Delete files older than 1 day:
-
-**find  /opt/IB/MOTION/ -name "*" -type f -mtime +1 -delete**
-
+```
+find  /opt/IB/MOTION/ -name "*" -type f -mtime +1 -delete
+```
 3. As root use  crontab -e and add below lines:
-
-starslash15    *       *       *       *       run-parts /etc/periodic/15min/empty_motion.sh
+```
+*/15    *       *       *       *       run-parts /etc/periodic/15min/empty_motion.sh
 
 0       *       *       *       *       run-parts /etc/periodic/hourly
 
@@ -230,14 +225,12 @@ starslash15    *       *       *       *       run-parts /etc/periodic/15min/emp
 @reboot /var/www/localhost/cgi-bin/modem/AT/Read_SMS_Daemon.cgi &
 
 @reboot /var/www/localhost/cgi-bin/modem/AT/Usb0-Reboot-Daemon.cgi &
-
-
+```
 --------//-------------
 
  and restart cron:
-
+```
  rc-service crond restart
-
-
+```
 
 ---------------------------------------------------------------------------
