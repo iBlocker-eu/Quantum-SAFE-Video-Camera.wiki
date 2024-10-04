@@ -42,5 +42,8 @@ ehlo_identity = dashboard.example.com
 
 -----------//-------------
 
+Install Node Exporter on iBlocker
+
+apk add prometheus-node-exporter
 
 
