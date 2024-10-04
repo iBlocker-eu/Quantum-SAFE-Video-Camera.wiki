@@ -99,40 +99,45 @@ Start it via:  docker-compose up
 
 ## Config files for Grafana Alerts
 
-Uncomment below line:
+Launch  **docker exec -it grafana**
 
-ssl_mode = disable
+and uncomment below line in /etc/grafana/grafana.ini:
+
+**ssl_mode = disable**
+
+Adjust below lines according to your settings:
+
+**host = smtp.gmail.com:465**
+
+**user = your_ID@gmail.com**
+
+
+
 
 -----------//-------------
 
 Enable 2 step verification in your gmail account
 
------------//-------------
 
 SMTP Section
 
 Adjust smtp section as below:
 
+```
 [smtp]
 
 enabled = true
-
 host = smtp.gmail.com:465
-
 user = your_ID@gmail.com
-
 ;;; If the password contains # or ; you have to wrap it with triple quotes. Ex """#password;"""
-
 password = your_passw
-
 from_address = admin@grafana.localhost
-
 from_name = Grafana
-
 ;;; EHLO identity in SMTP dialog (defaults to instance_name)
-
 ehlo_identity = dashboard.example.com
+```
 
+The Grafana alerts would be received by your_ID@gmail.com
 -----------//-------------
 
 Install Node Exporter on iBlocker
