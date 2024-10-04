@@ -108,7 +108,7 @@ rc-service  dhcpcd start
 
 **/etc/dhcp/dhcpd.conf** should contain below lines:
 
-option domain-name "yourdpmain.xyz";
+```option domain-name "yourdpmain.xyz";
 
 option domain-name-servers yourserver.xyz;
 
@@ -133,7 +133,9 @@ subnet 172.25.1.0 netmask 255.255.255.0 {
 
   option routers 172.25.1.1;
 
-}
+} 
+```
+
 
 **rc-update add dhcpd**
 
@@ -230,7 +232,7 @@ traceroute to www.google.com (2a00:1450:4001:806::2004) from fdda:8765:4321:fdda
  **/etc/hostapd/hostapd.conf** should contain below lines:
 
 -----------------------------------//------------------------------------------  
-
+```
 interface=wlan0
 
 logger_syslog=-1
@@ -318,7 +320,7 @@ own_ip_addr=127.0.0.1
 wpa=2    ### if commented, no pass asked by Wifi AP
 
 wpa_passphrase=Test#1234
-
+```
 -----------------------------------//-----------------------------------------
 
 
