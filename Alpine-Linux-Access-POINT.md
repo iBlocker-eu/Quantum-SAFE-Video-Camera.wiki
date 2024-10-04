@@ -43,10 +43,9 @@ adduser -h /home/iblocker iblocker
 
 **cat /etc/network/interfaces**
 
-auto lo
+```auto lo
 
 iface lo inet loopback
-
 
 auto eth0
 
@@ -69,7 +68,7 @@ iface wlan0 inet6 static
 
         netmask 64
 
-
+```
 
 
 --------------------------------------------------------------------------
