@@ -50,9 +50,9 @@ Start it with: /usr/bin/node_exporter &
 
 and check the metrics - htpp://localhost:9100/metrics
 
-Then declare the new target on your monitoring server in /etc/prometheus.yml.
+Declare the new target on your monitoring server in /etc/prometheus.yml.
 
-Add the start command to iBlocker crontab:
+Then add the start command to iBlocker crontab:
 
 @reboot /usr/bin/node_exporter &
 
