@@ -142,7 +142,7 @@ ssh-copy-id -i /home/iblocker/.ssh/id_ed25519 iblocker@8x.ab4.17z.22x
 ```
 Make a test connection: ~$ ssh iblocker@8x.ab4.17z.22x   
 The authenticity of host '8x.ab4.17z.22x  (8x.ab4.17z.22x)' can't be established.
-ED25519 key fingerprint is SHA256:fjuh8QWIkAXQWDYXob9DniytS0Ofg+1pKHUEWol.
+ED25519 key fingerprint is SHA256:fjuh8QWIkAXQblablablabla.
 This key is not known by any other names.
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 ~$ exit
