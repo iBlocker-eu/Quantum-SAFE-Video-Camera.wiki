@@ -41,6 +41,9 @@ Create below files in /etc/awall/optional/:
 }
 
 ```
+Replace "192.168.178.0/24", "172.25.1.0/24" with your ranges.
+
+
 ## monitoring.json
 ```
 {
