@@ -98,15 +98,13 @@ systemctl start named.service
 ----------------------------//-----------------------------
 
 ### SET TIME
-
-alpine:~# date --set="2024-08-14 10:07:00"
-
+```
+date --set="2024-08-14 10:07:00"
+```
 Wed Aug 14 10:07:00 CEST 2024
-
-alpine:~# hwclock --systz
-
-
-
+```
+hwclock --systz
+```
 ----------------------------//-----------------------------
 
 ### Disable service
@@ -128,7 +126,9 @@ rc-status
 ----------------------------//----------------------------
 
 ### SED
-
-sed -E '/(^$|^#)/d' input.file > input1.file  -- delete lines containing # as first character and empty lines
+```
+sed -E '/(^$|^#)/d' input.file > input1.file  
+```
+- delete lines containing # as first character and empty lines
 
 ----------------------------//----------------------------
