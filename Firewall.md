@@ -89,4 +89,11 @@ Create below files in /etc/awall/optional/:
 
 ```
 
+## Enable policies
+```
+awall enable iBlocker ping ssh apache monitoring
+awall list
+awall activate
 
+
+```
