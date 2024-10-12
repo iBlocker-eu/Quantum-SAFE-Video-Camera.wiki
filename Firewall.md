@@ -3,6 +3,8 @@
 Create below files in /etc/awall/optional/:
 
 ### iBlocker.json
+
+```
 {
   "description": "Default awall policy to protect iBlocker",
  
@@ -24,7 +26,6 @@ Create below files in /etc/awall/optional/:
   ]
  
 }
-```
 
 ```
 
