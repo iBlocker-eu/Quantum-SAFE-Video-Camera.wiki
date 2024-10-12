@@ -16,9 +16,8 @@ Create below files in /etc/awall/optional/:
   },
  
   "policy": [
-    { "in": "internet", "action": "accept" },
-    { "in": "LAN", "out": "internet", "action": "accept" },
-    { "action": "reject" } 
+    { "in": "_fw", "action": "accept" },
+    { "in": "LAN", "out": "internet", "action": "accept" }
   ],
 
   "snat": [
