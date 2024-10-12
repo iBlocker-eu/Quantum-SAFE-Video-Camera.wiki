@@ -135,19 +135,21 @@ The Grafana alerts would be received by your_ID@gmail.com
 -----------//-------------
 
 ## Install Node Exporter on iBlocker
-
+```
 apk add prometheus-node-exporter
-
-Start it with: /usr/bin/node_exporter &
-
+```
+Start it with: 
+```
+/usr/bin/node_exporter &
+```
 and check the metrics - htpp://localhost:9100/metrics
 
 Declare the new target on your monitoring server in /etc/prometheus.yml.
 
 Then add the start command to iBlocker crontab:
-
+```
 @reboot /usr/bin/node_exporter &
-
+```
 -----------//-------------
 
 
