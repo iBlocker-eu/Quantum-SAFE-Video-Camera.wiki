@@ -3,7 +3,6 @@
 Create below files in /etc/awall/optional/:
 
 ### iBlocker.json
-```
 {
   "description": "Default awall policy to protect iBlocker",
  
@@ -15,11 +14,17 @@ Create below files in /etc/awall/optional/:
   },
  
   "policy": [
-    { "in": "internet", "action": "drop" },
-    { "action": "reject" }
+    { "in": "internet", "action": "accept" },
+    { "in": "LAN", "out": "internet", "action": "accept" },
+    { "action": "reject" } 
+  ],
+
+  "snat": [
+    { "out": "internet" }
   ]
  
 }
+```
 
 ```
 
@@ -68,6 +73,7 @@ Replace "192.168.178.0/24", "172.25.1.0/24" with your ranges.
 		}
 	]
 }
+
 ```
 Install node_exporter as described at https://github.com/iBlocker-eu/AlpineAP/wiki/MONITORING
 
@@ -84,7 +90,14 @@ Install node_exporter as described at https://github.com/iBlocker-eu/AlpineAP/wi
 	      "service": "ping",
 	      "action": "accept",
  	      "flow-limit": { "count": 10, "interval": 6 }
+        },
+       {
+	      "in": "LAN",
+	      "service": "ping",
+	      "action": "accept",
+ 	      "flow-limit": { "count": 10, "interval": 6 }
         }
+
     ]
 }
 
@@ -99,9 +112,17 @@ Install node_exporter as described at https://github.com/iBlocker-eu/AlpineAP/wi
             "out": "_fw",
             "service": [ "http", "https"],
             "action": "accept"
+        },
+       {
+            "in": "LAN",
+            "out": "_fw",
+            "service": [ "http", "https"],
+            "action": "accept"
         }
+
     ]
 }
+
 
 ```
 
