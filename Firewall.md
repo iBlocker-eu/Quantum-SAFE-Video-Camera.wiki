@@ -22,7 +22,7 @@ Create below files in /etc/awall/optional/:
 
 ```
 
-ssh.json
+## ssh.json
 ```
 {
  
@@ -56,7 +56,7 @@ ssh.json
 }
 ```
 
-ping.json
+## ping.json
 ```
 {
  
