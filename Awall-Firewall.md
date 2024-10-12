@@ -1,8 +1,7 @@
 
-
 Create below files in /etc/awall/optional/:
 
-### iBlocker.json
+## iBlocker.json
 
 ```
 {
