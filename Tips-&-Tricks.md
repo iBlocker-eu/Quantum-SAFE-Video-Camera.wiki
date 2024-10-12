@@ -42,8 +42,10 @@ Write the .img files to a new SD card, formatted with 2 partitions: sdb1=FAT32, 
 ----------------------------//-----------------------------
 
 ### Grep
-
-grep -v '^#' hostapd.conf   - print file without lines starting with #
+```
+grep -v '^#' hostapd.conf  
+```
+ - print file without lines starting with #
 
 ----------------------------//-----------------------------
 
