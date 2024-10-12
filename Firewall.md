@@ -10,7 +10,8 @@ Create below files in /etc/awall/optional/:
   "variable": { "internet_if": "eth0" },
  
   "zone": {
-    "internet": { "iface": "$internet_if" }
+    "internet": { "iface": "$internet_if" },
+    "LAN": { "iface": "wlan0" }
   },
  
   "policy": [
@@ -34,9 +35,19 @@ Create below files in /etc/awall/optional/:
             "out": "_fw",
             "service": "ssh",
             "action": "accept",
+            "src": [ "192.168.178.0/24", "172.25.1.0/24", "172.25.1.12" ],
+	    "conn-limit": { "count": 3, "interval": 60 }
+        },
+        {
+            "in": "LAN",
+            "out": "_fw",
+            "service": "ssh",
+            "action": "accept",
             "src": [ "192.168.178.0/24", "172.25.1.0/24" ],
 	    "conn-limit": { "count": 3, "interval": 60 }
         }
+
+
     ]
 }
 
