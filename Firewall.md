@@ -1,1 +1,92 @@
-Awall Firewall
+## Awall Firewall
+
+Create below files in /etc/awall/optional/:
+
+### iBlocker.json
+```
+{
+  "description": "Default awall policy to protect iBlocker",
+ 
+  "variable": { "internet_if": "eth0" },
+ 
+  "zone": {
+    "internet": { "iface": "$internet_if" }
+  },
+ 
+  "policy": [
+    { "in": "internet", "action": "drop" },
+    { "action": "reject" }
+  ]
+ 
+}
+
+```
+
+ssh.json
+```
+{
+ 
+    "description": "Allow incoming SSH access (TCP/22)",
+ 
+    "filter": [
+        {
+            "in": "internet",
+            "out": "_fw",
+            "service": "ssh",
+            "action": "accept",
+            "src": [ "192.168.178.0/24", "172.25.1.0/24" ],
+	    "conn-limit": { "count": 3, "interval": 60 }
+        }
+    ]
+}
+
+```
+## monitoring.json
+```
+{
+	"description": "Monitoring via Prometheus/Grafana/node_exporter (port 9100)",
+	"filter": [
+		{
+			"in": "internet",
+			"out": "_fw",
+			"service": "hp-pdl",
+			"action": "accept"
+		}
+	]
+}
+```
+
+ping.json
+```
+{
+ 
+    "description": "Allow ping-pong",
+ 
+    "filter": [
+        {
+	      "in": "internet",
+	      "service": "ping",
+	      "action": "accept",
+ 	      "flow-limit": { "count": 10, "interval": 6 }
+        }
+    ]
+}
+
+```
+## apache.json
+```
+{
+    "description": "Allow incoming Apache HTTP/HTTPS (TCP/80 and 443) ports",
+    "filter": [
+        {
+            "in": "internet",
+            "out": "_fw",
+            "service": [ "http", "https"],
+            "action": "accept"
+        }
+    ]
+}
+
+```
+
+
