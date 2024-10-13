@@ -226,6 +226,8 @@ find  /opt/IB/MOTION/ -name "*" -type f -mtime +1 -delete
 
 @reboot /var/www/localhost/cgi-bin/modem/AT/Usb0-Reboot-Daemon.cgi &
 ```
+Note: empty_motion.sh is added without extension in crontab.
+
 --------//-------------
 
  and restart cron:
