@@ -208,7 +208,7 @@ find  /opt/IB/MOTION/ -name "*" -type f -mtime +1 -delete
 ```
 3. As root use  crontab -e and add below lines:
 ```
-*/15    *       *       *       *       run-parts /etc/periodic/15min/empty_motion.sh
+*/15    *       *       *       *       run-parts /etc/periodic/15min/empty_motion
 
 0       *       *       *       *       run-parts /etc/periodic/hourly
 
