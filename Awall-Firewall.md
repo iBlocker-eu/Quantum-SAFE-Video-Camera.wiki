@@ -1,3 +1,10 @@
+Prerequisites
+```
+apk add awall
+modprobe ip_tables
+modprobe iptable_nat
+```
+
 
 Create below files in /etc/awall/optional/:
 
