@@ -7,27 +7,23 @@ http://dl-cdn.alpinelinux.org/alpine/v3.20/community
 Launch apk update
 
 Launch below commands (as root):
-
+```
 apk add build-base v4l-utils autoconf automake bash gettext-dev v4l-utils-dev linux-headers libjpeg-turbo-dev ffmpeg-dev libmicrohttpd-dev libwebp-dev
 
 mkdir /opt/IB/MOTION    - the Motion video records location
-
+```
 Download and unzip motion-release-4.6.0.tar.gz in /home/iblocker/
-
+```
 cd /home/iblocker/motion-release-4.6.0
-
 autoreconf -fiv
-
 ./configure
-
 make
-
 make install
-
+```
  -> conf file located in /usr/local/etc/motion
-
+```
  cp motion-dist.conf motion.conf and adjust the settings with iblocker motion.conf
- 
+ ```
 
  /usr/local/bin/motion start or stop
 
