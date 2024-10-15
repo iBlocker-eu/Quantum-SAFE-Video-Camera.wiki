@@ -139,3 +139,14 @@ awall enable iBlocker ping ssh apache monitoring
 awall list
 awall activate
 ```
+
+## Uninstall
+
+After uninstall (awall disable ssh, monitoring, apache, etc and awall activate and apk del awall)  the default policy for the chains should be set to ACCEPT, otherwise not traffic possible
+```
+iptables -P INPUT ACCEPT
+iptables -P OUTPUT ACCEPT
+iptables -P FORWARD ACCEPT
+...
+```
+
