@@ -135,8 +135,23 @@ Install node_exporter as described at https://github.com/iBlocker-eu/AlpineAP/wi
     ]
 }
 
+```
+## motion.json
+```
+{
+        "description": "Motion locall accessible (port 8100)",
+        "filter": [
+                {
+                        "in": "LAN",
+                        "service": "motion",
+                        "action": "accept",
+                        "src": [ "192.168.178.0/24", "172.25.1.0/24" ]
+                }
+        ]
+}
 
 ```
+
 
 ## Enable policies
 ```
