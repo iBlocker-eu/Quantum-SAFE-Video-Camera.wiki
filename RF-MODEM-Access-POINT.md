@@ -75,13 +75,19 @@ chown apache:www-data /home/iblocker/BACKUP/
 
 Add below lines in /etc/network/interfaces
 ```
-auto usb0
+auto lo
+iface lo inet loopback
+auto eth0
+iface eth0 inet dhcp
+iface eth0 inet6 dhcp
+echo 2 > /proc/sys/net/ipv6/conf/eth0/accept_ra
 
-iface usb0 inet dhcp
-
-iface usb0 inet6 dhcp
-
-echo 2 > /proc/sys/net/ipv6/conf/usb0/accept_ra
+auto wlan0
+iface wlan0 inet static
+address 172.25.1.1/24
+iface wlan0 inet6 static
+address fdda:8765:4321:fdda::1
+netmask 64
 ```
 
 **IPv4**
