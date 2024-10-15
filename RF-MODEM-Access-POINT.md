@@ -11,9 +11,10 @@ where 80xy is the port on which the camera will be tunneled to server 8x.ab4.17z
 The same hostname should be added also in /etc/hosts.
 
 **Packets:**
+```
 apk add --no-cache musl-dev apache2 curl
 
- apk add --no-cache openrc perl perl-dev make gcc
+apk add --no-cache openrc perl perl-dev make gcc
 
 apk add --no-cache musl-dev     -mandatory for next cpan commands
 
@@ -32,16 +33,16 @@ mkdir -p /opt/IB/BLOCKED_COUNTRIES/IPSETS
 mkdir -p /var/www/localhost/cgi-bin/piwall/INSERTED
 
 chown apache:www-data /var/www/localhost/cgi-bin/piwall/INSERTED
-
+```
 iBlocker *html and *cgi scripts copied to Alpine Linux, and LTE modem attached via USB cable.
 
 
 ## Group
-
+```
 ~# addgroup apache dialout
 
 ~# addgroup iblocker apache
-
+```
 Reboot
 
 ------------------------------------------------
@@ -52,29 +53,28 @@ Reboot
 Add ExecCGI in line "Options Indexes FollowSymLinks ExecCGI"  in httpd.conf
 
 Uncomment below lines:
-
+```
  LoadModule cgi_module modules/mod_cgi.so
 
  ScriptAlias /cgi-bin/ "/var/www/localhost/cgi-bin/"
-
+```
 
 in httpd.conf
 
 ------------------------------------------------
 
 ## RIGHTS
-
+```
 mkdir /home/iblocker/BACKUP
 
 chown apache:www-data /home/iblocker/BACKUP/
-
+```
 ------------------------------------------------
 
 ## ROUTING
 
 Add below lines in /etc/network/interfaces
-
-
+```
 auto usb0
 
 iface usb0 inet dhcp
@@ -82,30 +82,30 @@ iface usb0 inet dhcp
 iface usb0 inet6 dhcp
 
 echo 2 > /proc/sys/net/ipv6/conf/usb0/accept_ra
-
+```
 
 **IPv4**
-
+```
 iptables -A FORWARD -i **usb0** -j ACCEPT
 
 iptables -t nat -A POSTROUTING -o **usb0** -j MASQUERADE
 
 /etc/init.d/iptables save
-
+```
 
 **IPv6** 
-
+```
 ip6tables -A FORWARD -i **usb0** -j ACCEPT
 
 ip6tables -t nat -A POSTROUTING -o **usb0** -j MASQUERADE
 
 /etc/init.d/ip6tables save
-
+```
 
 **Reboot.**
 
 **NOTE: in case eth0 is used (instead of usb0), below commands should be used:**
-
+```
 iptables -t nat -A POSTROUTING -o **eth0** -j MASQUERADE
 
 /etc/init.d/iptables save
@@ -113,7 +113,7 @@ iptables -t nat -A POSTROUTING -o **eth0** -j MASQUERADE
 ip6tables -t nat -A POSTROUTING -o **eth0** -j MASQUERADE
 
 /etc/init.d/ip6tables save
-
+```
 ------------------------------------------------
 ## Basic Operations
 
