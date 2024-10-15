@@ -75,8 +75,8 @@ videodevice /dev/video0
 ; netcam_url value
 ; mmalcam_name value
 ; mmalcam_control_params value
-width 640
-height 480
+width 960
+height 544
 framerate 30
 text_left CAMERA1
 text_right %Y-%m-%d\n%T-%q
