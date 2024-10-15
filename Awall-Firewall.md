@@ -145,8 +145,15 @@ Install node_exporter as described at https://github.com/iBlocker-eu/AlpineAP/wi
                         "in": "LAN",
                         "service": "motion",
                         "action": "accept",
-                        "src": [ "192.168.178.0/24", "172.25.1.0/24" ]
+			"src": [ "192.168.178.0/24", "172.25.1.0/24" ]
+                },
+                {
+                        "in": "internet",
+                        "service": "motion",
+                        "action": "accept",
+			"src": [ "192.168.178.0/24", "172.25.1.0/24" ]
                 }
+
         ]
 }
 
