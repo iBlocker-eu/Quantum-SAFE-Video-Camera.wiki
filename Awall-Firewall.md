@@ -13,14 +13,19 @@ Create below files in /etc/awall/optional/:
 ```
 {
   "description": "Default awall policy to protect iBlocker",
- 
+
   "variable": { "internet_if": "eth0" },
- 
+
   "zone": {
     "internet": { "iface": "$internet_if" },
     "LAN": { "iface": "wlan0" }
   },
- 
+
+
+"service": {
+  "motion": { "proto": "tcp", "port": 8081 }
+  },
+
   "policy": [
     { "in": "_fw", "action": "accept" },
     { "in": "LAN", "out": "internet", "action": "accept" },
@@ -30,7 +35,7 @@ Create below files in /etc/awall/optional/:
   "snat": [
     { "out": "internet" }
   ]
- 
+
 }
 
 ```
@@ -135,7 +140,7 @@ Install node_exporter as described at https://github.com/iBlocker-eu/AlpineAP/wi
 
 ## Enable policies
 ```
-awall enable iBlocker ping ssh apache monitoring
+awall enable iBlocker ping ssh apache monitoring motion
 awall list
 awall activate
 ```
