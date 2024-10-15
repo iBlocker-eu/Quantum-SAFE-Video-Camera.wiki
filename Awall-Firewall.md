@@ -151,7 +151,7 @@ Install node_exporter as described at https://github.com/iBlocker-eu/AlpineAP/wi
 }
 
 ```
-
+Replace "192.168.178.0/24", "172.25.1.0/24" with your ranges.
 
 ## Enable policies
 ```
