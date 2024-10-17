@@ -132,3 +132,10 @@ sed -E '/(^$|^#)/d' input.file > input1.file
 - delete lines containing # as first character and empty lines
 
 ----------------------------//----------------------------
+### ffmpeg
+
+Convert .avi to .mp4
+```
+ ffmpeg -i single-cam.avi -c:v libx264 -crf 18 -c:a aac -b:a 128k single-cam..mp4
+```
+----------------------------//----------------------------
