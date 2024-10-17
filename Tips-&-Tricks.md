@@ -136,6 +136,6 @@ sed -E '/(^$|^#)/d' input.file > input1.file
 
 Convert .avi to .mp4
 ```
- ffmpeg -i single-cam.avi -c:v libx264 -crf 18 -c:a aac -b:a 128k single-cam..mp4
+ ffmpeg -i single-cam.avi -c:v libx264 -crf 18 -c:a aac -b:a 128k single-cam.mp4
 ```
 ----------------------------//----------------------------
