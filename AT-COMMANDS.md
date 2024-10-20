@@ -16,9 +16,12 @@ Then use Attach button.
 
 ```AT+CGPADDR```
 
-Reply: ```+CGPADDR: 1,10.3a.12x.yzy,42.o.25.198.abc.106.144.217.0.0.0.0.0.0.0.2  
+Reply:
+ ```
++CGPADDR: 1,10.3a.12x.yzy,42.o.25.198.abc.106.144.217.0.0.0.0.0.0.0.2  
 
-[+CGPADDR: <cid>[,<PDP_addr_1>[,<PDP_addr_2>]]]```
+[+CGPADDR: <cid>[,<PDP_addr_1>[,<PDP_addr_2>]]]
+```
 
 a1.a2.a3.a4 for Ipv4
 
