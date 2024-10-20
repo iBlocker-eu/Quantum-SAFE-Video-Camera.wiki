@@ -3,11 +3,11 @@
 
 Create a second partition - ext4, aprox 1.7 GiB
 
-2. mkdir /tmp/fat32 and mount /dev/sdb1  /tmp/fat32
+2. ```mkdir /tmp/fat32``` and ```mount /dev/sdb1  /tmp/fat32```
 
-Then copy untarred .gz to /tmp/fat32 and umount /tmp/32
+Then copy untarred .gz to /tmp/fat32 and ```umount /tmp/fat32```
 
-3. Insert microSD card in Pi, login with root (without pass) and follow the setup-alpine steps:
+3. Insert microSD card in Pi, login with root (without pass) and follow the ```setup-alpine``` steps:
 
 - configure keyboard etc
 
@@ -26,7 +26,7 @@ Try boot media /media/mmcblk0p1?  yes
 
 -> Available Disks are:
 
- mmcblk0 (8.0 GB)
+ ```mmcblk0 (8.0 GB)```
 
 Which disks would you like to use? mmcblk0
 
@@ -34,7 +34,7 @@ Would you like to use it? sys  - Disk is erased and file system created
 
 Then add a new user iblocker:
 
-adduser -h /home/iblocker iblocker
+```adduser -h /home/iblocker iblocker```
 
 ## ACCESS POINT
 
@@ -70,40 +70,39 @@ iface wlan0 inet6 static
 
 ```
 
-
 --------------------------------------------------------------------------
 
 ### DNS - OPTIONAL
 Edit **/etc/resolv.conf**
-
+```
 search yourdomain.xyz 
 
 nameserver x.a.b.c
-
+```
 Uncomment  below line 
 
-#RESOLV_CONF="no"  in file **/etc/udhcpc/udhcpc.conf**
+``` #RESOLV_CONF="no" ```  in file **/etc/udhcpc/udhcpc.conf**
 
 
-**Reboot**
+``` Reboot ```
 
 ------------------------------------------------------------------------
 
 ###  DHCP SERVER
 
-Install dhcp: **apk add dhcp**
+Install dhcp: ```apk add dhcp```
 
 edit /etc/dhcp/dhcpd.conf   - **content is below**
 
 
 ## Enable ipv6 on eth0
-
+```
 apk add dhcpcd
 
 rc-update add dhcpcd
 
 rc-service  dhcpcd start
-
+```
 ------------------------------------------------------------------------
 
 **/etc/dhcp/dhcpd.conf** should contain below lines:
@@ -111,7 +110,6 @@ rc-service  dhcpcd start
 ```option domain-name "yourdpmain.xyz";
 
 option domain-name-servers yourserver.xyz;
-
 
 default-lease-time 600;
 
@@ -121,9 +119,7 @@ authoritative;
 
 log-facility local7;
 
-
 #####This is a very basic subnet declaration.
-
 
 subnet 172.25.1.0 netmask 255.255.255.0 {
 
@@ -137,9 +133,9 @@ subnet 172.25.1.0 netmask 255.255.255.0 {
 ```
 
 
-**rc-update add dhcpd**
+```rc-update add dhcpd```
 
-**rc-service dhcpd start**- or started after reboot!!!
+```rc-service dhcpd start``` - or started after reboot!!!
 
 **Note**: DHCP IPv6 server not ready yet.
 
@@ -153,38 +149,36 @@ Here is how to enable Network Address Translation (NAT) on an Alpine Linux serve
 
 ### IPv4
 
-echo "net.ipv4.ip_forward=1" | tee -a /etc/sysctl.conf
+```echo "net.ipv4.ip_forward=1" | tee -a /etc/sysctl.conf```
 
-Save: sysctl -w 
+Save: ```sysctl -w``` 
 
-Display: sysctl -p 
-
-
+Display: ```sysctl -p ```
+```
 apk add iptables ipset
 
- rc-update add iptables
-
+rc-update add iptables
+```
 --- wlan0 is the internal interface ---
 
- iptables -A FORWARD -i wlan0 -j ACCEPT
+``` iptables -A FORWARD -i wlan0 -j ACCEPT```
 
 --- eth0 is the external interface (connected to the internet) ---
-
+```
  iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 
  /etc/init.d/iptables save
-
+```
  
  
 ### IPv6
 
+```echo "net.ipv6.conf.all.forwarding=1" | tee -a /etc/sysctl.conf```
 
-echo "net.ipv6.conf.all.forwarding=1" | tee -a /etc/sysctl.conf
-
-Save: sysctl -w
+Save: ```sysctl -w```
    
-Display: sysctl -p   
-
+Display: ```sysctl -p```   
+```
 apk add ip6tables 
 
 rc-update add ip6tables
@@ -194,23 +188,23 @@ ip6tables -A FORWARD -i wlan0 -j ACCEPT
 ip6tables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 
 /etc/init.d/ip6tables save
-
+```
 **Note**: DHCP IPv6 server not ready yet.
 
 
 ### TEST IPV6 Connectivity
 
 On ubuntu for example: 
-
+```
 ip addr add dev wlan0 fdda:8765:4321:fdda::10/64
 
 ip -6 route add default via fdda:8765:4321:fdda::1
-
+```
 
 Then test-ipv6 is ok:
-
+```
 traceroute6 www.google.com or http://test-ipv6.com
-
+```
 traceroute to www.google.com (2a00:1450:4001:806::2004) from fdda:8765:4321:fdda::10, 30 hops max, 24 byte packets
 
  1  gateway (fdda:8765:4321:fdda::1)  4,0680 ms  1,0228 ms  0,9290 ms
@@ -220,13 +214,13 @@ traceroute to www.google.com (2a00:1450:4001:806::2004) from fdda:8765:4321:fdda
 ------------------------------------------------------------------------
  
 ## HOSTAPD
- 
+ ```
  apk add hostapd
 
  rc-service hostapd start
 
  rc-update add hostapd
-
+```
 
  
  **/etc/hostapd/hostapd.conf** should contain below lines:
