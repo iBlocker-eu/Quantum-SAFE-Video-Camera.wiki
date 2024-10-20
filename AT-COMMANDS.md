@@ -36,3 +36,6 @@ Note: IPv6 address obtained on LTE will be prefixed with a constant 8 byte addre
 
 ```at+creg?```
 -> 0,1.  1 means registered to home network
+
+
+![](https://www.2transfer.eu/github/basicops.jpg)
