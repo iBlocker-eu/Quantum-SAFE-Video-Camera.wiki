@@ -1,3 +1,4 @@
 Welcome to the AlpineAP wiki!
 
-![](https://www.2transfer.eu/iblocker/camera/Wireless-CAMERA.pdf)
+<a href="https://www.2transfer.eu/iblocker/camera/Wireless-CAMERA.pdf">SECURED Wireless CAMERA 
+& Access POINT</a>
