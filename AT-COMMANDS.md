@@ -1,24 +1,24 @@
 
 ### Attach to LTE
 
-**AT+CNMP**  - 38 means LTE only
+```AT+CNMP```  - 38 means LTE only
 
-**at+cgdcont=1,"ip","live.vodafone.com"**
+```at+cgdcont=1,"ip","live.vodafone.com"```
 
 or
 
-**at+cgdcont=1,"ip","internet"**
+```at+cgdcont=1,"ip","internet"```
 
 Then use Attach button.
 
 
 ### Check IP address:
 
-**AT+CGPADDR**
+```AT+CGPADDR```
 
-Reply: +CGPADDR: 1,10.3a.12x.yzy,42.o.25.198.abc.106.144.217.0.0.0.0.0.0.0.2  
+Reply: ```+CGPADDR: 1,10.3a.12x.yzy,42.o.25.198.abc.106.144.217.0.0.0.0.0.0.0.2  
 
-[+CGPADDR: <cid>[,<PDP_addr_1>[,<PDP_addr_2>]]]
+[+CGPADDR: <cid>[,<PDP_addr_1>[,<PDP_addr_2>]]]```
 
 a1.a2.a3.a4 for Ipv4
 
@@ -29,10 +29,10 @@ Note: IPv6 address obtained on LTE will be prefixed with a constant 8 byte addre
 "FE.80.00.00.00.00.00.00" if network has not provided
 
 
-**at+csq**
+```at+csq```
 
    is  +CSQ: 20,99  when attached to LTE
 
 
-**at+creg?**
+```at+creg?```
 -> 0,1.  1 means registered to home network
