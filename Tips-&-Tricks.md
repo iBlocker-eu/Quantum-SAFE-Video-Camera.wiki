@@ -1,3 +1,14 @@
+### Create a limited user
+```
+sudo adduser limiteduser --shell=/bin/false --no-create-home
+```
+Add below lines in /etc/ssh/sshd_config
+```
+Match user limiteduser
+   ForceCommand /bin/false
+```
+
+
 ### Resize the partition
 ```
 apk add --no-cache e2fsprogs-extra
