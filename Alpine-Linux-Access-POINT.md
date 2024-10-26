@@ -18,11 +18,11 @@ af    al    am    ara   at    az    ba    bd    be    bg    br    brai  by    ca
 ir    is    it    jp    ke    kg    kr    kz    la    latam lk    lt    lv    ma    md    me    mk    ml    mm    mt    my    ng    nl    no    nz    ph    pk    pl    pt    ro    rs    ru    se    si    sk    sy    th    tj    
 tm    tr    tw    ua    us    uz    vn    
 
-Select keyboard layout: [none] 
+Select keyboard layout: [de] 
 de-T3             de-deadacute      de-deadgraveacute de-deadtilde      de-dsb            de-dsb_qwertz     de-dvorak         de-e1             de-e2             de-mac            de-mac_nodeadkeys de-neo            
 de-nodeadkeys     de-qwerty         de-ro             de-ro_nodeadkeys  de-ru             de-tr             de-us             de                
 
-Select variant (or 'abort'): 
+Select variant (or 'abort'): [de] 
  * Setting keymap ... [ ok ]
 
  Hostname
@@ -32,11 +32,13 @@ Enter system hostname (fully qualified form, e.g. 'foo.example.org') [localhost]
 -----------
 Available interfaces are: eth0 wlan0.
 Enter '?' for help on bridges, bonding and vlans.
-Which one do you want to initialize? (or '?' or 'done') [eth0] Ip address for eth0? (or 'dhcp', 'none', '?') [dhcp] Available interfaces are: wlan0.
+Which one do you want to initialize? (or '?' or 'done') [eth0] 
+Ip address for eth0? (or 'dhcp', 'none', '?') [dhcp] 
+Available interfaces are: wlan0.
 Enter '?' for help on bridges, bonding and vlans.
-Which one do you want to initialize? (or '?' or 'done') [wlan0] 
-Do you want to do any manual network configuration? (y/n) [n] udhcpc: started, v1.36.1
-udhcpc: broadcasting discover
+Which one do you want to initialize? (or '?' or 'done') [done] 
+Do you want to do any manual network configuration? (y/n) [n] 
+udhcpc: started, v1.36.1
 udhcpc: broadcasting discover
 udhcpc: broadcasting select for 192.168.178.61, server 192.168.178.1
 udhcpc: lease of 192.168.178.61 obtained from 192.168.178.1, lease time 864000
@@ -92,14 +94,20 @@ Updating repository indexes... done.
 
  User
 ------
-Setup a user? (enter a lower-case loginname, or 'no') [no] Full name for user iblocker [iblocker] Changing password for iblocker
+Setup a user? (enter a lower-case loginname, or 'no') [no] iblocker
+Full name for user iblocker [iblocker] 
+Changing password for iblocker
 New password: 
 Retype password: 
 passwd: password for iblocker changed by root
-Enter ssh key or URL for iblocker (or 'none') [none] (1/1) Installing doas (6.8.2-r7)
+
+Enter ssh key or URL for iblocker (or 'none') [none] 
+(1/1) Installing doas (6.8.2-r7)
 Executing busybox-1.36.1-r29.trigger
 OK: 23 MiB in 37 packages
-Which ssh server? ('openssh', 'dropbear' or 'none') [openssh]  * service sshd added to runlevel default
+
+Which ssh server? ('openssh', 'dropbear' or 'none') [openssh]  
+* service sshd added to runlevel default
  * Caching service dependencies ... [ ok ]
 ssh-keygen: generating new host keys: RSA ECDSA ED25519 
  * Starting sshd ... [ ok ]
@@ -107,7 +115,6 @@ ssh-keygen: generating new host keys: RSA ECDSA ED25519
  Disk & Install
 ----------------
 No disks available. Try boot media /media/mmcblk0p1? (y/n) [y] 
-
 * WARNING: you are stopping a sysinit service
  * Unmounting /.modloop ... [ ok ]
 Available disks are:
