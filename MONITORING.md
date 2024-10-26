@@ -150,6 +150,16 @@ Then add the start command to iBlocker crontab:
 ```
 @reboot /usr/bin/node_exporter &
 ```
+Add the iblocker_IP:9100 in /etc/prometheus/prometheus.yml at target section:
+```
+- targets: ['192.168.178.ab:9100', '192.168.178.cd:9100', 'iblocker_IP:9100']
+```
+Restart Grafana/Prometheus server:
+```
+docker-compose restart
+```
+
+
 -----------//-------------
 
 
