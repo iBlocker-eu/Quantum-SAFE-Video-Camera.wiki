@@ -162,6 +162,8 @@ The iBlocker would be visible in Grafana:
 
 ![](https://www.2transfer.eu/iblocker/camera/grafana.png)
 
+![](https://www.2transfer.eu/iblocker/camera/cpu.png)
+
 -----------//-------------
 
 
