@@ -8,15 +8,125 @@ Create a second partition - ext4, aprox 1.7 GiB
 Then copy untarred .gz to /tmp/fat32 and ```umount /tmp/fat32```
 
 3. Insert microSD card in Pi, login with root (without pass) and follow the ```setup-alpine``` steps:
+```
+ALPINE LINUX INSTALL
+----------------------
 
-- configure keyboard etc
+ Keymap
+--------
+af    al    am    ara   at    az    ba    bd    be    bg    br    brai  by    ca    ch    cm    cn    cz    de    dk    dz    ee    epo   es    fi    fo    fr    gb    ge    gh    gr    hr    hu    id    ie    il    in    iq    
+ir    is    it    jp    ke    kg    kr    kz    la    latam lk    lt    lv    ma    md    me    mk    ml    mm    mt    my    ng    nl    no    nz    ph    pk    pl    pt    ro    rs    ru    se    si    sk    sy    th    tj    
+tm    tr    tw    ua    us    uz    vn    
 
-- initialize eth0, dhcp; For wlan0  select - done and add no manual config
+Select keyboard layout: [none] 
+de-T3             de-deadacute      de-deadgraveacute de-deadtilde      de-dsb            de-dsb_qwertz     de-dvorak         de-e1             de-e2             de-mac            de-mac_nodeadkeys de-neo            
+de-nodeadkeys     de-qwerty         de-ro             de-ro_nodeadkeys  de-ru             de-tr             de-us             de                
 
-- enable chrony as NTP - mandatory for APK Mirror -> Select (f) Find and use fastest mirror
+Select variant (or 'abort'): 
+ * Setting keymap ... [ ok ]
 
-- select openssh as ssh server
+ Hostname
+----------
+Enter system hostname (fully qualified form, e.g. 'foo.example.org') [localhost] 
+ Interface
+-----------
+Available interfaces are: eth0 wlan0.
+Enter '?' for help on bridges, bonding and vlans.
+Which one do you want to initialize? (or '?' or 'done') [eth0] Ip address for eth0? (or 'dhcp', 'none', '?') [dhcp] Available interfaces are: wlan0.
+Enter '?' for help on bridges, bonding and vlans.
+Which one do you want to initialize? (or '?' or 'done') [wlan0] 
+Do you want to do any manual network configuration? (y/n) [n] udhcpc: started, v1.36.1
+udhcpc: broadcasting discover
+udhcpc: broadcasting discover
+udhcpc: broadcasting select for 192.168.178.61, server 192.168.178.1
+udhcpc: lease of 192.168.178.61 obtained from 192.168.178.1, lease time 864000
 
+ Root Password
+---------------
+Changing password for root
+New password: 
+Retype password: 
+passwd: password for root changed by root
+
+ Timezone
+----------
+Africa/            Australia/         Cuba               Etc/               GMT+0              Iceland            Kwajalein          NZ                 Poland             UCT                Zulu
+America/           Brazil/            EET                Europe/            GMT-0              Indian/            Libya              NZ-CHAT            Portugal           US/                leap-seconds.list
+Antarctica/        CET                EST                Factory            GMT0               Iran               MET                Navajo             ROC                UTC                posixrules
+Arctic/            CST6CDT            EST5EDT            GB                 Greenwich          Israel             MST                PRC                ROK                Universal
+Asia/              Canada/            Egypt              GB-Eire            HST                Jamaica            MST7MDT            PST8PDT            Singapore          W-SU
+Atlantic/          Chile/             Eire               GMT                Hongkong           Japan              Mexico/            Pacific/           Turkey             WET
+
+Which timezone are you in? [UTC] Europe
+
+What sub-timezone of 'Europe' are you in? Berlin
+ * WARNING: clock skew detected!
+ * Seeding random number generator ...
+ * Saving 256 bits of creditable seed for next boot
+ [ ok ]
+ * WARNING: clock skew detected!
+ * Starting busybox acpid ... [ ok ]
+ * Starting busybox crond ... [ ok ]
+
+ Proxy
+-------
+HTTP/FTP proxy URL? (e.g. 'http://proxy:8080', or 'none') [none] 
+ Network Time Protocol
+-----------------------
+Mon Apr  8 08:09:58 CEST 2024
+Which NTP client to run? ('busybox', 'openntpd', 'chrony' or 'none') [chrony]  * service chronyd added to runlevel default
+ * Starting chronyd ... [ ok ]
+
+ APK Mirror
+------------
+ (f)    Find and use fastest mirror
+ (s)    Show mirrorlist
+ (r)    Use random mirror
+ (e)    Edit /etc/apk/repositories with text editor
+ (c)    Community repo enable
+ (skip) Skip setting up apk repositories
+
+Enter mirror number or URL: [1] 
+Added mirror dl-cdn.alpinelinux.org
+Updating repository indexes... done.
+
+ User
+------
+Setup a user? (enter a lower-case loginname, or 'no') [no] Full name for user iblocker [iblocker] Changing password for iblocker
+New password: 
+Retype password: 
+passwd: password for iblocker changed by root
+Enter ssh key or URL for iblocker (or 'none') [none] (1/1) Installing doas (6.8.2-r7)
+Executing busybox-1.36.1-r29.trigger
+OK: 23 MiB in 37 packages
+Which ssh server? ('openssh', 'dropbear' or 'none') [openssh]  * service sshd added to runlevel default
+ * Caching service dependencies ... [ ok ]
+ssh-keygen: generating new host keys: RSA ECDSA ED25519 
+ * Starting sshd ... [ ok ]
+
+ Disk & Install
+----------------
+No disks available. Try boot media /media/mmcblk0p1? (y/n) [y] 
+
+* WARNING: you are stopping a sysinit service
+ * Unmounting /.modloop ... [ ok ]
+Available disks are:
+  mmcblk0	(31.9 GB  )
+
+Which disk(s) would you like to use? (or '?' for help or 'none') [mmcblk0] 
+The following disk is selected:
+  mmcblk0	(31.9 GB  )
+
+How would you like to use it? ('sys', 'data', 'crypt', 'lvm' or '?' for help) [sys] 
+/sbin/update-raspberrypi-bootloader: WARNING: no kernel found
+
+WARNING: The following disk(s) will be erased:
+  mmcblk0	(31.9 GB  )
+
+WARNING: Erase the above disk(s) and continue? (y/n) y
+
+Please reboot!
+```
 
 
 ### DISK & install
