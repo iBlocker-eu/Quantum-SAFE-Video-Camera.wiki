@@ -76,7 +76,8 @@ HTTP/FTP proxy URL? (e.g. 'http://proxy:8080', or 'none') [none]
  Network Time Protocol
 -----------------------
 Mon Apr  8 08:09:58 CEST 2024
-Which NTP client to run? ('busybox', 'openntpd', 'chrony' or 'none') [chrony]  * service chronyd added to runlevel default
+Which NTP client to run? ('busybox', 'openntpd', 'chrony' or 'none') [chrony]  
+ * service chronyd added to runlevel default
  * Starting chronyd ... [ ok ]
 
  APK Mirror
