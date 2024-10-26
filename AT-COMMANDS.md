@@ -12,7 +12,7 @@ or
 Then use Attach button.
 
 
-### Check IP address:
+### Check IP address
 
 ```AT+CGPADDR```
 
