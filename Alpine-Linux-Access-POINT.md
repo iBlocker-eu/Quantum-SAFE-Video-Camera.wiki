@@ -1,7 +1,7 @@
 ## INSTALL OS
 1. Create a 300 MiB FAT32 Partition and copy the content of untarred alpine-rpi-3.20.1-aarch64.tar.gz from https://alpinelinux.org/downloads/.
 
-Create a second partition - ext4, aprox 1.7 GiB
+Create a second partition - ext4, for the rest of the available space
 
 2. ```mkdir /tmp/fat32``` and ```mount /dev/sdb1  /tmp/fat32```
 
