@@ -140,7 +140,7 @@ After reboot set the time with below command (if necessary):
 date --set="2024-10-14 10:07:00"
 ```
 
-In case an LTE modem is attached on USB port, it could be needed also the below command:
+In case a LTE modem is attached to USB 3.0 port, it could be needed also the below command:
 ```
 ifup usb0
 ```
