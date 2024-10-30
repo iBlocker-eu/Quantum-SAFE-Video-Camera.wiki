@@ -135,6 +135,11 @@ WARNING: Erase the above disk(s) and continue? (y/n) y
 
 Please reboot!
 ```
+After reboot set the time with below command (if necessary):
+```
+date --set="2024-10-14 10:07:00"
+```
+
 
 ## ACCESS POINT
 
