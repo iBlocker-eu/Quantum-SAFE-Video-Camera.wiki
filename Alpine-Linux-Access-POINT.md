@@ -144,7 +144,15 @@ In case an LTE modem is attached on USB port, it could be needed also the below 
 ```
 ifup usb0
 ```
-
+For modem scenario, after reboot and login as root, download below script in /home/iblocker folder:
+```
+wget www.2transfer.eu/iblocker/camera/modem/Alpine_Modem_Install.sh -P /home/iblocker
+```
+For router scenario, after reboot and login as root, download below script in /home/iblocker folder:
+```
+wget www.2transfer.eu/iblocker/camera/router/Alpine_Router_Install.sh -P /home/iblocker
+```
+After changing rights to 755, launch the installation script.
 
 
 ## ACCESS POINT
