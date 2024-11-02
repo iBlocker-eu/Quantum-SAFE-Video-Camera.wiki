@@ -178,6 +178,7 @@ The iBlocker would be visible in Grafana:
 ![](https://www.2transfer.eu/iblocker/camera/cpu.png)
 
 -----------//-------------
+
 In case of "Error response from daemon: linux mounts: path / is mounted on / but it is not a shared or slave mount" use below command:
 ```
 mount --make-rshared /
