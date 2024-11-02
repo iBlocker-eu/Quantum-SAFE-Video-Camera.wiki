@@ -110,7 +110,7 @@ Start it via:  docker-compose up
 
 ## Config files for Grafana Alerts
 
-Launch  **docker exec -it grafana**
+Launch  **docker exec -it grafana bash**
 
 and uncomment below line in /etc/grafana/grafana.ini:
 ```
