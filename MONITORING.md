@@ -1,5 +1,14 @@
 # Prometheus & Grafana
 
+Install Docker on your server (192.168.178.78 in this example)
+```
+apk add docker
+addgroup ${USER} docker
+rc-update add docker default
+service docker start
+apk add docker-cli-compose
+```
+
 On your monitoring server, as root create below /etc/prometheus/docker-compose.yml file.
 
 ```
