@@ -93,6 +93,8 @@ scrape_configs:
        - targets: ['192.168.178.78:8080', '192.168.178.78:9100']
 
 ```
+Replace 192.168.178.78 with your server IP and adjust accordingly the other IPs.
+
 Start it via:  docker-compose up
 
 -----------//-------------
