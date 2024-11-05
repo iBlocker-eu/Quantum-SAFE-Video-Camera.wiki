@@ -197,3 +197,12 @@ and relaunch
 ```
 docker-compose up -d
 ```
+
+In case Prometheus "out of bounds error" and metrics in Grafana are not displayed:
+
+```
+docker exec -it prometheus sh
+cd  data
+rm -rf 0* wal/0* wal/checkpoint.0*
+```
+
