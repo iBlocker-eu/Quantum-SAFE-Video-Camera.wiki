@@ -24,6 +24,8 @@ services:
   prometheus:
     image: prom/prometheus:latest
     container_name: prometheus
+    environment:
+     - TZ=Europe/Berlin
     ports:
       - "9090:9090"
     volumes:
@@ -32,7 +34,8 @@ services:
     restart: unless-stopped
     command:
          - "--config.file=/config/prometheus.yml"
-         - "--enable-feature=remote-write-receiver"
+         - "--log.level=debug"
+         - "--web.enable-remote-write-receiver"
 
   grafana:
     image: grafana/grafana:latest
@@ -42,17 +45,21 @@ services:
     volumes:
       - grafana-data:/var/lib/grafana
     restart: unless-stopped
+    environment:
+     - TZ=Europe/Berlin
 
   node_exporter:
     image: quay.io/prometheus/node-exporter:latest
     container_name: node_exporter
     command:
-      - "--path.rootfs=/host"
+      - "--path.rootfs=/"
     network_mode: host
     pid: host
     restart: unless-stopped
     volumes:
-      - /:/host:ro,rslave
+      - /:/rootfs:ro
+    environment:
+     - TZ=Europe/Berlin
 
   cadvisor:
      image: gcr.io/cadvisor/cadvisor:latest
@@ -69,6 +76,9 @@ services:
        - /dev/kmsg
      privileged: true
      restart: unless-stopped
+     environment:
+     - TZ=Europe/Berlin
+
 ```
 
 Then create /etc/prometheus/prometheus.yml
@@ -89,20 +99,20 @@ scrape_configs:
     # Override the global default and scrape targets from this job every 5 seconds.
      scrape_interval: 5s
      static_configs:
-      - targets: ['192.168.178.78:9090']
+      - targets: ['192.168.178.36:9090']
 
   # Example job for node_exporter
    - job_name: 'node_exporter'
      static_configs:
-       - targets: ['192.168.178.78:9100', '192.168.178.33:9100', '192.168.178.32:9100']
+       - targets: ['192.168.178.36:9100', '192.168.178.33:9100', '192.168.178.32:9100', '192.168.178.27:9100', '192.168.178.161:9100', '192.168.178.141:9100', '192.168.178.21:9116', '192.168.178.200:9115', '192.168.178.30:9100', '192.168.178.28:9100', '192.168.178.32:9100', '192.168.178.61:9100']
 
   # Example job for cadvisor
    - job_name: 'cadvisor'
      static_configs:
-       - targets: ['192.168.178.78:8080', '192.168.178.78:9100']
+       - targets: ['192.168.178.36:8080', '192.168.178.36:9100']
 
 ```
-Replace 192.168.178.78 with your server IP and adjust accordingly the other IPs.
+Replace 192.168.178.36 with your server IP and adjust accordingly the other IPs.
 
 Start it via:  docker-compose up
 
