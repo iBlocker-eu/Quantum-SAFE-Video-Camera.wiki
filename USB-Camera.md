@@ -29,23 +29,19 @@ make install
 
 As root edit crontab (crontab -e) and add below lines:
 ```
-*/15    *       *       *       *       run-parts /etc/periodic/15min/empty_motion
-
-0       *       *       *       *       run-parts /etc/periodic/hourly
-
+# do daily/weekly/monthly maintenance
+# min   hour    day     month   weekday command
+#*/15    *       *       *       *       /etc/periodic/15min/empty_motion
+0       *       *       *       *       /etc/periodic/hourly/empty_motion
 0       2       *       *       *       run-parts /etc/periodic/daily
-
 0       3       *       *       6       run-parts /etc/periodic/weekly
-
 0       5       1       *       *       run-parts /etc/periodic/monthly
-
+@reboot /var/www/localhost/cgi-bin/modem/AT/ushubctl-reset-hub.cgi
 @reboot /var/www/localhost/cgi-bin/piwall/camera.cgi &
-
 @reboot /var/www/localhost/cgi-bin/piwall/check_ssh_tunnel.cgi &
-
 @reboot /var/www/localhost/cgi-bin/modem/AT/Read_SMS_Daemon.cgi &
-
 @reboot /var/www/localhost/cgi-bin/modem/AT/Usb0-Reboot-Daemon.cgi &
+
 ```
 
 Save and exit.
@@ -204,22 +200,17 @@ find  /opt/IB/MOTION/ -name "*" -type f -mtime +1 -delete
 ```
 3. As root use  crontab -e and add below lines:
 ```
-*/15    *       *       *       *       run-parts /etc/periodic/15min/empty_motion
-
-0       *       *       *       *       run-parts /etc/periodic/hourly
-
+# do daily/weekly/monthly maintenance
+# min   hour    day     month   weekday command
+#*/15    *       *       *       *       /etc/periodic/15min/empty_motion
+0       *       *       *       *       /etc/periodic/hourly/empty_motion
 0       2       *       *       *       run-parts /etc/periodic/daily
-
 0       3       *       *       6       run-parts /etc/periodic/weekly
-
 0       5       1       *       *       run-parts /etc/periodic/monthly
-
+@reboot /var/www/localhost/cgi-bin/modem/AT/ushubctl-reset-hub.cgi
 @reboot /var/www/localhost/cgi-bin/piwall/camera.cgi &
-
 @reboot /var/www/localhost/cgi-bin/piwall/check_ssh_tunnel.cgi &
-
 @reboot /var/www/localhost/cgi-bin/modem/AT/Read_SMS_Daemon.cgi &
-
 @reboot /var/www/localhost/cgi-bin/modem/AT/Usb0-Reboot-Daemon.cgi &
 ```
 Note: empty_motion.sh is added without extension in crontab.
