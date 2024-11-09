@@ -392,6 +392,25 @@ wpa=2
 wpa_passphrase=Test#1234
 ```
 -----------------------------------//-----------------------------------------
+## CRONTAB
+
+Use ```crontab -e``` and below lines:
+
+```
+# do daily/weekly/monthly maintenance
+# min   hour    day     month   weekday command
+#*/15    *       *       *       *       /etc/periodic/15min/empty_motion
+0       *       *       *       *       /etc/periodic/hourly/empty_motion
+0       2       *       *       *       run-parts /etc/periodic/daily
+0       3       *       *       6       run-parts /etc/periodic/weekly
+0       5       1       *       *       run-parts /etc/periodic/monthly
+@reboot /var/www/localhost/cgi-bin/modem/AT/ushubctl-reset-hub.cgi
+@reboot /var/www/localhost/cgi-bin/piwall/camera.cgi &
+@reboot /var/www/localhost/cgi-bin/piwall/check_ssh_tunnel.cgi &
+@reboot /var/www/localhost/cgi-bin/modem/AT/Read_SMS_Daemon.cgi &
+@reboot /var/www/localhost/cgi-bin/modem/AT/Usb0-Reboot-Daemon.cgi &
+
+```
 
 
 After reeboot the iBlocker-ALPINE should be available.
