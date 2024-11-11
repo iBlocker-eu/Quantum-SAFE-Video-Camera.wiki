@@ -432,9 +432,171 @@ Below files are created in ```/etc/awall/optional``` and  firewall is started wi
 
 ```awall enable iBlocker ping ssh motion apache monitoring
 awall list
-awall activate```
+awall activate
+```
+Firewall Files located in /etc/awall/optional:
+
+**iBlocker.json**
+```
+{
+  "description": "Default awall policy to protect iBlocker",
+
+  "variable": { "internet_if": "eth0" },
+
+  "zone": {
+    "internet": { "iface": "" },
+    "LAN": { "iface": "wlan0" }
+  },
 
 
+"service": {
+  "motion": { "proto": "tcp", "port": 8081 },
+  "prometheus": { "proto": "tcp", "port": 9090 }
+  },
+
+  "policy": [
+    { "in": "_fw", "action": "accept" },
+    { "in": "LAN", "out": "internet", "action": "accept" },
+    { "in": "internet", "action": "drop" }
+],
+
+  "snat": [
+    { "out": "internet" }
+  ]
+
+}
+```
+**ssh.json**
+```
+{
+    "description": "Allow incoming SSH access (TCP/22)",
+
+    "filter": [
+        {
+            "in": "internet",
+            "out": "_fw",
+            "service": "ssh",
+            "action": "accept",
+            "src": [ "192.168.178.0/24", "172.25.1.0/24"],
+            "conn-limit": { "count": 3, "interval": 60 }
+        },
+        {
+            "in": "LAN",
+            "out": "_fw",
+            "service": "ssh",
+            "action": "accept",
+            "src": [ "192.168.178.0/24", "172.25.1.0/24" ],
+            "conn-limit": { "count": 3, "interval": 60 }
+        }
+
+
+    ]
+}
+```
+**ping.json**
+```
+{
+    "description": "Allow ping-pong",
+
+    "filter": [
+        {
+              "in": "internet",
+              "service": "ping",
+              "action": "accept",
+              "flow-limit": { "count": 10, "interval": 6 }
+        },
+       {
+              "in": "LAN",
+              "service": "ping",
+              "action": "accept",
+              "flow-limit": { "count": 10, "interval": 6 }
+        }
+
+    ]
+}
+```
+**monitoring.json**
+```
+{
+        "description": "Monitoring via Prometheus/Grafana/node_exporter (port 9100)",
+        "filter": [
+                {
+                        "in": "internet",
+                        "out": "_fw",
+                        "service": "hp-pdl",
+                        "action": "accept"
+                }
+        ]
+}
+
+```
+**apache.json**
+```
+{
+    "description": "Allow incoming Apache HTTP/HTTPS (TCP/80 and 443) ports",
+    "filter": [
+        {
+            "in": "internet",
+            "out": "_fw",
+            "service": [ "http", "https"],
+            "action": "accept"
+        },
+       {
+            "in": "LAN",
+            "out": "_fw",
+            "service": [ "http", "https"],
+            "action": "accept"
+        }
+
+    ]
+}
+
+```
+**prometheus.json**
+```
+{
+    "description": "Allow incoming SSH access (TCP/9090)",
+
+    "filter": [
+        {
+            "in": "internet",
+            "out": "_fw",
+            "service": "ssh",
+            "action": "accept",
+            "src": [ "192.168.178.0/24", "172.25.1.0/24"],
+            "conn-limit": { "count": 3, "interval": 60 }
+        },
+        {
+            "in": "LAN",
+            "out": "_fw",
+            "service": "ssh",
+            "action": "accept",
+            "src": [ "192.168.178.0/24", "172.25.1.0/24" ],
+            "conn-limit": { "count": 3, "interval": 60 }
+        }
+    ]
+}
+
+```
+**motion.json**
+```
+{
+        "description": "Motion local accessible (port 8081)",
+        "filter": [
+                {
+                        "in": "LAN",
+                        "service": "motion",
+                        "action": "accept"
+                },
+                {
+                        "in": "internet",
+                        "service": "motion",
+                        "action": "accept"
+                }
+        ]
+}
+
+```
 
 -----------------------------------//-----------------------------------------
 
