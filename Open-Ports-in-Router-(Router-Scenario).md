@@ -14,7 +14,7 @@ You will see the curl command added in "crontab -l".
 
 Then user could access his camera from everywhere,  via http://your_name.freemyip.com:8085
 
-For a Fritxbox user should go to Internet->Permit Access->Add device for sharing->New Sharing->Port Sharing->Tcp->8081 as Port to device and 8085 as Port
+For a Fritzbox user should go to Internet->Permit Access->Add device for sharing->New Sharing->Port Sharing->Tcp->8081 as Port to device and 8085 as Port
  requested externally.
 
 -----------------------------------//-----------------------------------------
