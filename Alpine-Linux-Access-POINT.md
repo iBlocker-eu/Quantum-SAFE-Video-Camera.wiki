@@ -139,20 +139,24 @@ After reboot set the time with below command (if necessary):
 ```
 date --set="2024-10-14 10:07:00"
 ```
+For router scenario, after reboot and login as root, download below script in /home/iblocker folder:
+```
+wget www.2transfer.eu/iblocker/camera/router/Alpine_Router_Install_OK.sh -P /home/iblocker
+```
 
 In case a LTE modem is attached to USB 3.0 port, it could be needed also the below command:
 ```
 ifup usb0
 ```
-For modem scenario, after reboot and login as root, download below script in /home/iblocker folder:
+For modem scenario (UNDER_DEV), after reboot and login as root, download below script in /home/iblocker folder:
 ```
 wget www.2transfer.eu/iblocker/camera/modem/Alpine_Modem_Install.sh -P /home/iblocker
 ```
-For router scenario, after reboot and login as root, download below script in /home/iblocker folder:
-```
-wget www.2transfer.eu/iblocker/camera/router/Alpine_Router_Install.sh -P /home/iblocker
-```
+
 After changing rights to 755, launch the installation script.
+
+The sript would perform the steps described below.
+
 
 
 ## ACCESS POINT
