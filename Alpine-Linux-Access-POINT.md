@@ -156,7 +156,7 @@ wget www.2transfer.eu/iblocker/camera/modem/Alpine_Modem_Install.sh -P /home/ibl
 
 After changing rights to 755, launch the installation script.
 
-The sript would perform the steps described below.
+The sript would perform the steps described from "Access Point" section to the "Firewall" section.
 
 -----------------------------------//-----------------------------------------
 
