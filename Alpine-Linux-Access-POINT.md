@@ -597,6 +597,14 @@ Firewall Files located in /etc/awall/optional:
 }
 
 ```
+In case user needs to restrict access to camera, he has to add some lines under "action". 
+E.g.
+```
+                        "action": "accept",
+                        "src": [ "192.168.178.0/24", "172.25.1.0/24" ]
+
+```
+
 
 -----------------------------------//-----------------------------------------
 
