@@ -1,6 +1,6 @@
 When iBlocker is connected to the Internet router via eth, and in case the user need to access his camera (e.g. http://your_name.freemyip.com:port) he could follow below steps:
 
-1. Load https://freemyip.com/ and claim your domain: your_name.freemyip.com  and go to "How to use it" -> Linux or Raspbian
+1. Load https://freemyip.com/ and claim your domain: ```your_name.freemyip.com```  and go to "How to use it" -> Linux or Raspbian
 
 2. Copy the displayed command:
 ```
