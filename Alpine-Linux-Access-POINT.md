@@ -158,7 +158,7 @@ After changing rights to 755, launch the installation script.
 
 The sript would perform the steps described below.
 
-
+-----------------------------------//-----------------------------------------
 
 ## ACCESS POINT
 
@@ -420,3 +420,10 @@ Use ```crontab -e``` and below lines:
 
 After reeboot the iBlocker-ALPINE should be available.
 Attach your Wifi device using passw=Test#1234 and check the Internet connectivity, including the https://test-ipv6.com/
+
+-----------------------------------//-----------------------------------------
+
+##Awall FIREWALL
+
+
+
