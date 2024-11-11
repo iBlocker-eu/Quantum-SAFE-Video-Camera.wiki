@@ -422,8 +422,23 @@ After reeboot the iBlocker-ALPINE should be available.
 Attach your Wifi device using passw=Test#1234 and check the Internet connectivity, including the https://test-ipv6.com/
 
 -----------------------------------//-----------------------------------------
-
 ## Awall FIREWALL
+
+The following steps will install and configure the Firewall:
+```
+apk add AWALL
+```
+Below files are created in ```/etc/awall/optional``` and  firewall is started with below commands:
+
+```awall enable iBlocker ping ssh motion apache monitoring
+awall list
+awall activate```
+
+
+
+-----------------------------------//-----------------------------------------
+
+
 
 
 
