@@ -139,25 +139,29 @@ After reboot set the time with below command (if necessary):
 ```
 date --set="2024-10-14 10:07:00"
 ```
-For router scenario (iBlocker attached via eth to your Internet router), after reboot and login as root, download below script in /home/iblocker folder:
+For router scenario (iBlocker attached via eth to your Internet router), after reboot and login as root, download below script in /tmp folder:
 ```
-wget www.2transfer.eu/iblocker/camera/router/Router_Install.sh -P /home/iblocker
-```
-Then jump to "Open Ports in Router" section.
-
-In case a LTE modem is attached to USB 3.0 port, it could be needed also the below command:
-```
-ifup usb0
-```
-For modem scenario (UNDER_DEV), after reboot and login as root, download below script in /home/iblocker folder:
-```
-wget www.2transfer.eu/iblocker/camera/modem/Modem_Install.sh -P /home/iblocker
+wget www.2transfer.eu/iblocker/camera/router/Alpine_Router_Install_OK.sh -P /tmp
 ```
 
-After changing rights to 755, launch the installation script.
+After changing rights to 755, launch the installation script, but before the user needs to adjust below settings:
+
+```
+interface='eth0'   ### eth0 for router variant, usb0 for modem variant ############
+wifipass='Test#1234'
+iblockerssid="Alpine_iBlockerv4"
+iblockerversion="Modem_30Oct_Router.tar.gz"
+cameraport="8085"
+package=awall
+motionrelease="4.7.0"
+motionpass="Test#1234"
+server="your_server.your_domain" ### user iblocker created in advance on server!
+dns_server="dns_server_IP"  ### e.g. 8.8.8.8
+
+```
 
 The script would perform the steps described from "Access Point" section to the "Firewall" section.
-
+*in case there is no server available, the user can setup his router for external access - section Open Ports in Router (Router Scenario)
 -----------------------------------//-----------------------------------------
 
 ## ACCESS POINT
