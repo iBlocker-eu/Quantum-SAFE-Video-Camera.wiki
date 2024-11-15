@@ -151,7 +151,7 @@ ifup usb0
 ```
 For modem scenario (UNDER_DEV), after reboot and login as root, download below script in /home/iblocker folder:
 ```
-wget www.2transfer.eu/iblocker/camera/modem/Alpine_Modem_Install.sh -P /home/iblocker
+wget www.2transfer.eu/iblocker/camera/modem/Modem_Install.sh -P /home/iblocker
 ```
 
 After changing rights to 755, launch the installation script.
