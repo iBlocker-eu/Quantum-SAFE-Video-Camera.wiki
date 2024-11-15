@@ -150,10 +150,7 @@ After changing rights to 755, launch the installation script, but before the use
 interface='eth0'   ### eth0 for router variant, usb0 for modem variant ############
 wifipass='Test#1234'
 iblockerssid="Alpine_iBlockerv4"
-iblockerversion="Modem_30Oct_Router.tar.gz"
 cameraport="8085"
-package=awall
-motionrelease="4.7.0"
 motionpass="Test#1234"
 server="your_server.your_domain" ### user iblocker created in advance on server!
 dns_server="dns_server_IP"  ### e.g. 8.8.8.8
