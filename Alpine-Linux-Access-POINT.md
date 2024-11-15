@@ -555,7 +555,7 @@ Firewall Files located in /etc/awall/optional:
 **prometheus.json**
 ```
 {
-    "description": "Allow incoming SSH access (TCP/9090)",
+    "description": "Allow incoming Prometheus access (TCP/9090)",
 
     "filter": [
         {
