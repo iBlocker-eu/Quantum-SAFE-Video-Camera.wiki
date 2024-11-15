@@ -141,7 +141,7 @@ date --set="2024-10-14 10:07:00"
 ```
 For router scenario (iBlocker attached via eth to your Internet router), after reboot and login as root, download below script in /home/iblocker folder:
 ```
-wget www.2transfer.eu/iblocker/camera/router/Alpine_Router_Install_OK.sh -P /home/iblocker
+wget www.2transfer.eu/iblocker/camera/router/Router_Install.sh -P /home/iblocker
 ```
 Then jump to "Open Ports in Router" section.
 
