@@ -156,7 +156,7 @@ wget www.2transfer.eu/iblocker/camera/modem/Modem_Install.sh -P /home/iblocker
 
 After changing rights to 755, launch the installation script.
 
-The sript would perform the steps described from "Access Point" section to the "Firewall" section.
+The script would perform the steps described from "Access Point" section to the "Firewall" section.
 
 -----------------------------------//-----------------------------------------
 
