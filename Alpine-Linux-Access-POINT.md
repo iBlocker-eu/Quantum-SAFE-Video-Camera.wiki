@@ -452,7 +452,8 @@ Firewall Files located in /etc/awall/optional:
 
 "service": {
   "motion": { "proto": "tcp", "port": 8081 },
-  "prometheus": { "proto": "tcp", "port": 9090 }
+  "prometheus": { "proto": "tcp", "port": 9090 },
+  "grafana": { "proto": "tcp", "port": 3000 }
   },
 
   "policy": [
@@ -464,14 +465,15 @@ Firewall Files located in /etc/awall/optional:
   "snat": [
     { "out": "internet" }
   ]
-
 }
+
 ```
 **ssh.json**
 ```
 {
+ 
     "description": "Allow incoming SSH access (TCP/22)",
-
+ 
     "filter": [
         {
             "in": "internet",
@@ -479,7 +481,7 @@ Firewall Files located in /etc/awall/optional:
             "service": "ssh",
             "action": "accept",
             "src": [ "192.168.178.0/24", "172.25.1.0/24"],
-            "conn-limit": { "count": 3, "interval": 60 }
+	    "conn-limit": { "count": 3, "interval": 60 }
         },
         {
             "in": "LAN",
@@ -487,10 +489,8 @@ Firewall Files located in /etc/awall/optional:
             "service": "ssh",
             "action": "accept",
             "src": [ "192.168.178.0/24", "172.25.1.0/24" ],
-            "conn-limit": { "count": 3, "interval": 60 }
+	    "conn-limit": { "count": 3, "interval": 60 }
         }
-
-
     ]
 }
 ```
@@ -579,6 +579,33 @@ Firewall Files located in /etc/awall/optional:
 }
 
 ```
+**grafana.json**
+
+```
+{
+
+    "description": "Allow incoming Grafana access (TCP/3000)",
+
+    "filter": [
+        {
+            "in": "internet",
+            "out": "_fw",
+            "service": "grafana",
+            "action": "accept",
+            "src": [ "192.168.178.0/24", "172.25.1.0/24"]
+        },
+        {
+            "in": "LAN",
+            "out": "_fw",
+            "service": "grafana",
+            "action": "accept",
+            "src": [ "192.168.178.0/24", "172.25.1.0/24" ]
+        }
+    ]
+}
+
+```
+
 **motion.json**
 ```
 {
@@ -596,7 +623,6 @@ Firewall Files located in /etc/awall/optional:
                 }
         ]
 }
-
 ```
 In case user needs to restrict access to camera, he has to add "src" lines under "action". 
 E.g.
