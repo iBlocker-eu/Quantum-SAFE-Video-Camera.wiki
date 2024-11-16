@@ -1,6 +1,6 @@
 Welcome to the AlpineAP wiki!
 
-<a href="https://www.2transfer.eu/iblocker/camera/Wireless-CAMERA.pdf">SECURED Wireless CAMERA 
+<a href="https://www.2transfer.eu/iblocker/camera/Wireless-CAMERA.pdf">SECURED CAMERA 
 & Access POINT</a>
 
 
