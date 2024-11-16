@@ -33,10 +33,9 @@ scrape_configs:
       - targets: ["localhost:9090", "172.25.1.1:9100"]
 
 ```
-Replace 192.168.178.36 with your server IP and adjust accordingly the other IPs.
+Grafana is accessible via http://172.25.1.1:3000.
 
-Start it via:  docker-compose up
-
+User could login with admin/admin and add the Prometheus as datasource and http://172.25.1.1:9090 as connection.
 -----------//-------------
 
 ## Config files for Grafana Alerts
