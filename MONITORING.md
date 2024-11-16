@@ -104,21 +104,3 @@ The Linux host would be visible in Grafana:
 ![](https://www.2transfer.eu/iblocker/camera/cpu.png)
 
 -----------//-------------
-
-In case of "Error response from daemon: linux mounts: path / is mounted on / but it is not a shared or slave mount" use below command:
-```
-mount --make-rshared /
-```
-and relaunch 
-```
-docker-compose up -d
-```
-
-In case Prometheus "out of bounds error" and metrics in Grafana are not displayed:
-
-```
-docker exec -it prometheus sh
-cd  data
-rm -rf 0* wal/0* wal/checkpoint.0*
-```
-
