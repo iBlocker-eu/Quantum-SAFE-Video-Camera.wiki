@@ -40,9 +40,7 @@ User could login with admin/admin and add the Prometheus as datasource and http:
 
 ## Config files for Grafana Alerts
 
-Launch  **docker exec -it grafana bash**
-
-and uncomment below line in /etc/grafana/grafana.ini:
+Uncomment below line in /etc/grafana.ini:
 ```
 ssl_mode = disable
 ```
@@ -70,8 +68,9 @@ from_name = Grafana
 ;;; EHLO identity in SMTP dialog (defaults to instance_name)
 ehlo_identity = dashboard.example.com
 ```
+Restart Grafana servcice: ```rc-service grafana restart```
 
-The Grafana alerts would be received by your_ID@gmail.com
+The Grafana alerts would be send via your_ID@gmail.com
 
 -----------//-------------
 
