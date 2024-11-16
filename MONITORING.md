@@ -46,7 +46,7 @@ and uncomment below line in /etc/grafana/grafana.ini:
 ```
 ssl_mode = disable
 ```
-Adjust below lines according to your settings:
+Adjust below lines according to your settings (SMTP section):
 ```
 host = smtp.gmail.com:465
 user = your_ID@gmail.com
