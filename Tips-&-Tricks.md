@@ -95,6 +95,23 @@ ssh-keyscan -H localhost  >> /var/www/.ssh/known_hosts
 **Check:** ssh root@localhost
 
 ----------------------------//-----------------------------
+### Enable Auth Log
+```
+apk add --no-cache syslog-ng
+```
+Add below lines at the end of /etc/syslog-ng/syslog-ng.conf
+```
+filter f_auth { facility(auth); };
+log { source(src); filter(f_auth); destination(auth_log); };
+```
+Change permissions and restart the service:
+```
+chmod 640 /var/log/auth.log
+rc-service syslog restart
+```
+Verify log: ```tail -f /var/log/auth.log```
+
+----------------------------//----------------------------
 
 ### DNS ISSUE - "request is not signed"
 
