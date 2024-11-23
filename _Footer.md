@@ -1,6 +1,6 @@
 Contact: office@2transfer.eu
 
   Copyright © IBlocker.eu project. Proudly powered by Open Source software.
-[Copyright Notice](http://wifiblocker.freemyip.com/piwall/HELP/Copyrights.txt) | [Terms of Service](http://wifiblocker.freemyip.com/piwall/HELP/tos.txt) | [Privacy Policy](http://wifiblocker.freemyip.com/piwall/HELP/privacy.txt)
+[Copyright Notice](http://www.2transfer.eu/iblocker/Copyrights.txt) | [Terms of Service](http://www.2transfer.eu/iblocker/tos.txt) | [Privacy Policy](http://www.2transfer.eu/iblocker/privacy.txt)
 
- &copy; Design: <a href="https://www.iblocker.eu">www.iblocker.eu</a>  Images: <a href="https://unsplash.com">Unsplash</a>
+ &copy; Design: <a href="http://www.iblocker.eu">www.iblocker.eu</a>  Images: <a href="https://unsplash.com">Unsplash</a>
