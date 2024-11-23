@@ -133,6 +133,10 @@ Wed Aug 14 10:07:00 CEST 2024
 ```
 hwclock --systz
 ```
+In case time is de-synchronized, comment out the below line from /etc/conf.d/syslog: 
+```
+SYSLOGD_OPTS="-t"
+```
 ----------------------------//-----------------------------
 
 ### Disable service
