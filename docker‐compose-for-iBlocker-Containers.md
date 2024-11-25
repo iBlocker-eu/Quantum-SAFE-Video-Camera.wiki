@@ -6,7 +6,7 @@ https://wiki.alpinelinux.org/wiki/Docker
 
 **iblocker/kbac - KeePass Access Based Control**
 
-Upload your KeePass .kdbx database to kBac Docker container, and access your Passwords/PIN(s)/Secrets from smartphone, PC, tablet by accessing in browser [http://localhost:8087⁠](http://localhost:8087/) and login with iblocker/Test#1234
+Upload your KeePass .kdbx database to kBac Docker container, and access your Passwords/PIN(s)/Secrets from smartphone, PC, tablet by accessing [http://localhost:8087⁠](http://localhost:8087/) and login with iblocker/Test#1234
 
 ----------------//---------------
 
