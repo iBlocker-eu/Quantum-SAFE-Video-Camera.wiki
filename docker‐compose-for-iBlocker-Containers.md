@@ -6,13 +6,13 @@ https://wiki.alpinelinux.org/wiki/Docker
 
 **iblocker/kbac - KeePass Access Based Control**
 
-Upload your KeePass .kdbx database to kBac Docker container, and access your Passwords/PIN(s)/Secrets from smartphone, PC, tablet by accessing [http://localhost:8087⁠](http://localhost:8087/) and login with iblocker/Test#1234
+Upload your KeePass .kdbx database to kBac Docker container, and access your Passwords/PIN(s)/Secrets from smartphone, PC, tablet by accessing [http://172.25.1.1:8087⁠](http://172.25.1.1:8087/) and login with iblocker/Test#1234
 
 ----------------//---------------
 
 **iblocker/messenger - Text message encryption (128-bit symmetric block cipher)**
 
-Open in browser [http://localhost:8086⁠](http://localhost:8086/) and login with iblocker/Test#1234
+Open in browser [http://172.25.1.1:8086⁠](http://172.25.1.1:8086/) and login with iblocker/Test#1234
 
 ----------------//---------------
 
@@ -20,7 +20,7 @@ Open in browser [http://localhost:8086⁠](http://localhost:8086/) and login wit
 
 File is encrypted and a download link is generated. Encrypted file or the link could be send via email or messenger, and the receiver could decrypt the file.
 
-Open in browser [http://localhost:8084⁠](http://localhost:8084/) and login with iblocker/Test#1234
+Open in browser [http://172.25.1.1:8084⁠](http://172.25.1.1:8084/) and login with iblocker/Test#1234
 
 ----------------//---------------
 
@@ -28,7 +28,7 @@ Open in browser [http://localhost:8084⁠](http://localhost:8084/) and login wit
 
 User could upload a .csv file which would be converted into an Excel file and MySQL database.
 
-Open in browser [http://localhost:8083⁠](http://localhost:8083/) and login with iblocker/Test#1234
+Open in browser [http://172.25.1.1:8083⁠](http://172.25.1.1:8083/) and login with iblocker/Test#1234
 
 ----------------//---------------
 
