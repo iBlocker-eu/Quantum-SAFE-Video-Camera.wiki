@@ -80,5 +80,22 @@ services:
     - "8083:80"
     container_name: conconvertor
     restart: always
+
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.51.0
+    container_name: cadvisor
+    ports:
+       - 8080:8080
+    volumes:
+       - /:/rootfs:ro
+       - /var/run:/var/run:ro
+       - /sys:/sys:ro
+       - /var/lib/docker/:/var/lib/docker:ro 
+       - /dev/disk/:/dev/disk:ro 
+    devices:
+       - /dev/kmsg   
+    privileged: true
+    restart: always
 ```
 
