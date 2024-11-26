@@ -1,6 +1,6 @@
 # Prometheus & Grafana & Prometheus-node-exporter 
 
-Are installed by installation script and file /etc/prometheus/prometheus.yml is created:
+Are installed by installation script and file /etc/prometheus/prometheus.yml is created. Replace ```192.168.178``` with your NW segment in targets list.
 ```
 # my global config
 global:
