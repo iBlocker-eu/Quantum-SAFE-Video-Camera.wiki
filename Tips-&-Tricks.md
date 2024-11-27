@@ -164,6 +164,16 @@ sed -E '/(^$|^#)/d' input.file > input1.file
 - delete lines containing # as first character and empty lines
 
 ----------------------------//----------------------------
+### Recreate Docker container
+
+```
+docker-compose down  encryptor
+docker-compose down  messenger
+
+docker-compose up -d  encryptor
+docker-compose up -d  messenger
+```
+----------------------------//----------------------------
 ### ffmpeg
 
 Convert .avi to .mp4
