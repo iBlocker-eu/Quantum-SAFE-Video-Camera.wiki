@@ -111,6 +111,15 @@ stream_auth_method 1
 stream_authentication user:password
 ```
 
+Camera resolutions (width x height):
+```
+640 x 360
+960 x 544
+1280 x 720
+1920 x 1080
+3840 x 1080
+4800 x 1200
+```
 ---------------------------------------------------------------------------
 
 **Port 8081 SSH Tunneling from iblocker to a public server**
