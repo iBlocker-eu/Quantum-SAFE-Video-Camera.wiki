@@ -65,6 +65,9 @@ scrape_configs:
 Grafana is accessible via http://172.25.1.1:3000.
 
 User could login with admin/admin and add the Prometheus as datasource and http://172.25.1.1:9090 as connection.
+
+User should replace ```192.168.178``` with his network segment.
+
 -----------//-------------
 
 ## Config files for Grafana Alerts
