@@ -142,6 +142,8 @@ Example of CPU usage alert query: ```((node_memory_MemTotal_bytes{} - node_memor
 
 Expression B: Input A, Function Last, Mode Strict.
 
-Expression C: Input B, Is Above 18.
+Expression C: Input B, Is Above 80.
+
+Then an email would be sent when CPU usage is higher at 80 %.
 
 -----------//-------------
