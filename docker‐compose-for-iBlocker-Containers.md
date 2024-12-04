@@ -61,6 +61,8 @@ services:
     ports:
     - "8086:80"
     container_name: messenger
+    volumes:
+       - /sys:/sys:rw
     restart: always
 
   encryptor:
@@ -70,6 +72,8 @@ services:
     ports:
     - "8084:80"
     container_name: conencryptor
+    volumes:
+       - /sys:/sys:rw
     restart: always
 
   convertor:
@@ -78,7 +82,7 @@ services:
     - "ENDPOINT=http://localhost:8083"
     ports:
     - "8083:80"
-    container_name: conconvertor
+    container_name: conconvertor    
     restart: always
 
 
@@ -97,5 +101,6 @@ services:
        - /dev/kmsg   
     privileged: true
     restart: always
+
 ```
 
