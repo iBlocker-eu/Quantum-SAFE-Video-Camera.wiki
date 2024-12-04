@@ -1,5 +1,13 @@
 ## Prerequisite
 
+In case modem is attached to iBlocker and usb0 has no IP, user should check that his SIM has data enabled and check that below lines are added in /etc/network/interfaces:
+
+```
+auto usb0
+iface usb0 inet dhcp
+```
+and reboot after adding the lines.
+
 **Alpine Linux installed, Apache Server installed and CGI enabled**
 
 /etc/hostname contains line:
