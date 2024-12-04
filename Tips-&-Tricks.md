@@ -1,6 +1,6 @@
 ### Switch to modem version
 
-In case user wants to switch from Router to Modem version, he should run the below script followed by reboot:
+In case user wants to switch from Router to Modem version, he should run below script followed by reboot:
 ```
 /var/www/localhost/cgi-bin/modem/switch_to_modem.sh
 ```
