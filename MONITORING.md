@@ -135,3 +135,13 @@ The Linux host would be visible in Grafana:
 ![](https://www.2transfer.eu/iblocker/camera/cpu.png)
 
 -----------//-------------
+
+## Grafana Alert rule
+
+Example of CPU usage alert query: ```((node_memory_MemTotal_bytes{} - node_memory_MemFree_bytes{} - node_memory_Buffers_bytes{} -node_memory_Cached_bytes{}) / node_memory_MemTotal_bytes{}) * 100```
+
+Expression B: Input A, Function Last, Mode Strict.
+
+Expression C: Input B, Is Above 18.
+
+-----------//-------------
