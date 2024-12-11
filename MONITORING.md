@@ -135,6 +135,21 @@ The Linux host would be visible in Grafana:
 ![](https://www.2transfer.eu/iblocker/camera/cpu.png)
 
 -----------//-------------
+## Install Node Exporter on Windows host
+
+Node exporter:
+
+https://github.com/prometheus/node_exporter/releases/
+
+- check the port in msiexec command - it is probably 9115, and that should be declared in Grafana Server at targets section from /etc/prometheus/prometheus.yml
+
+```
+msiexec /i windows_exporter-0.25.1-amd64.msi ENABLED_COLLECTORS="ad,adfs,cache,cpu,cpu_info,cs,container,dfsr,dhcp,dns,fsrmquota,iis,logical_disk,logon,memory,msmq,mssql,netframework_clrexceptions,netframework_clrinterop,netframework_clrjit,netframework_clrloading,netframework_clrlocksandthreads,netframework_clrmemory,netframework_clrremoting,netframework_clrsecurity,net,os,process,remote_fx,service,tcp,time,vmware" TEXTFILE_DIR="C:\custom_metrics" LISTEN_PORT="9115"
+```
+
+- load in Browser http://windpws_IP:9115 and health should be OK, and metrics available
+
+-----------//-------------
 
 ## Grafana Alert rule
 
