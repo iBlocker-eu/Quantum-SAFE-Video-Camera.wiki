@@ -159,6 +159,6 @@ Expression B: Input A, Function Last, Mode Strict.
 
 Expression C: Input B, Is Above 80.
 
-Then an email would be sent when CPU usage is higher at 80 %.
+Then an email would be sent when CPU usage is higher than 80 %.
 
 -----------//-------------
