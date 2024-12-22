@@ -144,6 +144,16 @@ In case time is de-synchronized, comment out the below line from /etc/conf.d/sys
 ```
 SYSLOGD_OPTS="-t"
 ```
+or configure chrony as below:
+```vi /etc/chrony/chrony.conf``` and add below lines:
+```
+ pool pool.ntp.org iburst
+    initstepslew 10 pool.ntp.org
+    driftfile /var/lib/chrony/chrony.drift
+    rtcsync
+```
+and restart service: ```rc-service chronyd restart```
+
 ----------------------------//-----------------------------
 
 ### Disable service
