@@ -137,13 +137,13 @@ movie_filename %v-%Y%m%d%H%M%S
 timelapse_filename %Y%m%d-timelapse
 ipv6_enabled off
 stream_port 8081
-stream_quality 50
+stream_quality 40
 stream_motion off
-stream_maxrate 100
+stream_maxrate 20
 stream_localhost off
-stream_limit 0
+#stream_limit 0
 stream_auth_method 1
-; stream_authentication user:password
+; stream_authentication iblocker:Test#1234
 ; stream_preview_scale 25
 ; stream_preview_newline no
 webcontrol_port 8082
