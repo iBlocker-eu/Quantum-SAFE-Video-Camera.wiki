@@ -154,6 +154,8 @@ or configure chrony as below:
 ```
 and restart service: ```rc-service chronyd restart```
 
+add command ```chattr +i /etc/chrony/chrony.conf```
+
 ----------------------------//-----------------------------
 
 ### Disable service
