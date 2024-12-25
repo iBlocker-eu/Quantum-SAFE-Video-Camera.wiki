@@ -100,7 +100,7 @@ minimum_motion_frames 1
 pre_capture 5
 post_capture 900
 event_gap 0
-max_movie_time 0
+max_movie_time 1200
 emulate_motion off
 output_pictures off
 output_debug_pictures off
