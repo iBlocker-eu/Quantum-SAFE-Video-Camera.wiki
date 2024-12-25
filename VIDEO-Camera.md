@@ -142,8 +142,8 @@ stream_motion off
 stream_maxrate 100
 stream_localhost off
 stream_limit 0
-stream_auth_method 0
-; stream_authentication iblocker:Test#1234
+stream_auth_method 1
+; stream_authentication user:password
 ; stream_preview_scale 25
 ; stream_preview_newline no
 webcontrol_port 8082
@@ -201,7 +201,7 @@ quiet on
 ; camera_dir /usr/etc/motion/conf.d
 ```
 
-To restrict access to camera with user/password, add below lines to /usr/local/etc/motion/motion.conf and reboot.
+To restrict access to camera with user/password, look for below lines in /usr/local/etc/motion/motion.conf and reboot after changing user/password.
 ```
 stream_auth_method 1
 stream_authentication user:password
