@@ -211,7 +211,7 @@ Camera resolutions (width x height):
 ```
 640 x 360
 960 x 544
-1280 x 720
+1280 x 720   - 1 hour record is aprox. 1GB size
 1920 x 1080
 3840 x 1080
 4800 x 1200
