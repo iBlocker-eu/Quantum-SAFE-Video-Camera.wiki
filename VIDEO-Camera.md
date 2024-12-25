@@ -56,53 +56,149 @@ iBlocker is configured for an USB camera: a daemon will automatically detect it 
 **motion.conf** settings below:
 ```
 daemon on
+process_id_file /var/run/motion/motion.pid
 setup_mode off
-; pid_file value
-; log_file value
+logfile /var/log/motion/motion.log
 log_level 6
-; target_dir value
-target_dir /opt/IB/MOTION
+log_type all
 videodevice /dev/video0
-; vid_control_params value
-; netcam_url value
-; mmalcam_name value
-; mmalcam_control_params value
+; tunerdevice /dev/tuner0
+input -1
+power_line_frequency -1
+rotate 0
+flip_axis none
 width 1280
 height 720
 framerate 30
-text_left CAMERA1
-text_right %Y-%m-%d\n%T-%q
-emulate_motion off
-threshold 5000
-; noise_level 32
+minimum_frame_time 0
+; netcam_url value
+; netcam_userpass value
+netcam_keepalive off
+; netcam_proxy value
+netcam_tolerant_check off
+rtsp_uses_tcp on
+; mmalcam_name vc.ril.camera
+; mmalcam_control_params -hf
+auto_brightness off
+brightness 0
+contrast 0
+saturation 0
+hue 0
+roundrobin_frames 1
+roundrobin_skip 1
+switchfilter off
+threshold 100
+threshold_tune off
+noise_level 32
+noise_tune on
 despeckle_filter EedDl
+; area_detect value
+; mask_file value
+smart_mask_speed 0
+lightswitch 0
 minimum_motion_frames 1
-event_gap 60
-pre_capture 3
-post_capture 5
+pre_capture 5
+post_capture 900
+event_gap 0
+max_movie_time 0
+emulate_motion off
+output_pictures off
+output_debug_pictures off
+quality 75
+picture_type jpeg
+ffmpeg_output_movies on
+ffmpeg_output_debug_movies off
+ffmpeg_bps 400000
+ffmpeg_variable_bitrate 0
+ffmpeg_video_codec mkv
+ffmpeg_duplicate_frames true
+timelapse_interval 0
+timelapse_mode daily
+timelapse_fps 30
+timelapse_codec mpg
+use_extpipe off
+;extpipe mencoder -demuxer rawvideo -rawvideo w=%w:h=%h:i420 -ovc x264 -x264encopts bframes=4:frameref=1:subq=1:scenecut=-1:nob_adapt:threads=1:keyint=1000:8x8dct:vbv_bufsize=4000:crf=24:partitions=i8x8,i4x4:vbv_maxrate=800:no-chroma-me -vf denoise3d=16:12:48:4,pp=lb -of   avi -o %f.avi - -fps %fps
+;extpipe x264 - --input-res %wx%h --fps %fps --bitrate 2000 --preset ultrafast --quiet -o %f.mp4
+;extpipe mencoder -demuxer rawvideo -rawvideo w=%w:h=%h:fps=%fps -ovc x264 -x264encopts preset=ultrafast -of lavf -o %f.mp4 - -fps %fps
+;extpipe ffmpeg -y -f rawvideo -pix_fmt yuv420p -video_size %wx%h -framerate %fps -i pipe:0 -vcodec libx264 -preset ultrafast -f mp4 %f.mp4
+snapshot_interval 0
+locate_motion_mode off
+locate_motion_style box
+text_right %Y-%m-%d\n%T-%q
+; text_left CAMERA %t
+text_changes off
+text_event %Y%m%d%H%M%S
+text_double off
+;exif_text %i%J/%K%L
+target_dir /opt/IB/MOTION
+snapshot_filename %v-%Y%m%d%H%M%S-snapshot
+picture_filename %v-%Y%m%d%H%M%S-%q
+movie_filename %v-%Y%m%d%H%M%S
+timelapse_filename %Y%m%d-timelapse
+ipv6_enabled off
+stream_port 8081
+stream_quality 50
+stream_motion off
+stream_maxrate 100
+stream_localhost off
+stream_limit 0
+stream_auth_method 0
+; stream_authentication iblocker:Test#1234
+; stream_preview_scale 25
+; stream_preview_newline no
+webcontrol_port 8082
+webcontrol_localhost on
+webcontrol_html_output on
+; webcontrol_authentication username:password
+webcontrol_parms 0
+track_type 0
+track_auto off
+;track_port /dev/ttyS0
+;track_motorx 0
+;track_motorx_reverse 0
+;track_motory 1
+;track_motory_reverse 0
+;track_maxx 200
+;track_minx 50
+;track_maxy 200
+;track_miny 50
+;track_homex 128
+;track_homey 128
+track_iomojo_id 0
+track_step_angle_x 10
+track_step_angle_y 10
+track_move_wait 10
+track_speed 255
+track_stepsize 40
+quiet on
 ; on_event_start value
 ; on_event_end value
+; on_picture_save value
+; on_motion_detected value
+; on_area_detected value
+; on_movie_start value
 ; on_movie_end value
-picture_output off
-picture_filename %Y%m%d%H%M%S-%q
-movie_output on
-movie_max_time 60
-movie_quality 100
-movie_codec mpeg4
-movie_filename %t-%v-%Y%m%d%H%M%S
-webcontrol_port 8080
-webcontrol_localhost off
-webcontrol_parms 0
-stream_port 8081
-stream_localhost off
-stream_quality 40
-stream_maxrate 20
-; camera /usr/etc/motion/camera1.conf
-; camera /usr/etc/motion/camera2.conf
-; camera /usr/etc/motion/camera3.conf
-; camera /usr/etc/motion/camera4.conf
+; on_camera_lost value
+; on_camera_found value
+; sql_log_picture on
+; sql_log_snapshot on
+; sql_log_movie off
+; sql_log_timelapse off
+; sql_query insert into security(camera, filename, frame, file_type, time_stamp, event_time_stamp) values('%t', '%f', '%q', '%n', '%Y-%m-%d %T', '%C')
+; database_type value
+; database_dbname value
+; database_host value
+; database_user value
+; database_password value
+; database_port value
+; database_busy_timeout 0
+; video_pipe value
+; motion_video_pipe value
+; camera /etc/motion/camera1.conf
+; camera /etc/motion/camera2.conf
+; camera /etc/motion/camera3.conf
+; camera /etc/motion/camera4.conf
 ; camera_dir /usr/etc/motion/conf.d
-movie_passthrough on
 ```
 
 To restrict access to camera with user/password, add below lines to /usr/local/etc/motion/motion.conf and reboot.
