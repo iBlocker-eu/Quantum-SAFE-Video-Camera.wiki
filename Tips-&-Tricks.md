@@ -182,6 +182,11 @@ sed -E '/(^$|^#)/d' input.file > input1.file
 ```
 - delete lines containing # as first character and empty lines
 
+```
+sed '/^$/d' <input-file>
+```
+ - delete empty lines from file
+
 ----------------------------//----------------------------
 ### Recreate Docker container
 
