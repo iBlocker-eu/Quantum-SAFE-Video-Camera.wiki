@@ -43,7 +43,7 @@ Delete rule:
 Enable IPv6 traffic on a Linux host attached to iBlocker Access Point:
 
 ```
-ifconfig wlan0 inet6 add fdda:8765:4321:fdda::199/64    - replace :199 with your number
+ifconfig wlan0 inet6 add fdda:8765:4321:fdda::199/64    - replace wlan0 with Linux host interface and :199 with your desired number
 ping6 fdda:8765:4321:fdda::1      - iBlocker wlan0 IPv6
 ip -6 route list
 ip -6 route add default via fdda:8765:4321:fdda::1
