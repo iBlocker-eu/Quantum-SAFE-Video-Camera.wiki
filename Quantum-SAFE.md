@@ -19,8 +19,8 @@
 ```
 
 1. Set up the server (docker container on target host- 192.168.178.33)
-```
-docker run -dit --network host --name oqs-ssh --restart unless-stopped openquantumsafe/openssh```
+
+```docker run -dit --network host --name oqs-ssh --restart unless-stopped openquantumsafe/openssh```
 
 The --network host option will attach the container directly to your host's network, sharing its IP. The sshd in the container is now accessible from the outside using the host's IP address and the specified port (2222 per default).
 
