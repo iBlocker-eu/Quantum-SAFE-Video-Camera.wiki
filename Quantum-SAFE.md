@@ -18,7 +18,7 @@
 
 ```
 
-### 1. Set up the server (docker container on target host- 192.168.178.33)
+##  Set up the server (docker container on target host- 192.168.178.33)
 
 ```docker run -dit --network host --name oqs-ssh --restart unless-stopped openquantumsafe/openssh```
 
@@ -28,7 +28,7 @@ If you want to seriously use this image to connect to a machine, it is strongly 
 
 Or you build the image yourself with a different default password from the sources on Github⁠ - https://github.com/open-quantum-safe/oqs-demos
 
-## 1.1 Enable classical SSH
+### Enable classical SSH
 
 Because we want to be able to connect to our host that does not run OQS-SSH, we first need to enable classical SSH capabilities for the client on the host system.
 		
@@ -52,7 +52,7 @@ Run ```/opt/oqs-ssh/scripts/key-gen.sh```
 
 Run ```ssh iblocker@localhost -p 22``` with <username> your host's username to test your setup
 
-### 2. Set up the client (192.168.178.46)
+## Set up the client (192.168.178.46)
 
 ```docker run -it openquantumsafe/openssh ssh oqs@192.168.178.33 -p 2222```    - quantum-ssh connection from 192.168.178.46 to .33 (container to container).   pass is ```test1234```
 
