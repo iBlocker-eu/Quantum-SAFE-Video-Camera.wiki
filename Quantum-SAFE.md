@@ -1,0 +1,50 @@
+```
++------------------+                +----------------------+
+|      Client      |                |         Host         |
+|  +------------+  |                |  +----------------+  |
+|  |            |  |                |  |                |  |
+|  |   Docker   +--------------------->+     Docker     |  |
+|  |    .46     |  |       Port 2222|  |      .33, oqs  |  |
+|  +------------+  |                |  +-------+--------+  |
+|                  |                |          |           |
++------------------+                |  Port 22 v           |
+                                    |  +-------+--------+  |
+                                    |  |                |  |
+                                    |  |  sshd on Host  |  |
+                                    |  |  .33, iblocker |  |
+                                    |  +----------------+  |
+                                    |                      |   
+                                    +----------------------+
+```
+1. Set up the server (docker container on target host- 192.168.178.33)
+```
+docker run -dit --network host --name oqs-ssh --restart unless-stopped openquantumsafe/openssh```
+
+The --network host option will attach the container directly to your host's network, sharing its IP. The sshd in the container is now accessible from the outside using the host's IP address and the specified port (2222 per default).
+
+If you want to seriously use this image to connect to a machine, it is strongly advised to change the default password of the oqs user. This can be done in the running container with ```docker exec -it oqs-ssh passwd oqs```
+
+Or you build the image yourself with a different default password from the sources on Github⁠ - https://github.com/open-quantum-safe/oqs-demos
+
+1.1 Enable classical SSH
+
+Because we want to be able to connect to our host that does not run OQS-SSH, we first need to enable classical SSH capabilities for the client on the host system.
+		
+After running the image, run a shell with ```docker exec -it oqs-ssh /bin/bash```
+
+Run ```vi /opt/oqs-ssh/ssh_config``` and
+
+    uncomment the line ```# IdentityFile ~/.ssh/id_ed25519```
+    
+    add ```ssh-ed25519``` to ```HostkeyAlgorithms``` and ```PubkeyAcceptedKeyTypes``` (comma-separated)
+    
+    add ```curve25519-sha256@libssh.org``` to ```KexAlgorithms``` (comma-separated)
+
+Save and exit your editor
+
+Run ```rc-service oqs-sshd restart```
+
+Run ```/opt/oqs-ssh/scripts/key-gen.sh```
+
+Run ```ssh iblocker@localhost -p 22``` with <username> being your host's username to test your setup
+
