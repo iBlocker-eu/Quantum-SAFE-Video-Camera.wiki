@@ -28,7 +28,7 @@ If you want to seriously use this image to connect to a machine, it is strongly 
 
 Or you build the image yourself with a different default password from the sources on Github⁠ - https://github.com/open-quantum-safe/oqs-demos
 
-1.1 Enable classical SSH
+## 1.1 Enable classical SSH
 
 Because we want to be able to connect to our host that does not run OQS-SSH, we first need to enable classical SSH capabilities for the client on the host system.
 		
