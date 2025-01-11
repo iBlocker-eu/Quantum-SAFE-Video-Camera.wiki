@@ -52,6 +52,18 @@ ping6 google.com
 
 ----------------------------//-----------------------------
 
+### Check eth0 status
+```
+cat /sys/class/net/eth0/operstate
+```
+Check since eth0 is up (in seconds):
+
+```
+expr $(echo $(date +%s) - $(date -d "`grep 'eth0: leased' /var/log/messages | tail -1 | awk '{print $1, $2, $3}'`" +%s))
+
+```
+----------------------------//-----------------------------
+
 ### Alpine IMAGES
 
 Backup the 2 partitions from SD card  to .img files
