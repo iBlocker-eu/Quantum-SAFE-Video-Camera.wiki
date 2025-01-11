@@ -18,7 +18,9 @@
 
 ```
 
-##  Set up the server (docker container on target host- 192.168.178.33)
+##  Set up the server
+
+ Docker container on target host- 192.168.178.33:
 
 ```docker run -dit --network host --name oqs-ssh --restart unless-stopped openquantumsafe/openssh```
 
@@ -51,6 +53,7 @@ Run ```rc-service oqs-sshd restart```
 Run ```/opt/oqs-ssh/scripts/key-gen.sh```
 
 Run ```ssh iblocker@localhost -p 22``` with <username> your host's username to test your setup
+
 
 ## Set up the client (192.168.178.46)
 
