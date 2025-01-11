@@ -50,5 +50,11 @@ Run ```rc-service oqs-sshd restart```
 
 Run ```/opt/oqs-ssh/scripts/key-gen.sh```
 
-Run ```ssh iblocker@localhost -p 22``` with <username> being your host's username to test your setup
+Run ```ssh iblocker@localhost -p 22``` with <username> your host's username to test your setup
+
+2. Set up the client (192.168.178.46)
+```docker run -it openquantumsafe/openssh ssh oqs@192.168.178.33 -p 2222```    - quantum-ssh connection from 192.168.178.46 to .33 (container to container).   pass is ```test1234```
+
+Then ```ssh iblocker@192.168.178.33 -p 22```
+
 
