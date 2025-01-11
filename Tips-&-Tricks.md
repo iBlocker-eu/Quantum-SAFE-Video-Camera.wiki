@@ -204,19 +204,6 @@ rc-status
 
 ```sed -i '/width/c\width 1920' /usr/local/etc/motion/motion.conf``` - replace line containing ```width...``` with  line ```width 1920``` 
 
-
-----------------------------//----------------------------
-### Recreate Docker container
-
-```
-docker-compose down  encryptor
-docker-compose down  messenger
-
-docker-compose up -d  encryptor
-docker-compose up -d  messenger
-```
-*enrcryptor and messenger are declared as services in docker-compose.yml
-
 ----------------------------//----------------------------
 ### ffmpeg
 
