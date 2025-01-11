@@ -83,10 +83,8 @@ Write the .img files to a new SD card, formatted with 2 partitions: sdb1=FAT32, 
 ----------------------------//-----------------------------
 
 ### Grep
-```
-grep -v '^#' hostapd.conf  
-```
- - print file without lines starting with #
+
+```grep -v '^#' hostapd.conf```   - print file without lines starting with #
 
 ----------------------------//-----------------------------
 
@@ -200,15 +198,12 @@ rc-status
 ----------------------------//----------------------------
 
 ### SED
-```
-sed -E '/(^$|^#)/d' input.file > input1.file  
-```
-- delete lines containing # as first character and empty lines
+``` sed -E '/(^$|^#)/d' input.file > input1.file  ``` - delete lines containing # as first character and empty lines
 
-```
-sed '/^$/d' <input-file>
-```
- - delete empty lines from file
+``` sed '/^$/d' <input-file> ``` - delete empty lines from file
+
+```sed -i '/width/c\width 1920' /usr/local/etc/motion/motion.conf``` - replace line containing ```width...``` with  line ```width 1920``` 
+
 
 ----------------------------//----------------------------
 ### Recreate Docker container
