@@ -4,7 +4,7 @@ https://wiki.alpinelinux.org/wiki/Docker
 
 2. Create docker-compose.yml and launch it as ```docker-compose up -d```. The below containers would be installed:
 
-## kbac - KeePass Access Based Control
+## kbac - KeePass Based Access Control
 
 Upload your KeePass .kdbx database to kBac Docker container, and access your Passwords/PIN(s)/Secrets from smartphone, PC, tablet by accessing [http://172.25.1.1:8087⁠](http://172.25.1.1:8087/) and login with iblocker/Test#1234
 
