@@ -15,7 +15,9 @@
                                     |  +----------------+  |
                                     |                      |   
                                     +----------------------+
+
 ```
+
 1. Set up the server (docker container on target host- 192.168.178.33)
 ```
 docker run -dit --network host --name oqs-ssh --restart unless-stopped openquantumsafe/openssh```
