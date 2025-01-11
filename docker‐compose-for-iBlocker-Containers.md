@@ -104,3 +104,17 @@ services:
 
 ```
 
+----------------------------//----------------------------
+
+### Recreate Docker container
+
+```
+docker-compose down  encryptor
+docker-compose down  messenger
+
+docker-compose up -d  encryptor
+docker-compose up -d  messenger
+```
+*enrcryptor and messenger are declared as services in docker-compose.yml
+
+
