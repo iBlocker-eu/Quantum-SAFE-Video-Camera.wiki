@@ -34,13 +34,15 @@ Because we want to be able to connect to our host that does not run OQS-SSH, we 
 		
 After running the image, run a shell with ```docker exec -it oqs-ssh /bin/bash```
 
-Run ```vi /opt/oqs-ssh/ssh_config``` and
-
-    uncomment the line ```# IdentityFile ~/.ssh/id_ed25519```
+Run 
+```
+vi /opt/oqs-ssh/ssh_config
+```
+ and  uncomment the line # IdentityFile ~/.ssh/id_ed25519
     
-    add ```ssh-ed25519``` to ```HostkeyAlgorithms``` and ```PubkeyAcceptedKeyTypes``` (comma-separated)
+ add ssh-ed25519 to HostkeyAlgorithms and PubkeyAcceptedKeyTypes (comma-separated)
     
-    add ```curve25519-sha256@libssh.org``` to ```KexAlgorithms``` (comma-separated)
+ add curve25519-sha256@libssh.org to KexAlgorithms (comma-separated)
 
 Save and exit your editor
 
