@@ -167,8 +167,7 @@ Then an email would be sent when CPU usage is higher than 80 %.
 
 **Memory Alert:**
 
-Example of CPU memory alert query: ```((node_memory_MemTotal_bytes{} - node_memory_MemFree_bytes{} - node_memory_Buffers_bytes{} -node_memory_Cached_bytes{}) / node_memory_MemTotal_bytes{}) * 100
-```
+Example of CPU memory alert query: ```((node_memory_MemTotal_bytes{} - node_memory_MemFree_bytes{} - node_memory_Buffers_bytes{} -node_memory_Cached_bytes{}) / node_memory_MemTotal_bytes{}) * 100```
 
 Expression B: Input A, Function Last, Mode Strict.
 
