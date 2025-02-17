@@ -154,6 +154,8 @@ msiexec /i windows_exporter-0.25.1-amd64.msi  ENABLED_COLLECTORS="ad,adfs,cache,
 
 ## Grafana Alert rule
 
+**CPU ALERT:**
+
 Example of CPU usage alert query: ```((node_memory_MemTotal_bytes{} - node_memory_MemFree_bytes{} - node_memory_Buffers_bytes{} -node_memory_Cached_bytes{}) / node_memory_MemTotal_bytes{}) * 100```
 
 Expression B: Input A, Function Last, Mode Strict.
@@ -161,5 +163,19 @@ Expression B: Input A, Function Last, Mode Strict.
 Expression C: Input B, Is Above 80.
 
 Then an email would be sent when CPU usage is higher than 80 %.
+
+
+**Memory Alert:**
+
+Example of CPU memory alert query: ```((node_memory_MemTotal_bytes{} - node_memory_MemFree_bytes{} - node_memory_Buffers_bytes{} -node_memory_Cached_bytes{}) / node_memory_MemTotal_bytes{}) * 100
+```
+
+Expression B: Input A, Function Last, Mode Strict.
+
+Expression C: Input B, Is Above 30.
+
+Then an email would be sent when Memory usage is higher than 30 %.
+
+
 
 -----------//-------------
