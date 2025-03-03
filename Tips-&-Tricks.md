@@ -212,3 +212,31 @@ Convert .avi to .mp4
  ffmpeg -i single-cam.avi -c:v libx264 -crf 18 -c:a aac -b:a 128k single-cam.mp4
 ```
 ----------------------------//----------------------------
+
+### Enable https on iblocker
+
+```apk add apache2-ssl
+
+openssl req -x509 -nodes -days 1365 -newkey rsa:2048 -keyout server.key -out server.crt
+
+mv server.key  server.crt /etc/apache2/conf.d/
+```
+
+Add below lines to http.conf:
+
+```
+<VirtualHost *:443>
+    DocumentRoot "/var/www/localhost/htdocs/"
+    ServerName dev
+    SSLEngine on
+    SSLCertificateFile "/etc/apache2/conf.d/server.crt"
+    SSLCertificateKeyFile "/etc/apache2/conf.d/server.key"
+</VirtualHost>
+
+```
+
+Restart Apache:
+
+```
+rc-service  apache2 restart 
+```
