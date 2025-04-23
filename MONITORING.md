@@ -83,7 +83,7 @@ user = your_ID@gmail.com
 ```
 -----------//-------------
 
-Enable 2 step verification in your gmail account, SMTP Section
+Enable 2 step verification in your gmail account, then use App Password (Google) to generate a password.
 
 Adjust smtp section as below:
 
