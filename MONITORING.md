@@ -109,10 +109,13 @@ The Grafana alerts would be send via your_ID@gmail.com
 ## Install Node Exporter on Linux host
 ```
 apk add prometheus-node-exporter
+
+rc-update add node-exporter 
+
 ```
 Start it with: 
 ```
-/usr/bin/node_exporter &
+rc-service node-exporter start
 ```
 and check the metrics - htpp://localhost:9100/metrics
 
