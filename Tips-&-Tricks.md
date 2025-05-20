@@ -225,8 +225,6 @@ mv server.key  server.crt /etc/apache2/conf.d/
 Add below lines to http.conf:
 
 ```
-SSLEngine on
-
 <VirtualHost *:443>
     DocumentRoot "/var/www/localhost/htdocs/"
     ServerName dev
@@ -236,6 +234,7 @@ SSLEngine on
 </VirtualHost>
 
 ```
+Install ```apk add apache2-ssl```
 
 Restart Apache:
 
