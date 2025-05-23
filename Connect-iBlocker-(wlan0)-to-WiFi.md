@@ -4,6 +4,8 @@ Login to iblocker and stop the access container:
 
 Edit /etc/network/interfaces and make sure it contains ```auto wlan0```
 
+Delete other lines related to wlan0.
+
 
 Install needed tools:
 
