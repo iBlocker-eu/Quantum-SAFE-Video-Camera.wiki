@@ -29,7 +29,7 @@ ifconfig wlan0 up
 Cnfigure wpa_supplicant to start automatically on boot:
 
 ```
-rc-service networking restart
+rc-update add wpa_supplicant default
 ```
 
 Reboot.
