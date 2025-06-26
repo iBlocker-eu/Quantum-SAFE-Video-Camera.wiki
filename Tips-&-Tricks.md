@@ -204,6 +204,12 @@ rc-status
 
 ```sed -i '/width/c\width 1920' /usr/local/etc/motion/motion.conf``` - replace line containing ```width...``` with  line ```width 1920``` 
 
+``` sed -i '/EOF/d' /etc/network/interfaces ``` - delete lines containing EOF
+
+``` sed -i ‘/DAEMON_CONF/c\DAEMON_CONF=“/etc/hostapd/hostapd.conf”’ /etc/init.d/hostapd ```
+
+``` sed -i ‘/#net.ipv4.ip_forward=1/c\net.ipv4.ip_forward=1’ /etc/sysctl.conf ```
+
 ----------------------------//----------------------------
 ### ffmpeg
 
