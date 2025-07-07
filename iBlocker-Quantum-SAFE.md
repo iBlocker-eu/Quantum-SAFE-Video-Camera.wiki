@@ -14,7 +14,17 @@ ListenAddress 0.0.0.0
 ListenAddress ::
 ```
 
+##  Set up the client
 
+Prerequsites:
+SSH Keys are create as below:
+
+Client has container iblocker/motionq:v0.0.2 installed, OpenSSH_9.7-2025-05_p1, Open Quantum Safe 2025-05, OpenSSL 3.3.3 11 Feb 2025 (ssh -V).
+Command to create the tunnel is below:
+ 
+```
+ ssh -f -N -o ServerAliveInterval=60 -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65   -o ServerAliveCountMax=10 -o ExitOnForwardFailure=yes -gnNT -R 8081:localhost:8081 your_user@your_server -p 2022 -i /home/motionq/.ssh/id_ssh-ecdsa-nistp384-mldsa65 -o LogLevel=DEBUG3
+```
 
 -------------------------------// OLD APPROACH //-------------------------------------
 
