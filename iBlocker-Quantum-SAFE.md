@@ -6,7 +6,7 @@ SERVER has container iblocker/quantum:v1.0.0 installed, OpenSSH_9.7-2024-08_p1, 
 /home/iblocker/openssh/sshd -D -e -f /home/iblocker/openssh/sshd_config -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65 -p 2022 -o LogLevel=DEBUG3
 
 ```
-Below lines un-commented in sshd_config :
+Below lines are un-commented in sshd_config :
 ```
 AllowTcpForwarding yes
 GatewayPorts yes
@@ -16,12 +16,39 @@ ListenAddress ::
 
 ##  Set up the client
 
-Prerequsites:
-SSH Keys are create as below:
+### Prerequsites:
 
 Client has container iblocker/motionq:v0.0.2 installed, OpenSSH_9.7-2025-05_p1, Open Quantum Safe 2025-05, OpenSSL 3.3.3 11 Feb 2025 (ssh -V).
-Command to create the tunnel is below:
+
+
+SSH Keys are created as below:
+
+- login to container: docker  exec -it motion bash and make sure that /opt/oqs-ssh/ssh_config contains below lines (in case ssh-ecdsa-nistp384-mldsa65 is used):
+
+  1. un-comment or add the line `IdentityFile ~/.ssh/id_ssh-ecdsa-nistp384-mldsa65`
+
+  2. add `ssh-ecdsa-nistp384-mldsa65` to `HostkeyAlgorithms` and `PubkeyAcceptedKeyTypes` (comma-separated)
+
+  3. add `curve25519-sha256@libssh.org` to `KexAlgorithms` (comma-separated)
+
+  4. Run `rc-service oqs-sshd restart`
+
+  5. Run `/opt/oqs-ssh/scripts/key-gen.sh`  - that will create the SSH-key and SSH-key.pub in `/home/motionq/.ssh` and in `/opt/oqs-ssh`. Keys are created based on  “active identity key files: id_rsa, id_ed25519 etc” from /opt/oqs/ssh_config and generate keys for each:
+
+```
+ls -ltr /home/motionq/.ssh/
+-rw-r--r--    1 motionq  motionq       2849 Jul  5 15:13 id_ssh-ecdsa-nistp384-mldsa65.pub
+-rw-------    1 motionq  motionq      11390 Jul  5 15:13 id_ssh-ecdsa-nistp384-mldsa65
+
+
+ls -ltr /opt/oqs-ssh/
+-rw-r--r--    1 root     root          2841 Jul  4 13:54 ssh_host_ssh-ecdsa-nistp384-mldsa65_key.pub
+-rw-------    1 root     root         11382 Jul  4 13:54 ssh_host_ssh-ecdsa-nistp384-mldsa65_key
+
+```
  
+
+Command to create the tunnel is below:
 ```
  ssh -f -N -o ServerAliveInterval=60 -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65   -o ServerAliveCountMax=10 -o ExitOnForwardFailure=yes -gnNT -R 8081:localhost:8081 your_user@your_server -p 2022 -i /home/motionq/.ssh/id_ssh-ecdsa-nistp384-mldsa65 -o LogLevel=DEBUG3
 ```
