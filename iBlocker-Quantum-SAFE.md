@@ -1,6 +1,6 @@
 ##  Set up the server
 
-SERVER has container `iblocker/quantum:v1.0.0` installed, `OpenSSH_9.7-2024-08_p1, Open Quantum Safe 2024-08, OpenSSL 3.3.3 11 Feb 2025` (sshd -V), and ssh daemon started as below:
+SERVER has container `iblocker/quantum:v1.0.0` installed, which contains `OpenSSH_9.7-2024-08_p1, Open Quantum Safe 2024-08, OpenSSL 3.3.3 11 Feb 2025` (sshd -V), and ssh daemon started as below:
 
 ```
 /home/iblocker/openssh/sshd -D -e -f /home/iblocker/openssh/sshd_config -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65 -p 2022 -o LogLevel=DEBUG3
@@ -18,7 +18,7 @@ ListenAddress ::
 
 ### Prerequsites:
 
-Client has container iblocker/motionq:v0.0.2` installed, `OpenSSH_9.7-2025-05_p1, Open Quantum Safe 2025-05, OpenSSL 3.3.3 11 Feb 2025` (ssh -V).
+Client has container `iblocker/motionq:v0.0.2` installed, which contains `OpenSSH_9.7-2025-05_p1, Open Quantum Safe 2025-05, OpenSSL 3.3.3 11 Feb 2025` (ssh -V).
 
 
 SSH Keys are created as below:
@@ -33,7 +33,7 @@ SSH Keys are created as below:
 
   4. Run `rc-service oqs-sshd restart`
 
-  5. Run `/opt/oqs-ssh/scripts/key-gen.sh`  - that will create the SSH-key and SSH-key.pub in `/home/motionq/.ssh` and in `/opt/oqs-ssh`. Keys are created based on  “active identity key files: id_rsa, id_ed25519 etc” from /opt/oqs/ssh_config and generate keys for each:
+  5. Run `/opt/oqs-ssh/scripts/key-gen.sh`  - that will create the SSH-key and SSH-key.pub in `/home/motionq/.ssh` and in `/opt/oqs-ssh`. Keys are created based on  “active identity key files: id_rsa, id_ed25519 etc” from `/opt/oqs/ssh_config` and generates keys for each:
 
 ```
 ls -ltr /home/motionq/.ssh/
@@ -46,7 +46,8 @@ ls -ltr /opt/oqs-ssh/
 -rw-------    1 root     root         11382 Jul  4 13:54 ssh_host_ssh-ecdsa-nistp384-mldsa65_key
 
 ```
- 
+ Key `/home/motionq/.ssh/id_ssh-ecdsa-nistp384-mldsa65.pub` should be copied in advance to server container, `/home/iblocker/openssh/authorized_keys`
+
 
 Command to create the tunnel is below:
 ```
