@@ -1,12 +1,12 @@
 ##  Set up the server
 
-SERVER has container iblocker/quantum:v1.0.0 installed, OpenSSH_9.7-2024-08_p1, Open Quantum Safe 2024-08, OpenSSL 3.3.3 11 Feb 2025 (sshd -V), and ssh daemon started as below:
+SERVER has container `iblocker/quantum:v1.0.0` installed, `OpenSSH_9.7-2024-08_p1, Open Quantum Safe 2024-08, OpenSSL 3.3.3 11 Feb 2025` (sshd -V), and ssh daemon started as below:
 
 ```
 /home/iblocker/openssh/sshd -D -e -f /home/iblocker/openssh/sshd_config -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65 -p 2022 -o LogLevel=DEBUG3
 
 ```
-Below lines are un-commented in sshd_config :
+Below lines are un-commented in `sshd_config`:
 ```
 AllowTcpForwarding yes
 GatewayPorts yes
@@ -18,12 +18,12 @@ ListenAddress ::
 
 ### Prerequsites:
 
-Client has container iblocker/motionq:v0.0.2 installed, OpenSSH_9.7-2025-05_p1, Open Quantum Safe 2025-05, OpenSSL 3.3.3 11 Feb 2025 (ssh -V).
+Client has container iblocker/motionq:v0.0.2` installed, `OpenSSH_9.7-2025-05_p1, Open Quantum Safe 2025-05, OpenSSL 3.3.3 11 Feb 2025` (ssh -V).
 
 
 SSH Keys are created as below:
 
-- login to container: docker  exec -it motion bash and make sure that /opt/oqs-ssh/ssh_config contains below lines (in case ssh-ecdsa-nistp384-mldsa65 is used):
+- login to container: `docker exec -it motion bash` and make sure that `/opt/oqs-ssh/ssh_config` contains below lines (in case `ssh-ecdsa-nistp384-mldsa65` is used):
 
   1. un-comment or add the line `IdentityFile ~/.ssh/id_ssh-ecdsa-nistp384-mldsa65`
 
