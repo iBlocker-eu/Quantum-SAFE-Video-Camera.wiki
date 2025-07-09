@@ -19,13 +19,8 @@
                                     +----------------------+
 
 ```
+### Prerequsites:
 
-SERVER has container `iblocker/quantum:v1.0.0` installed, which contains `OpenSSH_9.7-2024-08_p1, Open Quantum Safe 2024-08, OpenSSL 3.3.3 11 Feb 2025` (sshd -V), and ssh daemon started as below:
-
-```
-/home/iblocker/openssh/sshd -D -e -f /home/iblocker/openssh/sshd_config -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65 -p 2022 -o LogLevel=DEBUG3
-
-```
 Below lines are un-commented in `sshd_config`:
 ```
 AllowTcpForwarding yes
@@ -34,6 +29,12 @@ ListenAddress 0.0.0.0
 ListenAddress ::
 ```
 
+SERVER has container `iblocker/quantum:v1.0.0` installed, which contains `OpenSSH_9.7-2024-08_p1, Open Quantum Safe 2024-08, OpenSSL 3.3.3 11 Feb 2025` (sshd -V), and ssh daemon started as below:
+
+```
+/home/iblocker/openssh/sshd -D -e -f /home/iblocker/openssh/sshd_config -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65 -p 2022 -o LogLevel=DEBUG3
+
+```
 ##  Set up the client
 
 ### Prerequsites:
