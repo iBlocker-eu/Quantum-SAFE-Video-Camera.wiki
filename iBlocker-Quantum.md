@@ -19,7 +19,7 @@
                                     +----------------------+
 
 ```
-### Prerequsites:
+### Prerequisites:
 
 Below lines are un-commented in `sshd_config`:
 ```
@@ -37,7 +37,7 @@ SERVER has container `iblocker/quantum:v1.0.0` installed, which contains `OpenSS
 ```
 ##  Set up the client
 
-### Prerequsites:
+### Prerequisites:
 
 Client has container `iblocker/motionq:v0.0.2` installed, which contains `OpenSSH_9.7-2025-05_p1, Open Quantum Safe 2025-05, OpenSSL 3.3.3 11 Feb 2025` (ssh -V).
 
