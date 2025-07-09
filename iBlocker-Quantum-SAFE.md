@@ -48,11 +48,18 @@ ls -ltr /opt/oqs-ssh/
 ```
  Key `/home/motionq/.ssh/id_ssh-ecdsa-nistp384-mldsa65.pub` should be copied in advance to server container, `/home/iblocker/openssh/authorized_keys`
 
+Test the SSH connection:
+```
+ssh -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65    your_user@your_server -p 2022 -i /home/motionq/.ssh/id_ssh-ecdsa-nistp384-mldsa65 -o LogLevel=DEBUG3
+```
 
 Command to create the tunnel is below:
 ```
  ssh -f -N -o ServerAliveInterval=60 -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65   -o ServerAliveCountMax=10 -o ExitOnForwardFailure=yes -gnNT -R 8081:localhost:8081 your_user@your_server -p 2022 -i /home/motionq/.ssh/id_ssh-ecdsa-nistp384-mldsa65 -o LogLevel=DEBUG3
 ```
+
+
+
 
 -------------------------------// OLD APPROACH //-------------------------------------
 
