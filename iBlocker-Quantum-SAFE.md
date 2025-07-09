@@ -1,5 +1,25 @@
 ##  Set up the server
 
+```
++------------------+                +----------------------+
+|      Client      |                |        Server        |
+|  +------------+  |                |  +----------------+  |
+|  |   Image    |  |                |  |      Image     |  |
+|  |  motionq   +--------------------->+     Quantum    |  |
+|  |   v0.0.2   |  |       Port 2022|  |      v1.0.0    |  |
+|  +------------+  |                |  +-------+--------+  |
+|                  |                |          |           |
++------------------+                |  Port 22 v           |
+                                    |  +-------+--------+  |
+                                    |  |                |  |
+                                    |  | sshd on Server |  |
+                                    |  |                |  |
+                                    |  +----------------+  |
+                                    |                      |   
+                                    +----------------------+
+
+```
+
 SERVER has container `iblocker/quantum:v1.0.0` installed, which contains `OpenSSH_9.7-2024-08_p1, Open Quantum Safe 2024-08, OpenSSL 3.3.3 11 Feb 2025` (sshd -V), and ssh daemon started as below:
 
 ```
