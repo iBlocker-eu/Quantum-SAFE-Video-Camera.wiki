@@ -32,14 +32,14 @@ ListenAddress ::
 SERVER has container `iblocker/motionqs:v1.0.3` installed, which contains `OpenSSH_9.7-2024-08_p1, Open Quantum Safe 2024-08, OpenSSL 3.3.3 11 Feb 2025` (sshd -V), and ssh daemon is started as below:
 
 ```
-/home/iblocker/openssh/sshd -D -e -f /home/iblocker/openssh/sshd_config -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65 -p 2022 -o LogLevel=DEBUG3
+/opt/oqs-ssh/sbin/sshd -D -e -f /opt/oqs-ssh/sshd_config -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65 -p 2022 -o LogLevel=DEBUG3
 
 ```
 ##  Set up the client
 
 ### Prerequisites:
 
-Client has container `iblocker/motionq:v0.0.2` installed, which contains `OpenSSH_9.7-2025-05_p1, Open Quantum Safe 2025-05, OpenSSL 3.3.3 11 Feb 2025` (ssh -V).
+Client has container `iblocker/motionq:v0.0.1` installed, which contains `OpenSSH_9.7-2025-05_p1, Open Quantum Safe 2025-05, OpenSSL 3.3.3 11 Feb 2025` (ssh -V).
 
 
 SSH Keys are created as below:
@@ -67,7 +67,7 @@ ls -ltr /opt/oqs-ssh/
 -rw-------    1 root     root         11382 Jul  4 13:54 ssh_host_ssh-ecdsa-nistp384-mldsa65_key
 
 ```
- Key `/home/motionq/.ssh/id_ssh-ecdsa-nistp384-mldsa65.pub` should be copied in advance to server container, `/home/iblocker/openssh/authorized_keys`
+ Key `/home/motionq/.ssh/id_ssh-ecdsa-nistp384-mldsa65.pub` should be copied in advance to server's container, in `/opt/oqs-ssh/authorized_keys`
 
 Test the SSH connection:
 ```
@@ -76,14 +76,9 @@ ssh -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ss
 
 Create the tunnel (video from iBlocker:8081 would be tunneled to your server):
 ```
- ssh -f -N -o ServerAliveInterval=60 -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65   -o ServerAliveCountMax=10 -o ExitOnForwardFailure=yes -gnNT -R 8081:localhost:8081 your_user@your_server -p 2022 -i /home/motionq/.ssh/id_ssh-ecdsa-nistp384-mldsa65 -o LogLevel=DEBUG3
+ /opt/oqs-ssh/bin/ssh -f -N -o ServerAliveInterval=60 -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa65   -o ServerAliveCountMax=10 -o ExitOnForwardFailure=yes -gnNT -R 8081:localhost:8081 motionq@your_server -p 2022 -i /home/motionq/.ssh/id_ssh-ecdsa-nistp384-mldsa65 -o LogLevel=DEBUG3
 ```
 
-PS: after .pub key is copied to server in `/home/iblocker/openssh/authorized_keys`, server credentials (including server name, video ports etc) could be saved in `check_ssh_qtunnel.cgi`, which could be added in crontab (inside container - image `iblocker/motionq:v0.0.2`):
-
-```
-@reboot check_ssh_tunnel.cgi &
-```
 Then the user could commmit his own image containing his credentials.
 
 
