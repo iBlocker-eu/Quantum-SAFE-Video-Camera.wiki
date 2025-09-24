@@ -247,3 +247,12 @@ Restart Apache:
 ```
 rc-service  apache2 restart 
 ```
+
+----------------------------//----------------------------
+
+
+### Check hosts from NW Subnet
+
+```
+nmap -v -sn 192.168.100.0/24
+```
