@@ -1,26 +1,26 @@
 
 
 ```
-               SSH Quantum Tunnel iBlocker --> Server
+                                    SSH Quantum Tunnel iBlocker --> Server
 
-   IP: 172.25.1.1
-+------------------+                +----------------------+
-|      iBlocker    |                |        Server        |
-|  +------------+  |                |  +----------------+  |
-|  |   Image    |  |    Port 2022   |  |      Image     |  |
-|  |  Motionq   +--------------------->+    Motionqs    |  |
-|  |   v2.0.8   |  |                |  |     v1.0.5     |  |
-|  +------------+  |                |  +-------+--------+  |
-| camera port 8082 |                |          |           |
-+------- | --------+                |  Port 22 v           |
-         |                          |  +-------+--------+  |
-         |                          |  |                |  |
-         |                          |  | sshd on Server |  |
-         |                          |  |                |  |
-         | SSH Quantum Tunnel       |  +----------------+  |
-         +-------------------------------->  port 3x10y    |   
-                                    +----------------------+
-USB Camera live streaming from 172.25.1.1:8082 would be available via https://Server_IP:3x10y 
+                                 IP: 172.25.1.1
+                               +------------------+                +----------------------+
+                               |      iBlocker    |                |        Server        |
+                               |  +------------+  |                |  +----------------+  |
+                               |  |   Image    |  |    Port 2022   |  |      Image     |  |
+                               |  |  Motionq   +--------------------->+    Motionqs    |  |
+                               |  |   v2.0.8   |  |                |  |     v1.0.5     |  |
+                               |  +------------+  |                |  +-------+--------+  |
+                               | camera port 8082 |                |          |           |
+                               +------- | --------+                |  Port 22 v           |
+                                        |                          |  +-------+--------+  |
+                                        |                          |  |                |  |
+                                        |                          |  | sshd on Server |  |
+                                        |                          |  |                |  |
+                                        | SSH Quantum Tunnel       |  +----------------+  |
+                                        +-------------------------------->  port 3x10y    |   
+                                                                    +----------------------+
+                  USB Camera live streaming from 172.25.1.1:8082 would be available via https://Server_IP:3x10y 
 
 ```
 ##  Server
