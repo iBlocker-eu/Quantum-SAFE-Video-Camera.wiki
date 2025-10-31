@@ -24,7 +24,62 @@ USB Camera live streaming from 172.25.1.1:8082 would be available via https://Se
 
 ```
 ##  Server
+
+Server container is started with ```docker-compose up -d motionqs``` and then the algorithm is enabled with:
+
+ ```./sqskey_gen.sh ssh-ecdsa-nistp384-mldsa-65``` from Server host.
+
 ### Prerequisites:
+
+docker-compose.yml shoud contain the port used by the iBlocker container (normally camera2 - port 8082 would be used for Quantum tunnel).
+
+e.g. in case client hostname=30103 the port used automatically by the client motion container would be 30104.
+
+
+The iBlocker container entrypoint starts the Quantum sshd as below:
+
+```/opt/oqs-ssh/sbin/sshd -f /opt/oqs-ssh/sshd_config```
+
+The sshd_config inside server container is configured when script ```./sqskey_gen.sh``` is launched on the Server host. In advance below lines from container sshd_config shoud be uncommented:
+```
+-------------//----------------
+# Key-exchange algorithms
+KexAlgorithms mlkem768nistp256-sha256
+
+# Host key algorithms, these determine the generated host keys
+HostKeyAlgorithms_algo
+
+# Those determine the accepted public keys for public key authentication
+PubkeyAcceptedKeyTypes_algo
+
+# The port sshd is listening on
+Port 2022
+
+# The host keys used for host authentication
+# Uncomment line to enable corresponding algorithm
+# be sure the algorithm has been enabled in liboqs
+
+HostKey /opt/oqs-ssh/ssh_host_host_algo_key
+###############################################################################
+#-- Settings for CLASSICAL SSH ------------------------------------------------
+###############################################################################
+#AddressFamily any
+ListenAddress 0.0.0.0
+#ListenAddress ::
+
+# The default is to check both .ssh/authorized_keys and .ssh/authorized_keys2
+# but this is overridden so installations will only check .ssh/authorized_keys
+AuthorizedKeysFile	/opt/oqs-ssh/authorized_keys
+
+
+AllowTcpForwarding yes
+GatewayPorts yes
+-------------//----------------
+```
+Then ```./sqskey_gen.sh ssh-ecdsa-nistp384-mldsa-65``` will enable the SSH Quantum Safe Server.
+
+
+
 
 Below lines are un-commented in `sshd_config`:
 ```
