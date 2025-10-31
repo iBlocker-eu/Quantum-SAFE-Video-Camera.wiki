@@ -20,7 +20,7 @@
                                         | SSH Quantum Tunnel       |  +----------------+  |
                                         +-------------------------------->  port 3x10y    |   
                                                                     +----------------------+
-                  USB Camera live streaming from 172.25.1.1:8082 would be available via https://Server_IP:3x10y 
+               USB Camera live streaming from 172.25.1.1:8082 would be available via https://Server_IP:3x10y 
 
 ```
 ##  Server
