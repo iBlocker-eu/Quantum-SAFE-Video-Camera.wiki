@@ -29,18 +29,18 @@ Server container is started with ```docker-compose up -d motionqs``` and then th
 
  ```./sqskey_gen.sh ssh-ecdsa-nistp384-mldsa-65``` from Server host.
 
-### Prerequisites:
+### Steps
 
 docker-compose.yml shoud contain the port used by the iBlocker container (normally camera2 - port 8082 would be used for Quantum tunnel).
 
-e.g. in case client hostname=30103 the port used automatically by the client motion container would be 30104.
+e.g. in case client hostname=30103 the port used automatically by the iBlocker, the Server port would be 30104.
 
 
 The iBlocker container entrypoint starts the Quantum sshd as below:
 
 ```/opt/oqs-ssh/sbin/sshd -f /opt/oqs-ssh/sshd_config```
 
-The sshd_config inside server container is configured when script ```./sqskey_gen.sh``` is launched on the Server host. In advance below lines from container sshd_config shoud be uncommented:
+The sshd_config inside server container is configured when script ```./sqskey_gen.sh``` is launched on the Server host. In advance below lines from Server container sshd_config shoud be uncommented:
 ```
 -------------//----------------
 # Key-exchange algorithms
@@ -79,7 +79,15 @@ GatewayPorts yes
 Then ```./sqskey_gen.sh ssh-ecdsa-nistp384-mldsa-65``` will enable the SSH Quantum Safe Server.
 
 
+##  Client
+iBlocker has iblocker/motionq:v2.0.8  container which normally launched automatically the ssh.
+The user should generate the SSH pub key and copy it to Server container in authorized_keys.
 
+
+
+
+---------------------------------------------------------------------------
+-------------------------- OLD --------------------------------------------
 
 Below lines are un-commented in `sshd_config`:
 ```
