@@ -137,7 +137,7 @@ The Linux host would be visible in Grafana:
 
 ![](https://www.2transfer.eu/iblocker/camera/cpu.png)
 
-or add below lines in your ```docker-compose file```:
+or add below lines in your ```docker-compose``` file:
 
 ```
  node-exporter:
