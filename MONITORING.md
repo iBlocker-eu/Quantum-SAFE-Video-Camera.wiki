@@ -137,6 +137,26 @@ The Linux host would be visible in Grafana:
 
 ![](https://www.2transfer.eu/iblocker/camera/cpu.png)
 
+or add below lines in your ```docker-compose file```:
+
+```
+ node-exporter:
+    privileged: true
+    image: prom/node-exporter
+    container_name: node-exporter
+    restart: always
+    ports:
+      - "9100:9100"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - "--path.procfs=/host/proc"
+      - "--path.sysfs=/host/sys"
+      - "--collector.filesystem.ignored-mount-points"
+      - "^/(rootfs/)?(dev|etc|host|proc|run|sys|volume1)($$|/)"
+```
 -----------//-------------
 ## Install Node Exporter on Windows host
 
