@@ -223,7 +223,7 @@ Convert .avi to .mp4
 
 ```apk add apache2-ssl
 
-openssl req -x509 -nodes -days 1365 -newkey rsa:2048 -keyout server.key -out server.crt
+openssl req -x509 -nodes -days 3650 -newkey rsa:4096 -keyout server.key -out server.crt -subj '/C=XX/ST=XX/L=YYY/O=abcd.eu'
 
 mv server.key  server.crt /etc/apache2/conf.d/
 ```
@@ -248,6 +248,15 @@ Restart Apache:
 rc-service  apache2 restart 
 ```
 
+Check expiration:
+```
+openssl x509 -in server.crt -text -noout -dates
+```
+
+View the contents of our certificate in plain text:
+```
+openssl x509 -text -noout -in server.crt
+```
 ----------------------------//----------------------------
 
 
