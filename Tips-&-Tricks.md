@@ -258,6 +258,30 @@ View the contents of our certificate in plain text:
 openssl x509 -text -noout -in server.crt
 ```
 ----------------------------//----------------------------
+### Protect Apache access via user/pass
+
+In order to restrict the access to an Apacher web page located for example in ..videos/folder, follow the below steps:
+
+Install the apache2-utils:  ```apk add apache2-utils```
+
+Add below lines in /etc/apache2/httpd.cnf:
+```
+<Directory "/var/www/localhost/htdocs/dpnet/videos/folder">
+  AuthType Basic
+  AuthName "restricted area"
+  AuthUserFile /var/www/localhost/htdocs/dpnet/videos/folder/.htpasswd
+  require valid-user
+</Directory>
+```
+
+Launch below command:
+```
+htpasswd -c /var/www/localhost/htdocs/dpnet/videos/folder/.htpasswd iblocker
+```
+File .htpasswd would be created, then restart Apache server: ``` rc-service apache2 restart```
+
+----------------------------//----------------------------
+
 
 
 ### Check hosts from NW Subnet
