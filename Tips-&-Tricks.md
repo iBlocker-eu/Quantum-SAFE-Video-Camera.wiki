@@ -264,7 +264,7 @@ In order to restrict the access to an Apacher web page located for example in ..
 
 Install the apache2-utils:  ```apk add apache2-utils```
 
-Add below lines in /etc/apache2/httpd.cnf:
+Add below lines in /etc/apache2/httpd.conf:
 ```
 <Directory "/var/www/localhost/htdocs/dpnet/videos/folder">
   AuthType Basic
