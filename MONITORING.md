@@ -225,7 +225,7 @@ Restart Grafana servcice: ```rc-service grafana restart```
 
 The Grafana alerts would be send via your_ID@gmail.com
 
-Grafana useful Dashboards: 1860_rev42.json for Linux host, 7587_rev3.json for Blackbox exporter.
+Grafana useful Dashboards: ```1860_rev42.json``` for Linux host, ```7587_rev3.json``` for Blackbox exporter.
 
 -----------//-------------
 
