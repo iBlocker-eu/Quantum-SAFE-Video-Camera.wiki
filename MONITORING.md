@@ -35,7 +35,7 @@ services:
 
 
 
-Then he has to configure the below files:
+Then he has to configure the below files (which should be copied in /opt/IB):
 
 - prometheus.yml (replace 172.25.1.1  with his IP address, and 192.168.178 with his range. The same for the second IP range 172.25.1)
 User needs also to replace yourisite.eu, your_siteX with his endpoints (without http or https).
@@ -235,7 +235,7 @@ modules:
 
 ## Config files for Grafana Alerts
 
-Uncomment below line in /etc/grafana.ini:
+Uncomment below line in /opt/IB/grafana.ini:
 ```
 ssl_mode = disable
 ```
