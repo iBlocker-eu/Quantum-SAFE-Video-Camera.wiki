@@ -1,11 +1,11 @@
 # Prometheus & Grafana & Prometheus-node-exporter & Blackbox Exporter
 
-User can install the Docker image iblocker/monitor:v2.0.3 via below docker-compose.yml:
+User can install the Docker image iblocker/monitor:v2.0.4 via below docker-compose.yml:
 
 ```
 services:
   monitor:
-    image: iblocker/monitor:v2.0.3
+    image: iblocker/monitor:v2.0.4
     container_name: monitor
     privileged: true
     ports:
