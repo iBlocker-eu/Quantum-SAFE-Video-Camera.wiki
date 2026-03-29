@@ -263,7 +263,7 @@ from_name = Grafana
 ;;; EHLO identity in SMTP dialog (defaults to instance_name)
 ehlo_identity = dashboard.example.com
 ```
-Restart Grafana servcice: ```rc-service grafana restart```
+Restart container ```docker-compose restart monitor```
 
 The Grafana alerts would be send via your_ID@gmail.com
 
