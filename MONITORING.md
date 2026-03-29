@@ -1,8 +1,46 @@
 # Prometheus & Grafana & Prometheus-node-exporter & Blackbox Exporter
 
-Are installed by installation script and file /etc/prometheus/prometheus.yml is created. Replace ```192.168.178``` with your NW segment in targets list, and site1,2,3 etc with needed websites.
+User can install the Docker image iblocker/monitor:v2.0.3 via below docker-compose.yml:
+
 ```
-# my global config - prometheus.yml
+services:
+  monitor:
+    image: iblocker/monitor:v2.0.3
+    container_name: monitor
+    privileged: true
+    ports:
+      - "9090:9090"
+      - "3000:3000"
+      - "9090:9090"
+      - "9100:9100"
+      - "9115:9115"
+    volumes:
+      - /opt/IB/grafana.ini:/etc/grafana.ini
+      - /opt/IB/prometheus.yml:/etc/prometheus/prometheus.yml
+      - /opt/IB/blackbox.yml:/etc/prometheus/blackbox.yml
+      - /sys/fs/cgroup:/rootfs/sys/fs/cgroup
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    restart: unless-stopped
+    uts: host    
+    logging:
+      options: 
+        max-size: "100m"
+    command:
+    - "--config.file=/config/prometheus.yml"
+    - "--enable-feature=remote-write-receiver"
+    - "hostname"
+    entrypoint: "./docker-entrypoint.sh
+```
+
+
+
+Then he has to configure the below files:
+
+- prometheus.yml (replace 172.25.1.1  with his IP address, and 192.168.178 with his range. The same for the secon IP range 172.25.1)
+
+```
+# my global config
 global:
   scrape_interval: 15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
   evaluation_interval: 15s # Evaluate rules every 15 seconds. The default is every 1 minute.
@@ -97,9 +135,9 @@ scrape_configs:
          module: [tcp_connect]
     static_configs:
         - targets:
-           - site1   # Target to probe with http
-           - site2  # Target to probe with https
-           - site3 # Target to probe with http on port 8080
+           - iblocker.eu    # Target to probe with http
+           - dpnet.freemyip.com:8089   # Target to probe with https
+           - qrcode.freemyip.com:8086 # Target to probe with http on port 8080
     relabel_configs:
         - source_labels: [__address__]
           target_label: __param_target
@@ -111,21 +149,22 @@ scrape_configs:
   - job_name: 'selfsigned'
     metrics_path: /probe
     params:
-      module: [tcp_connect]  #
+      module: [tcp_connect]  # Schimbă acest modul cu cel potrivit pentru probele tale
     static_configs:
       - targets:
-        - siteX
+        - qrcode.freemyip.com:8086
     relabel_configs:
       - source_labels: [__param_target]
         target_label: target
       - target_label: __param_module
       - target_label: job
         replacement: localhost:9115
+
 ```
 -----------//-------------
 
-## blackbox.yml Example
-
+- blackbox.yml
+ 
 ```
 modules:
   http_2xx:
@@ -190,6 +229,8 @@ modules:
     icmp:
       ttl: 5
 ```
+- 
+
 
 ## Config files for Grafana Alerts
 
