@@ -257,7 +257,7 @@ enabled = true
 host = smtp.gmail.com:465
 user = your_ID@gmail.com
 ;;; If the password contains # or ; you have to wrap it with triple quotes. Ex """#password;"""
-password = your_passw
+password = """your password"""
 from_address = admin@grafana.localhost
 from_name = Grafana
 ;;; EHLO identity in SMTP dialog (defaults to instance_name)
