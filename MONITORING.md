@@ -37,7 +37,8 @@ services:
 
 Then he has to configure the below files:
 
-- prometheus.yml (replace 172.25.1.1  with his IP address, and 192.168.178 with his range. The same for the secon IP range 172.25.1)
+- prometheus.yml (replace 172.25.1.1  with his IP address, and 192.168.178 with his range. The same for the second IP range 172.25.1)
+User needs also to replace yourisite.eu, your_siteX with his endpoints (without http or https).
 
 ```
 # my global config
@@ -127,7 +128,7 @@ scrape_configs:
          - targets:
             - "localhost:9115"   # For Windows and macOS replace with - host.docker.internal:9115
 
-  - job_name: "tcp" # To get metrics about the exporter’s targetsa
+  - job_name: "tcp" # To get metrics about the exporter’s targets
     scrape_timeout: 15s
     scrape_interval: 15s
     metrics_path: /probe
@@ -135,9 +136,9 @@ scrape_configs:
          module: [tcp_connect]
     static_configs:
         - targets:
-           - iblocker.eu    # Target to probe with http
-           - dpnet.freemyip.com:8089   # Target to probe with https
-           - qrcode.freemyip.com:8086 # Target to probe with http on port 8080
+           - yoursite.eu   # Target to probe with http
+           - your_site1.com:port   # Target to probe with https
+           - your_site2.com:port # Target to probe with http on port port
     relabel_configs:
         - source_labels: [__address__]
           target_label: __param_target
@@ -152,7 +153,7 @@ scrape_configs:
       module: [tcp_connect]  # Schimbă acest modul cu cel potrivit pentru probele tale
     static_configs:
       - targets:
-        - qrcode.freemyip.com:8086
+        - your_site4.com:port
     relabel_configs:
       - source_labels: [__param_target]
         target_label: target
