@@ -256,7 +256,7 @@ Adjust smtp section as below:
 enabled = true
 host = smtp.gmail.com:465
 user = your_ID@gmail.com
-;;; If the password contains # or ; you have to wrap it with triple quotes. Ex """#password;"""
+;;; If the password contains # or ; you have to wrap it with triple quotes. Ex """#password;*##"""
 password = """your password"""
 from_address = admin@grafana.localhost
 from_name = Grafana
@@ -276,7 +276,7 @@ After ```docker-compose monitor restart``` load in browser http://your_IP:3000 a
 
 Then go to Contact Points and add the email address which would receive the alerts.
 
-Grafana useful Dashboards: ```1860_rev42.json``` for Linux hosts, ```7587_rev3.json``` for Endponuts monitored by Blackbox exporter.
+Grafana useful Dashboards: ```1860_rev42.json``` for Linux hosts, ```7587_rev3.json``` for Endpoints monitored by Blackbox exporter.
 
 
 ## Install Node Exporter on Linux host
