@@ -230,10 +230,9 @@ modules:
     icmp:
       ttl: 5
 ```
-- 
 
 
-## Config files for Grafana Alerts
+## Config file for Grafana Alerts
 
 Uncomment below line in /opt/IB/grafana.ini:
 ```
