@@ -37,8 +37,8 @@ services:
 
 Then he has to configure the below files (which should be copied in /opt/IB):
 
-- prometheus.yml (replace 172.25.1.1 with your IP address, and 192.168.178 with your range. The same for the second IP range 172.25.1)
-User needs also to replace yoursite.eu, your_siteX with his endpoints (without http or https).
+- prometheus.yml (replace 172.25.1.1 with your IP address, and 192.168.178 with your range. The same for the second IP range 172.25.1).
+User needs also to replace yoursite.eu, your_siteX.com:port with his endpoints (without http or https).
 
 ```
 # my global config
