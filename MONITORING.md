@@ -268,7 +268,7 @@ The Grafana alerts would be send via your_ID@gmail.com
 
 -----------//-------------
 
-After docker-compose monitor restart load in browser http://localhost:3000 and login with admnin/admin, go to Connections->Data Sources and Prometheus:
+After ```docker-compose monitor restart``` load in browser http://your_IP:3000 and login with admnin/admin, go to Connections->Data Sources and add Prometheus as data source (http://localhost:9090), then press ```Save & Test``` button:
 
 ![](https://www.2transfer.eu/iblocker/camera/datasource.PNG)
 
