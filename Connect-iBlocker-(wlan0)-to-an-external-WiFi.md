@@ -1,4 +1,10 @@
-Login to iblocker and stop the access container:
+
+
+Login to iblocker (https://iBlocker_IP)
+
+![](https://www.2transfer.eu/iblocker/github/external-wifi.PNG)
+
+
 
 ```docker-compose -f /home/iblocker/docker-compose.yml stop access```
 
