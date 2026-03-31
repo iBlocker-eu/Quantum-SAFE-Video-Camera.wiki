@@ -168,31 +168,19 @@ The script would perform the steps described from "Access Point" section to the 
 
 **cat /etc/network/interfaces**
 
-```auto lo
-
+```
+auto lo
 iface lo inet loopback
 
 auto eth0
-
-iface eth0 inet dhcp
-
-iface eth0 inet6 dhcp
-
-echo 2 > /proc/sys/net/ipv6/conf/eth0/accept_ra 
-
+iface eth0
+   use dhcp
+   use ipv6-ra
 
 auto wlan0
-
-iface wlan0 inet static
-
-	address 172.25.1.1/24
-
-iface wlan0 inet6 static
-
-        address fdda:8765:4321:fdda::1
-
-        netmask 64
-
+iface wlan0
+   address 172.25.1.1/24
+   address fdda:8765:4321:fdda::1/64
 ```
 
 --------------------------------------------------------------------------
