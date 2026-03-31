@@ -6,3 +6,5 @@ Login to iblocker (https://iBlocker_IP) and insert external Wifi SSID and passwo
 
 
 After reboot the iBlocker would attach via wlan0 to the external Wifi, and the iBlocker Access Point would be disabled.
+
+* User should check the IP allocated by the external Wifi.
