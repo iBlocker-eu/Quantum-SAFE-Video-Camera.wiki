@@ -275,6 +275,9 @@ After docker-compose monitor restart load in browser http://localhost:3000 and l
 ![](https://www.2transfer.eu/iblocker/camera/datasource.PNG)
 
 
+Then go to Contact Points and add the email address which would receive the alerts.
+
+
 ## Install Node Exporter on Linux host
 ```
 apk add prometheus-node-exporter
