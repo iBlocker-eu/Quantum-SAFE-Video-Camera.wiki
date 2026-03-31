@@ -270,6 +270,11 @@ Grafana useful Dashboards: ```1860_rev42.json``` for Linux host, ```7587_rev3.js
 
 -----------//-------------
 
+After docker-compose monitor restart load in browser http://localhost:3000 and login with admnin/admin, go to Connections->Data Sources and Prometheus:
+
+![](https://www.2transfer.eu/iblocker/camera/datasource.PNG)
+
+
 ## Install Node Exporter on Linux host
 ```
 apk add prometheus-node-exporter
