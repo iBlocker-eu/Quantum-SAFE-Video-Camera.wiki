@@ -5,4 +5,4 @@ Login to iblocker (https://iBlocker_IP) and insert external Wifi SSID and passwo
 ![](https://www.2transfer.eu/iblocker/camera/external-wifi.PNG)
 
 
-iBlocker would reboot.
+After reboot the iBlocker would attach via wlan0 to the external Wifi, and the iBlocker Access Point would be disabled.
