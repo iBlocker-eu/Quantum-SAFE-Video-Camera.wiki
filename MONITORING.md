@@ -151,7 +151,7 @@ scrape_configs:
   - job_name: 'selfsigned'
     metrics_path: /probe
     params:
-      module: [tcp_connect]  # Schimbă acest modul cu cel potrivit pentru probele tale
+      module: [tcp_connect]  
     static_configs:
       - targets:
         - your_site4.com:port
