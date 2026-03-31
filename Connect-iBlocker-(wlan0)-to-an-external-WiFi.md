@@ -1,8 +1,8 @@
 
-
 Login to iblocker (https://iBlocker_IP)
 
-![](https://www.2transfer.eu/iblocker/github/external-wifi.PNG)
+
+![](https://www.2transfer.eu/iblocker/camera/external-wifi.PNG)
 
 
 
