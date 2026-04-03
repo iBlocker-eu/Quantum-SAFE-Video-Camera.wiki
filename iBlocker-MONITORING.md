@@ -290,18 +290,15 @@ Start it with:
 ```
 rc-service node-exporter start
 ```
-and check the metrics - htpp://localhost:9100/metrics
+and check the metrics - htpp://localhost:9100/metrics. In case of nftables, add the rule ```tcp dport 9100 accept;``` and reload: ```nft -f /etc/nftables.nft``` 
 
-Declare the new target on your monitoring server in /etc/ürometheus/prometheus.yml.
+Declare the new target on your monitoring server in /opt/IB/prometheus.yml (if not already there).
 
-Then add the start command to Linux host crontab:
+Then start node-exporter after reboot:
 ```
-@reboot /usr/bin/node_exporter &
+rc-update add node-exporter
 ```
-Add the iblocker_IP:9100 in /etc/prometheus/prometheus.yml at target section:
-```
-- targets: ['192.168.178.ab:9100', '192.168.178.cd:9100', 'iblocker_IP:9100']
-```
+
 The Linux host would be visible in Grafana:
 
 ![](https://www.2transfer.eu/iblocker/camera/grafana.png)
