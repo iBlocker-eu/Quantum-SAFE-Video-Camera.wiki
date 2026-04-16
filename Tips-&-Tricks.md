@@ -283,9 +283,48 @@ File .htpasswd would be created, then restart Apache server: ``` rc-service apac
 ----------------------------//----------------------------
 
 
-
 ### Check hosts from NW Subnet
 
 ```
 nmap -v -sn 192.168.100.0/24
 ```
+
+----------------------------//----------------------------
+
+### Visitors counter
+
+Add below lines in index.html, after </footer> :+1: 
+
+```
+<div id="counter"></div>
+<script>
+fetch("/cgi-bin/your_folder/counter.py")
+  .then(r => r.text())
+  .then(data => {
+    document.getElementById("counter").innerHTML = data;
+  });
+</script>
+```
+
+Create counter.py as below:
+
+```
+#!/usr/bin/env python3
+
+file = "/var/www/localhost/cgi-bin/your_folder/INSERTED/counter.txt"
+
+try:
+    with open(file, "r") as f:
+        count = int(f.read().strip())
+except:
+    count = 0
+
+count += 1
+
+with open(file, "w") as f:
+    f.write(str(count))
+
+print("Content-Type: text/html\n")
+print(f"Visitors: {count}")
+```
+and an empty counter.txt in ../your_folder/INSERTED/
