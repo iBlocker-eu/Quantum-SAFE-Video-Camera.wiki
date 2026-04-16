@@ -293,7 +293,7 @@ nmap -v -sn 192.168.100.0/24
 
 ### Visitors counter
 
-Add below lines in index.html, after </footer> :+1: 
+Add below lines in index.html, after footer: 
 
 ```
 <div id="counter"></div>
