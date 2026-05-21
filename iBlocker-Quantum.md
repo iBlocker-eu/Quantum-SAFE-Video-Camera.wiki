@@ -37,23 +37,16 @@ A similar command is normally launched automatically to create the ssh Quantum-S
 ```
 
 
-```
+
 ##  Server
 
 The key generated on client is copied on Server via bekow  interface:
 
 ```
-
-
-
 ![](https://www.2transfer.eu/iblocker/camera/sq.png)
 
 
-
-
-docker-compose.yml shoud contain the port used by the iBlocker container (normally camera2 - port 8082 would be used for Quantum tunnel).
-
-e.g. in case client hostname=30103 the port used automatically by the iBlocker, the Server port would be 30104.
+Note: in case client hostname=30104 the port used automatically the Server port tunnel would be be 30105.
 
 
 The iBlocker container entrypoint starts the Quantum sshd as below:
