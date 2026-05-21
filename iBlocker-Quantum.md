@@ -25,7 +25,7 @@ USB Camera live streaming from 172.25.1.1:8082 would be available via https://Se
 
 ##  Client
 
-The user would generate the SSH Key as below:
+The user could generate the SSH Key as below:
 
 ![](https://www.2transfer.eu/iblocker/camera/cq.png)
 
