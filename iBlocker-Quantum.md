@@ -42,18 +42,13 @@ A similar command is normally launched automatically to create the ssh Quantum-S
 
 The key generated on client is copied on Server via bekow  interface:
 
-```
 ![](https://www.2transfer.eu/iblocker/camera/sq.png)
-
 
 Note: in case client hostname=30104 the port used automatically the Server port tunnel would be be 30105.
 
 
-The iBlocker container entrypoint starts the Quantum sshd as below:
-
-```/opt/oqs-ssh/sbin/sshd -f /opt/oqs-ssh/sshd_config```
-
-The sshd_config inside server container is configured when script ```./sqskey_gen.sh``` is launched on the Server host. In advance below lines from Server container sshd_config shoud be uncommented:
+The sshd_config inside server container is automatically configured via above interface. 
+sshd_config example:
 ```
 -------------//----------------
 # Key-exchange algorithms
@@ -89,7 +84,8 @@ AllowTcpForwarding yes
 GatewayPorts yes
 -------------//----------------
 ```
-Then ```./sqskey_gen.sh ssh-ecdsa-nistp384-mldsa-65``` will enable the SSH Quantum Safe Server.
+
+Then the SSH Quantum Safe Tunnel is created.
 
 
 
