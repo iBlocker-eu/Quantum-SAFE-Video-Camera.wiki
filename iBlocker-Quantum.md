@@ -8,7 +8,7 @@ SSH Quantum Tunnel iBlocker --> Server
 |  +------------+  |                |  +----------------+  |
 |  |   Image    |  |    Port 2022   |  |      Image     |  |
 |  |  Motionq   +--------------------->+    Motionqs    |  |
-|  |   v2.0.14   |  |                |  |     v2.0.7     |  |
+|  |   v2.0.14  |  |                |  |     v2.0.7     |  |
 |  +------------+  |                |  +-------+--------+  |
 | camera port 8082 |                |          |           |
 +------- | --------+                |  Port 22 v           |
@@ -31,22 +31,25 @@ The user could select the algorithm and generate the SSH Key as below:
 
 
 
-iblocker/motionq:v2.0.14 container which normally launches automatically the ssh:
+A similar command is normally launched automatically to create the ssh Quantum-Safe tunnel:
 ```
 /opt/oqs-ssh/bin/ssh -f -N -o ServerAliveInterval=60 -o HostKeyAlgorithms=ssh-ecdsa-nistp384-mldsa-65 -o PubkeyAcceptedKeyTypes=ssh-ecdsa-nistp384-mldsa-65 -o ServerAliveCountMax=10 -o ExitOnForwardFailure=yes -gnNT -R 30104:localhost:8082 user@hSERVER_NAME -p 2022 -o StrictHostKeyChecking=no -i /home/motionq/.ssh/id_ssh-ecdsa-nistp384-mldsa-65 -o LogLevel=DEBUG3
 ```
-The user should generate the SSH pub key and copy it to Server container in authorized_keys.
-
 
 
 ```
 ##  Server
 
-Server container is started with ```docker-compose up -d motionqs``` and then the algorithm is enabled with:
+The key generated on client is copied on Server via bekow  interface:
 
- ```./sqskey_gen.sh ssh-ecdsa-nistp384-mldsa-65``` from Server host.
+```
 
-### Steps
+
+
+![](https://www.2transfer.eu/iblocker/camera/sq.png)
+
+
+
 
 docker-compose.yml shoud contain the port used by the iBlocker container (normally camera2 - port 8082 would be used for Quantum tunnel).
 
