@@ -139,6 +139,34 @@ After reboot set the time with below command (if necessary):
 ```
 date --set="2024-10-14 10:07:00"
 ```
+Or copy below answrfile on the FAT32 partition, boot the machine and use ```mount``` command to check that file is present in ```media/mmcblk0p1/answerfile```.  Command used to generate the passwords for root and user is: ```openssl passwd -6 'test1234'```.
+
+answerfile:
+
+```
+# Alpine Linux setup answerfile
+
+KEYMAPOPTS="de de"
+HOSTNAMEOPTS="-n localhost"
+INTERFACESOPTS="auto lo
+iface lo inet loopback
+auto eth0
+iface eth0 inet dhcp
+"
+DNSOPTS=""
+TIMEZONEOPTS="-z Europe/Berlin"
+PROXYOPTS="none"
+APKREPOSOPTS="-1"
+ROOTOPTS="-p '$6$rounds=656000$3q8iK0JrK8A6q4a7$4h0mM5nD1i3dZ1xvA6z5HqW7Q0YvP8M4VgkK6W7TQjQmQn7j3dM6V0o0JjM8R4M8fD6n7Jx2nYf3k8gK8YQ5s1'"
+USEROPTS="-a -u -g audio,video,netdev,wheel -p '$6$rounds=656000$3q8iK0JrK8A6q4a7$4h0mM5nD1i3dZ1xvA6z5HqW7Q0YvP8M4VgkK6W7TQjQmQn7j3dM6V0o0JjM8R4M8fD6n7Jx2nYf3k8gK8YQ5s1' iblocker"
+SSHDOPTS="-c openssh"
+NTPOPTS="-c chrony"
+DISKOPTS="-m sys /dev/mmcblk0"
+```
+Setup command is: ```mount /dev/mmcblk0p1 /media/mmcblk0p1``` followed by ```USE_BOOT_MEDIA=1 setup-alpine -f /media/mmcblk0p1/answerfile```
+
+-----------------------------//-------------------------
+
 For router scenario (iBlocker attached via eth to your Internet router), after reboot and login as root, download below script in /tmp folder:
 ```
 wget www.2transfer.eu/iblocker/camera/router/Alpine_Router_Install.sh -P /tmp
