@@ -139,7 +139,7 @@ After reboot set the time with below command (if necessary):
 ```
 date --set="2024-10-14 10:07:00"
 ```
-Or copy below answrfile on the FAT32 partition, boot the machine and use ```mount``` command to check that file is present in ```media/mmcblk0p1/answerfile```.  Command used to generate the passwords for root and user is: ```openssl passwd -6 'test1234'```.
+Or copy below answerfile on the FAT32 partition, boot the machine and use ```mount``` command to check that file is present in ```media/mmcblk0p1/answerfile```.  Command used to generate the passwords for root and user is: ```openssl passwd -6 'test1234'```.
 
 answerfile:
 
