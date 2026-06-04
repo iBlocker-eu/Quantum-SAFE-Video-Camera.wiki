@@ -368,6 +368,6 @@ Expression C: Input B, Is Above 30.
 
 Then an email would be sent when Memory usage is higher than 30 %.
 
-
+For websites could be used metric named ```probe_success``` below 1.
 
 -----------//-------------
