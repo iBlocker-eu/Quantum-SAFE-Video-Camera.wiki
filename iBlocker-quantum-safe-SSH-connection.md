@@ -1,10 +1,10 @@
 
 ```
-SSH Quantum Safe Tunnel iBlocker Client --> iBlocker Server
+iBlocker quantum safe SSH connection
 
  IP: 172.25.1.1
 +------------------+                +----------------------+
-|      iBlocker    |                |        Server        |
+|      Client      |                |        Server        |
 |  +------------+  |                |  +----------------+  |
 |  |   Image    |  |    Port 2022   |  |      Image     |  |
 |  |  Motionq   +--------------------->+    Motionqs    |  |
