@@ -1,6 +1,6 @@
 
 ```
-SSH Quantum Safe Tunnel iBlocker --> Server
+SSH Quantum Safe Tunnel iBlocker Client --> iBlocker Server
 
  IP: 172.25.1.1
 +------------------+                +----------------------+
