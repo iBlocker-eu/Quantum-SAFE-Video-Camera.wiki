@@ -1,8 +1,8 @@
 1. Install fail2ban
 
-2. Edit /etc/fail2ban/jail.local
+2. Edit ```/etc/fail2ban/jail.local```
+
 ```
-/etc/fail2ban/jail.local
 [DEFAULT]
 bantime = 24h
 findtime = 10m
