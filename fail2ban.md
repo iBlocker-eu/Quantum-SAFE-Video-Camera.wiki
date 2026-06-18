@@ -22,4 +22,5 @@ sudo systemctl restart fail2ban
 sudo systemctl status fail2ban
 sudo fail2ban-client status
 sudo fail2ban-client status sshd
+cat /var/log/auth.log | grep -i invalid
 ```
