@@ -664,13 +664,15 @@ apt update
 apt install openssh-server -y
 systemctl enable ssh
 vi /etc/ssh/sshd_config and uncomment line PasswordAuthentication yes
-exit```
+exit
+```
 
 4. Change user passwords
 ```sudo chroot /media/iblocker/rootfs
 # passwd rock
 # passwd radxa
-exit```
+exit
+```
 
 5. Insert card in SBC and power on
 
