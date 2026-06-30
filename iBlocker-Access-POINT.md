@@ -681,8 +681,23 @@ exit
 
 The led will be greem, then dark and then permanent green. Another led will blink blue and activitiy on eth port should be visible.
 
-Look for hostname ```rock-4c-plus``` in your router's network to identify the IP
+Look for hostname ```rock-4c-plus``` in your router's network to identify the IP.
 
+
+6. Clean the system
+
+ssh to it and run below commands:
+
+```
+sudo apt remove -y kde* plasma* x11* sddm
+sudo apt autoremove -y
+```
+
+7. Install Docker
+```
+ $ curl -fsSL https://get.docker.com -o get-docker.sh
+ $ sudo sh get-docker.sh
+```
 -----------------------------------//-----------------------------------------
  
 
