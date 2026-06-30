@@ -656,6 +656,8 @@ E.g.
 
 2. ```sudo xzcat rock-4c-plus_bookworm_kde_r2.output_512.img.xz | sudo dd of=/dev/sdb bs=4M status=progress conv=fsync```
 
+Reinsert the microSD card to the PC
+
 3. Enable ssh
 
 ```touch /media/iblocker/config/ssh
