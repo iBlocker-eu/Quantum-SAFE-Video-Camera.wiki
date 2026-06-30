@@ -650,8 +650,35 @@ E.g.
 
 -----------------------------------//-----------------------------------------
 
+## INSTALL OS on Radxa ROCK 4C+ 
 
+1. Download Linux System image Radxa ROCK 4C+ Debian 12 BOOKWORM KDE R2 from https://docs.radxa.com/en/rock4/rock4c+/download
 
+2. ```sudo xzcat rock-4c-plus_bookworm_kde_r2.output_512.img.xz | sudo dd of=/dev/sdb bs=4M status=progress conv=fsync```
 
+3. Enable ssh
+
+```touch /media/iblocker/config/ssh
+sudo chroot /media/iblocker/rootfs
+apt update
+apt install openssh-server -y
+systemctl enable ssh
+vi /etc/ssh/sshd_config and uncomment line PasswordAuthentication yes
+exit```
+
+4. Change user passwords
+```sudo chroot /media/iblocker/rootfs
+# passwd rock
+# passwd radxa
+exit```
+
+5. Insert card in SBC and power on
+
+The led will be greem, then dark and then permanent green. Another led will blink blue and activitiy on eth port should be visible.
+
+Look for hostname ```rock-4c-plus``` in your router's network to identify the IP
+
+-----------------------------------//-----------------------------------------
+ 
 
 
