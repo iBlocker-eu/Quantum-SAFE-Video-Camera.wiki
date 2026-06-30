@@ -670,6 +670,8 @@ vi /etc/ssh/sshd_config and uncomment line PasswordAuthentication yes
 ```sudo chroot /media/iblocker/rootfs
 # passwd rock
 # passwd radxa
+# adduser iblocker
+# usermod -aG sudo iblocker    - add user to sudoers
 exit
 ```
 
