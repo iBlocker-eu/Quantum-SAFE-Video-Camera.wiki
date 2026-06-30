@@ -664,7 +664,6 @@ apt update
 apt install openssh-server -y
 systemctl enable ssh
 vi /etc/ssh/sshd_config and uncomment line PasswordAuthentication yes
-exit
 ```
 
 4. Change user passwords
