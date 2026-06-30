@@ -693,10 +693,11 @@ sudo apt remove -y kde* plasma* x11* sddm
 sudo apt autoremove -y
 ```
 
-7. Install Docker
+7. Install Docker & Compose
 ```
  $ curl -fsSL https://get.docker.com -o get-docker.sh
  $ sudo sh get-docker.sh
+ $ sudo apt install docker-compose
 ```
 -----------------------------------//-----------------------------------------
  
