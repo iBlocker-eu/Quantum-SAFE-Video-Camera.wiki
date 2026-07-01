@@ -699,6 +699,12 @@ sudo apt autoremove -y
  $ sudo sh get-docker.sh
  $ sudo apt install docker-compose
 ```
+
+8. Change hostname
+```
+sudo hostnamectl set-hostname iblocker3006
+```
+
 -----------------------------------//-----------------------------------------
  
 
