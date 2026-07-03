@@ -690,7 +690,7 @@ ssh to it and run below commands:
 
 ```
 sudo apt remove -y kde* plasma* x11* sddm
-sudo apt autoremove -y
+sudo apt autoremove --purge -y
 ```
 
 7. Install Docker & Compose
