@@ -707,6 +707,22 @@ sudo resize2fs /dev/mmcblk1p3   - in case the microSD should be extended to max 
 sudo hostnamectl set-hostname iblocker3006
 ```
 
+9. Enable HDMI logs
+```
+sudo mkdir -p /etc/default
+sudo nano /etc/default/u-boot 
+``` 
+and add below line:
+```
+U_BOOT_PARAMETERS="console=ttyFIQ0,1500000n8 console=tty1 earlycon loglevel=7 ignore_loglevel rw consoleblank=0 coherent_pool=2M irqchip.gicv3_pseudo_nmi=0 cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory swapaccount=1 kasan=off"
+```
+Re-generate the boot confg:
+```
+sudo u-boot-update
+```
+and 
+```reboot```
+
 -----------------------------------//-----------------------------------------
  
 
