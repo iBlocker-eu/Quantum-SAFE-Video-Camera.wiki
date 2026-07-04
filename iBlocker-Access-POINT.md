@@ -692,6 +692,7 @@ ssh to it and run below commands:
 sudo apt remove -y kde* plasma* x11* sddm
 sudo apt autoremove --purge -y
 sudo apt clean
+sudo resize2fs /dev/mmcblk1p3   - in case the microSD should be extended to max size
 ```
 
 7. Install Docker & Compose
