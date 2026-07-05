@@ -664,7 +664,7 @@ Reinsert the microSD card to the PC
 sudo chroot /media/iblocker/rootfs
 apt update
 apt install openssh-server -y
-systemctl enable ssh.service
+systemctl enable ssh
 vi /etc/ssh/sshd_config and uncomment line PasswordAuthentication yes
 ```
 
@@ -674,40 +674,9 @@ vi /etc/ssh/sshd_config and uncomment line PasswordAuthentication yes
 # passwd radxa
 # adduser iblocker
 # usermod -aG sudo iblocker    - add user to sudoers
-exit
 ```
 
-5. Insert card in SBC and power on
-
-The led will be greem, then dark and then permanent green. Another led will blink blue and activitiy on eth port should be visible.
-
-Look for hostname ```rock-4c-plus``` in your router's network to identify the IP.
-
-
-6. Clean the system
-
-ssh to it and run below commands:
-
-```
-sudo apt remove -y kde* plasma* x11* sddm
-sudo apt autoremove --purge -y
-sudo apt clean
-sudo resize2fs /dev/mmcblk1p3   - in case the microSD should be extended to max size
-```
-
-7. Install Docker & Compose
-```
- $ curl -fsSL https://get.docker.com -o get-docker.sh
- $ sudo sh get-docker.sh
- $ sudo apt install docker-compose
-```
-
-8. Change hostname
-```
-sudo hostnamectl set-hostname iblocker3006
-```
-
-9. Enable HDMI logs
+5. Enable HDMI logs
 ```
 sudo mkdir -p /etc/default
 sudo nano /etc/default/u-boot 
@@ -719,11 +688,45 @@ U_BOOT_PARAMETERS="console=ttyFIQ0,1500000n8 console=tty1 earlycon loglevel=7 ig
 Re-generate the boot confg:
 ```
 sudo u-boot-update
+exit
 ```
 and 
 ```reboot```
 
 -----------------------------------//-----------------------------------------
+
+
+
+6. Insert card in SBC and power on
+
+The led will be greem, then dark and then permanent green. Another led will blink blue and activitiy on eth port should be visible.
+
+Look for hostname ```rock-4c-plus``` in your router's network to identify the IP.
+
+
+7. Clean the system
+
+ssh to it and run below commands:
+
+```
+sudo apt remove -y kde* plasma* x11* sddm
+sudo apt autoremove --purge -y
+sudo apt clean
+sudo resize2fs /dev/mmcblk1p3   - in case the microSD should be extended to max size
+```
+
+8. Install Docker & Compose
+```
+ $ curl -fsSL https://get.docker.com -o get-docker.sh
+ $ sudo sh get-docker.sh
+ $ sudo apt install docker-compose
+```
+
+9. Change hostname
+```
+sudo hostnamectl set-hostname iblocker3006
+```
+
  
 
 
