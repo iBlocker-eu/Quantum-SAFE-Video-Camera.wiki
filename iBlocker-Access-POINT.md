@@ -670,16 +670,23 @@ vi /etc/ssh/sshd_config and uncomment line PasswordAuthentication yes
 
 4. Change user passwords
 ```sudo chroot /media/iblocker/rootfs
-# passwd rock
-# passwd radxa
 # adduser iblocker
 # usermod -aG sudo iblocker    - add user to sudoers
+exit
 ```
 
 5. Enable HDMI logs
+
+Insert card in SBC and power on
+
+The led will be greem, then dark and then permanent green. Another led will blink blue and activitiy on eth port should be visible.
+
+Look for hostname ```rock-4c-plus``` in your router's network to identify the IP (or scan: ```nmap -v -sn 192.168.100.0/24```).
+
+ssh to device and run below commands:
 ```
 sudo mkdir -p /etc/default
-sudo nano /etc/default/u-boot 
+sudo vi /etc/default/u-boot 
 ``` 
 and add below line:
 ```
@@ -694,15 +701,6 @@ and
 ```reboot```
 
 -----------------------------------//-----------------------------------------
-
-
-
-6. Insert card in SBC and power on
-
-The led will be greem, then dark and then permanent green. Another led will blink blue and activitiy on eth port should be visible.
-
-Look for hostname ```rock-4c-plus``` in your router's network to identify the IP (or scan: ```nmap -v -sn 192.168.100.0/24```).
-
 
 7. Clean the system
 
