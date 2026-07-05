@@ -701,7 +701,7 @@ and
 
 The led will be greem, then dark and then permanent green. Another led will blink blue and activitiy on eth port should be visible.
 
-Look for hostname ```rock-4c-plus``` in your router's network to identify the IP.
+Look for hostname ```rock-4c-plus``` in your router's network to identify the IP (or scan: ```nmap -v -sn 192.168.100.0/24```).
 
 
 7. Clean the system
