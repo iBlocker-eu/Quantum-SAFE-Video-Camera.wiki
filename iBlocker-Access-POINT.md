@@ -664,7 +664,7 @@ Reinsert the microSD card to the PC
 sudo chroot /media/iblocker/rootfs
 apt update
 apt install openssh-server -y
-systemctl enable ssh
+systemctl enable ssh.service
 vi /etc/ssh/sshd_config and uncomment line PasswordAuthentication yes
 ```
 
