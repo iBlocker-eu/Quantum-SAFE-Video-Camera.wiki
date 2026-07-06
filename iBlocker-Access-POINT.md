@@ -724,7 +724,22 @@ sudo resize2fs /dev/mmcblk1p3   - in case the microSD should be extended to max 
 ```
 sudo hostnamectl set-hostname iblocker3006
 ```
+-----------------------------------//-----------------------------------------
 
- 
 
+## Install Armbian on Rockpi 4C+
+
+1. Download the Debian 13 image from https://armbian.com/boards/rockpi-4cplus
+
+Write it to microSD card:
+``` 
+sudo xzcat armbian.img.xz | sudo dd of=/dev/sdb bs=4M status=progress conv=fsync
+sync
+```
+
+2. Insert the microSD card in SBC, boot and set the user and password
+
+The ssh is enabled and the eth0 and wlan0 are up un running. Use ```arp -a``` to find out the IP for rockpi-4cplus
+
+3. Install docker and docker compose
 
