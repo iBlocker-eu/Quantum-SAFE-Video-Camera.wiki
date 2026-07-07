@@ -729,6 +729,32 @@ sudo hostnamectl set-hostname iblocker3006
 
 ## Install Armbian on Rockpi 4C+
 
+0. Prepare de microSD card
+
+ Delete the signatures
+```
+wipefs -a /dev/sdb
+```
+
+Create a new MBR table
+```
+fdisk /dev/sdb
+
+o      # create a new DOS (MBR) table
+n      # new partition
+p      # primary
+1      # partition number
+<Enter> # first secotr
+<Enter> # last sector (whole microSD)
+w      # write and exit
+```
+
+Create the file system
+```
+mkfs.ext4 -F /dev/sdb1
+```
+
+
 1. Download the Debian 13 image from https://armbian.com/boards/rockpi-4cplus
 
 Write it to microSD card:
