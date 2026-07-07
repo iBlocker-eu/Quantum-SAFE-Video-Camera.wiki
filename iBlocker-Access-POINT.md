@@ -769,3 +769,25 @@ The ssh is enabled and the eth0 and wlan0 are up un running. Use ```arp -a``` to
 
 3. Install docker and docker compose
 
+Run the installer
+
+4. Identify the video cameras
+```
+apt install v4l-utils
+v4l2-ctl --list-devices
+ls -l /dev/v4l/by-id/
+
+--->
+lrwxrwxrwx 1 root root 12 Jul  7 11:01 usb-046d_HD_Pro_Webcam_C920-video-index0 -> ../../video2
+lrwxrwxrwx 1 root root 12 Jul  7 11:01 usb-046d_HD_Pro_Webcam_C920-video-index1 -> ../../video3
+lrwxrwxrwx 1 root root 12 Jul  7 11:01 usb-HD_USB_Camera_HD_USB_Camera-video-index0 -> ../../video5
+lrwxrwxrwx 1 root root 12 Jul  7 11:01 usb-HD_USB_Camera_HD_USB_Camera-video-index1 -> ../../video6
+
+```
+
+In docker-compose.yml you could add below lines:
+```
+devices:
+  - /dev/v4l/by-id/usb-046d_HD_Pro_Webcam_C920-video-index0:/dev/videoX
+```
+
