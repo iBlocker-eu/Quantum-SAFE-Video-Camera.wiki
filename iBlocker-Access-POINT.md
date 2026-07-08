@@ -733,6 +733,8 @@ sudo hostnamectl set-hostname iblocker3006
 
  Delete the signatures
 ```
+lsblk
+e.g. umount /media/iblocker/armbi_root
 wipefs -a /dev/sdb
 ```
 
