@@ -755,7 +755,36 @@ Create the file system
 ```
 mkfs.ext4 -F /dev/sdb1
 ```
+or use below script (microSD=/dev/sdb) 
 
+```
+#!/bin/bash
+
+DISK="/dev/sdb"
+IMAGE="armbian.img.xz"
+
+# Root check
+[[ $EUID -ne 0 ]] && { echo "Run as root!"; exit 1; }
+
+# Disk check
+[[ ! -b "$DISK" ]] && { echo "$DISK does not exist."; exit 1; }
+
+echo "Unmounting partitions..."
+lsblk -nr -o MOUNTPOINT "$DISK" | grep -v '^$' | xargs -r umount
+
+echo "WARNING: All data on $DISK will be erased!"
+read -p "Continue? (yes/no): " confirm
+[[ "$confirm" != "yes" ]] && exit 0
+
+echo "Delete signatures..."
+wipefs -a "$DISK"
+
+echo "Writing Armbian image..."
+xzcat "$IMAGE" | dd of="$DISK" bs=4M status=progress conv=fsync
+
+sync
+echo "Done!"
+```
 
 1. Download the Debian 13 image from https://armbian.com/boards/rockpi-4cplus
 
