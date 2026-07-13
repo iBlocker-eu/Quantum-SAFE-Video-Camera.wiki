@@ -371,3 +371,23 @@ Then an email would be sent when Memory usage is higher than 30 %.
 For websites could be used metric named ```probe_success``` below 1.
 
 -----------//-------------
+
+## Reset Grafana Admin Password
+
+Login to monitor container and launch below command:
+
+```grafana-cli --homepath "/usr/share/grafana" admin reset-admin-password <new password>```
+
+Answer below:
+
+```
+...
+O [07-13|10:38:55] migrations completed                     logger=migrator performed=674 skipped=0 duration=27.220664461s
+INFO [07-13|10:38:55] Unlocking database                       logger=migrator
+INFO [07-13|10:38:55] Created default admin                    logger=sqlstore user=admin
+INFO [07-13|10:38:55] Created default organization             logger=sqlstore
+INFO [07-13|10:38:55] Envelope encryption state                logger=secrets enabled=true current provider=secretKey.v1
+
+Admin password changed successfully ✔
+```
+-----------//-------------
