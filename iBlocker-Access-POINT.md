@@ -650,84 +650,9 @@ E.g.
 
 -----------------------------------//-----------------------------------------
 
-## INSTALL OS on Radxa ROCK 4C+ 
-
-1. Download Linux System image Radxa ROCK 4C+ Debian 12 BOOKWORM KDE R2 from https://docs.radxa.com/en/rock4/rock4c+/download
-
-2. ```sudo xzcat rock-4c-plus_bookworm_kde_r2.output_512.img.xz | sudo dd of=/dev/sdb bs=4M status=progress conv=fsync```
-
-Reinsert the microSD card to the PC
-
-3. Enable ssh
-
-```touch /media/iblocker/config/ssh
-sudo chroot /media/iblocker/rootfs
-apt update
-apt install openssh-server -y
-systemctl enable ssh
-vi /etc/ssh/sshd_config and uncomment line PasswordAuthentication yes
-```
-
-4. Change user passwords
-```sudo chroot /media/iblocker/rootfs
-# adduser iblocker
-# usermod -aG sudo iblocker    - add user to sudoers
-exit
-```
-
-5. Enable HDMI logs
-
-Insert card in SBC and power on
-
-The led will be greem, then dark and then permanent green. Another led will blink blue and activitiy on eth port should be visible.
-
-Look for hostname ```rock-4c-plus``` in your router's network to identify the IP (or scan: ```nmap -v -sn 192.168.100.0/24```).
-
-ssh to device and run below commands:
-```
-sudo mkdir -p /etc/default
-sudo vi /etc/default/u-boot 
-``` 
-and add below line:
-```
-U_BOOT_PARAMETERS="console=ttyFIQ0,1500000n8 console=tty1 earlycon loglevel=7 ignore_loglevel rw consoleblank=0 coherent_pool=2M irqchip.gicv3_pseudo_nmi=0 cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory swapaccount=1 kasan=off"
-```
-Re-generate the boot confg:
-```
-sudo u-boot-update
-exit
-```
-and 
-```reboot```
-
------------------------------------//-----------------------------------------
-
-7. Clean the system
-
-ssh to it and run below commands:
-
-```
-sudo apt remove -y kde* plasma* x11* sddm
-sudo apt autoremove --purge -y
-sudo apt clean
-sudo resize2fs /dev/mmcblk1p3   - in case the microSD should be extended to max size
-```
-
-8. Install Docker & Compose
-```
- $ curl -fsSL https://get.docker.com -o get-docker.sh
- $ sudo sh get-docker.sh
- $ sudo apt install docker-compose
-```
-
-9. Change hostname
-```
-sudo hostnamectl set-hostname iblocker3006
-```
------------------------------------//-----------------------------------------
-
-
 ## Install Armbian on Rockpi 4C+
+
+DL the image from https://armbian.com/boards/rockpi-4cplus (Debian 13) 
 
 0. Prepare de microSD card
 
@@ -755,13 +680,13 @@ Create the file system
 ```
 mkfs.ext4 -F /dev/sdb1
 ```
-or use below script (microSD=/dev/sdb) 
+or use below script prepare_Rock_card.sh (microSD=/dev/sdb) 
 
 ```
 #!/bin/bash
 
 DISK="/dev/sdb"
-IMAGE="armbian.img.xz"
+IMAGE="Armbian_community_26.8.0-trunk.170_trixie_ROCK.img.xz"
 
 # Root check
 [[ $EUID -ne 0 ]] && { echo "Run as root!"; exit 1; }
@@ -786,23 +711,15 @@ sync
 echo "Done!"
 ```
 
-1. Download the Debian 13 image from https://armbian.com/boards/rockpi-4cplus
-
-Write it to microSD card:
-``` 
-sudo xzcat armbian.img.xz | sudo dd of=/dev/sdb bs=4M status=progress conv=fsync
-sync
-```
-
-2. Insert the microSD card in SBC, boot and set the user and password
+1. Insert the microSD card in SBC, boot and set the user and password
 
 The ssh is enabled and the eth0 and wlan0 are up un running. Use ```arp -a``` to find out the IP for rockpi-4cplus
 
-3. Install docker and docker compose
+2. Install docker and docker compose
 
-Run the installer
+Run the installer (Armbian_Router_Install_ACCESS.sh)
 
-4. Identify the video cameras
+3. How to identify the camera
 ```
 apt install v4l-utils
 v4l2-ctl --list-devices
