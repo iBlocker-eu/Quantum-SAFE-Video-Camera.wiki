@@ -711,13 +711,13 @@ sync
 echo "Done!"
 ```
 
-1. Insert the microSD card in SBC, boot and set the user and password
+1. Insert the microSD card in SBC, ppower on via button, boot and set the user and password
 
 The ssh is enabled and the eth0 and wlan0 are up un running. Use ```arp -a``` to find out the IP for rockpi-4cplus
 
 2. Install docker and docker compose
 
-Run the installer (Armbian_Router_Install_ACCESS.sh)
+Run the installer (Armbian_Router_Install_ACCESS.sh - modify the iblocker name - e.g. iblocker30106) and reboot
 
 3. How to identify the camera
 ```
