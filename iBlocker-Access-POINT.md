@@ -739,3 +739,94 @@ devices:
   - /dev/v4l/by-id/usb-046d_HD_Pro_Webcam_C920-video-index0:/dev/videoX
 ```
 
+-----------------------------------//-----------------------------------------
+
+## Install Armbian on Raspberry PI
+
+DL the image from https://armbian.com/boards/rpi4b (Minimal / IOT Debian 13) 
+
+0. Prepare de microSD card
+
+ Delete the signatures
+```
+lsblk
+e.g. umount /media/iblocker/armbi_root
+wipefs -a /dev/sdb
+```
+
+Create a new MBR table
+```
+fdisk /dev/sdb
+
+o      # create a new DOS (MBR) table
+n      # new partition
+p      # primary
+1      # partition number
+<Enter> # first secotr
+<Enter> # last sector (whole microSD)
+w      # write and exit
+```
+
+Create the file system
+```
+mkfs.ext4 -F /dev/sdb1
+```
+or use below script prepare_PI_card.sh (microSD=/dev/sdb) 
+
+```
+#!/bin/bash
+
+DISK="/dev/sdb"
+IMAGE="Armbian_26.5.1_Rpi4b_trixie_current_6.18.32_minimal.img.xz"
+
+# Root check
+[[ $EUID -ne 0 ]] && { echo "Run as root!"; exit 1; }
+
+# Disk check
+[[ ! -b "$DISK" ]] && { echo "$DISK does not exist."; exit 1; }
+
+echo "Unmounting partitions..."
+lsblk -nr -o MOUNTPOINT "$DISK" | grep -v '^$' | xargs -r umount
+
+echo "WARNING: All data on $DISK will be erased!"
+read -p "Continue? (yes/no): " confirm
+[[ "$confirm" != "yes" ]] && exit 0
+
+echo "Delete signatures..."
+wipefs -a "$DISK"
+
+echo "Writing Armbian image..."
+xzcat "$IMAGE" | dd of="$DISK" bs=4M status=progress conv=fsync
+
+sync
+echo "Done!"
+```
+
+1. Insert the microSD card in SBC, ppower on via button, boot and set the user and password
+
+The ssh is enabled and the eth0 and wlan0 are up un running. Use ```arp -a``` to find out the IP for rockpi-4cplus
+
+2. Install docker and docker compose
+
+Run the installer (Armbian_Router_Install_ACCESS.sh - modify the iblocker name - e.g. iblocker30106) and reboot
+
+3. How to identify the camera
+```
+apt install v4l-utils
+v4l2-ctl --list-devices
+ls -l /dev/v4l/by-id/
+
+--->
+lrwxrwxrwx 1 root root 12 Jul  7 11:01 usb-046d_HD_Pro_Webcam_C920-video-index0 -> ../../video2
+lrwxrwxrwx 1 root root 12 Jul  7 11:01 usb-046d_HD_Pro_Webcam_C920-video-index1 -> ../../video3
+lrwxrwxrwx 1 root root 12 Jul  7 11:01 usb-HD_USB_Camera_HD_USB_Camera-video-index0 -> ../../video5
+lrwxrwxrwx 1 root root 12 Jul  7 11:01 usb-HD_USB_Camera_HD_USB_Camera-video-index1 -> ../../video6
+
+```
+
+In docker-compose.yml you could add below lines:
+```
+devices:
+  - /dev/v4l/by-id/usb-046d_HD_Pro_Webcam_C920-video-index0:/dev/videoX
+```
+
