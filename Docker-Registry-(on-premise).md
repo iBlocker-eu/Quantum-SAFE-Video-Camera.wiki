@@ -19,6 +19,7 @@ services:
       REGISTRY_AUTH_HTPASSWD_PATH: /auth/htpasswd
 ```
 
+
 ### Config TLS
  ```
 mkdir -p /opt/registry/certs
@@ -44,6 +45,8 @@ docker run --entrypoint htpasswd httpd:2 -Bbn iblocker test1234 > /opt/registry/
 docker-compose up -d
 ```
 
+
+
 ### Test
 Add ```DOCKER_OPTS="--insecure-registry=192.168.178.70:5000"``` in ```/etc/conf.d/docker``` and ```rc-service docker restart```.
  (both registry server=.70 and client (.50).
@@ -51,10 +54,27 @@ Add ```DOCKER_OPTS="--insecure-registry=192.168.178.70:5000"``` in ```/etc/conf.
 Then  ```docker login 192.168.178.70:5000```   # insert user/password: ```iblocker/test1234``` 
 
 
+
 ### Using the registry
 
- # Tag the local image:
+ #### Tag the local image
 
 ```
 docker tag iblocker/qrcode:v2.0.3  192.168.178.70:5000/iblocker/qrcode:v2.0.3
+```
+
+#### Push the image to registry
+```
+docker push 192.168.178.70:5000/iblocker/qrcode:v2.0.3
+```
+
+#### List the content 
+```
+curl -u iblocker:test1234 http://192.168.178.70:5000/v2/_catalog
+ -> {"repositories":["iblocker/qrcode","iblocker/vpn"]}```
+
+#### Image details
+```
+curl -u iblocker:Test*1234 http://192.168.178.70:5000/v2/iblocker/qrcode/tags/list
+ -> {"name":"iblocker/qrcode","tags":["v2.0.3"]}
 ```
