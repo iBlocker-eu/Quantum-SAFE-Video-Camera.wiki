@@ -832,7 +832,7 @@ In docker-compose.yml you could add below lines:
 devices:
   - /dev/v4l/by-id/usb-046d_HD_Pro_Webcam_C920-video-index0:/dev/videoX
 ```
-docker-composeyml example:
+docker-compose.yml example:
 
 ```
 services:
@@ -875,7 +875,6 @@ services:
   monitor:
     image: iblocker/monitor:v2.0.5
     container_name: monitor
-#    privileged: true
     ports:
       - "9090:9090"
       - "3000:3000"
@@ -908,7 +907,6 @@ services:
     - NET_ADMIN
     - NET_RAW
     network_mode: "host"
-##    privileged: true
     logging:
       options: 
         max-size: "100m"
