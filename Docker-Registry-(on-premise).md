@@ -50,6 +50,19 @@ docker-compose up -d
 Add ```DOCKER_OPTS="--insecure-registry=192.168.178.70:5000"``` in ```/etc/conf.d/docker``` and ```rc-service docker restart```.
  (both registry server=.70 and client .50).
 
+Or add it in /etc/docker/daemon.json:
+
+```
+{
+  "iptables" : false,
+   "insecure-registries": [
+    "192.168.178.70:5000"
+  ],
+  "ip6tables" : false,
+  "firewall-backend": "nftables"
+}
+```
+
 Then  ```docker login 192.168.178.70:5000```   # insert user/password: ```iblocker/test1234``` 
 
 
