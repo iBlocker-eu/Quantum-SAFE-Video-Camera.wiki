@@ -31,7 +31,7 @@ mkdir -p /opt/registry/certs
 
 
 Add the certifcate on every machine which should use the registry (.55) 
-   from .70 to client .55:    ```scp /opt/registry/certs/domain.crt iblocker@192.168.178.55:/home/iblocker```
+  ```scp /opt/registry/certs/domain.crt iblocker@192.168.178.55:/home/iblocker```
  
    On client .55: ```nv /home/iblocker/domain.crt /etc/docker/certs.d/192.168.178.70:5000
    rc-service  docker restart```
