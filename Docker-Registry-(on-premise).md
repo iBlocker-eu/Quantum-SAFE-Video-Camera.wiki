@@ -50,3 +50,11 @@ Add ```DOCKER_OPTS="--insecure-registry=192.168.178.70:5000"``` in ```/etc/conf.
 
 Then  ```docker login 192.168.178.70:5000```   # insert user/password: ```iblocker/test1234``` 
 
+
+### Using the registry
+
+ # Tag the local image:
+
+```
+docker tag iblocker/qrcode:v2.0.3  192.168.178.70:5000/iblocker/qrcode:v2.0.3
+```
