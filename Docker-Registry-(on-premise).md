@@ -19,12 +19,6 @@ services:
       REGISTRY_AUTH_HTPASSWD_PATH: /auth/htpasswd
 ```
 
-### Create users file
-```
-mkdir -p /opt/registry/auth
-docker run --entrypoint htpasswd httpd:2 -Bbn iblocker Test*1234 > /opt/registry/auth/htpasswd
-```
-
 ### Config TLS
  ```
 mkdir -p /opt/registry/certs
@@ -40,3 +34,19 @@ Add the certifcate on every machine which should use the registry (.55)
  
    On client .55: ```nv /home/iblocker/domain.crt /etc/docker/certs.d/192.168.178.70:5000
    rc-service  docker restart```
+
+
+
+### Create users file
+```
+mkdir -p /opt/registry/auth
+docker run --entrypoint htpasswd httpd:2 -Bbn iblocker test1234 > /opt/registry/auth/htpasswd
+docker-compose up -d
+```
+
+### Test
+Add ```DOCKER_OPTS="--insecure-registry=192.168.178.70:5000"``` in ```/etc/conf.d/docker``` and ```rc-service docker restart```.
+ (both registry server=.70 and client (.50).
+
+Then  ```docker login 192.168.178.70:5000```   # insert user/password: ```iblocker/test1234``` 
+
