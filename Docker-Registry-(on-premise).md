@@ -71,7 +71,8 @@ docker push 192.168.178.70:5000/iblocker/qrcode:v2.0.3
 #### List the content 
 ```
 curl -u iblocker:test1234 http://192.168.178.70:5000/v2/_catalog
- -> {"repositories":["iblocker/qrcode","iblocker/vpn"]}```
+ -> {"repositories":["iblocker/qrcode","iblocker/vpn"]}
+```
 
 #### Image details
 ```
