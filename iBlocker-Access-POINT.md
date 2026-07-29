@@ -810,6 +810,7 @@ The ssh is enabled and the eth0 and wlan0 are up un running. Use ```arp -a``` to
 
 Run the installer (Armbian_Router_Install_ACCESS.sh - modify the iblocker name - e.g. iblocker30106) and reboot
 
+
 3. How to identify the camera
 ```
 apt install v4l-utils
@@ -823,10 +824,127 @@ lrwxrwxrwx 1 root root 12 Jul  7 11:01 usb-HD_USB_Camera_HD_USB_Camera-video-ind
 lrwxrwxrwx 1 root root 12 Jul  7 11:01 usb-HD_USB_Camera_HD_USB_Camera-video-index1 -> ../../video6
 
 ```
+* The cameras are identified automatically at boot time. Condition is to have the USB cables inserted before reboot.
+
 
 In docker-compose.yml you could add below lines:
 ```
 devices:
   - /dev/v4l/by-id/usb-046d_HD_Pro_Webcam_C920-video-index0:/dev/videoX
 ```
+docker-composeyml example:
 
+```
+services:
+  motion:
+    image: iblocker/motionq:v2.0.14
+    ports:
+    - "8081:8081"
+    - "8082:8082"
+    - "8083:8083"
+    - "8084:8084"
+    - "2022:2022"
+    volumes:
+    - /etc/resolv.conf:/etc/resolv.conf
+    - /etc/nftables.conf:/etc/nftables.nft
+    - /opt/IB/MOTION:/opt/IB/MOTION
+    - /opt/IB/motion.conf:/usr/local/etc/motion/motion.conf
+    - /opt/IB/camera1.conf:/usr/local/etc/motion/camera1.conf
+    - /opt/IB/camera2.conf:/usr/local/etc/motion/camera2.conf    
+    - /opt/IB/camera3.conf:/usr/local/etc/motion/camera3.conf
+    - /opt/IB/camera4.conf:/usr/local/etc/motion/camera4.conf
+    - /etc/localtime:/etc/localtime:ro
+    - /etc/timezone:/etc/timezone:ro
+    - /dev:/dev
+    - /opt/IB/ssh_config:/opt/oqs-ssh/ssh_config
+    device_cgroup_rules:
+      - 'c 81:* rmw'
+    group_add:
+      - video
+    container_name: motion
+    uts: host
+    command:
+    - "hostname"
+    logging:
+      options: 
+        max-size: "100m"
+    restart: always
+    entrypoint: "./entrypoint.sh"
+
+
+  monitor:
+    image: iblocker/monitor:v2.0.5
+    container_name: monitor
+#    privileged: true
+    ports:
+      - "9090:9090"
+      - "3000:3000"
+      - "9100:9100"
+      - "9115:9115"
+    volumes:
+      - /opt/IB/grafana.ini:/etc/grafana.ini
+      - /opt/IB/prometheus.yml:/etc/prometheus/prometheus.yml
+      - /opt/IB/blackbox.yml:/etc/prometheus/blackbox.yml
+      - /sys/fs/cgroup:/rootfs/sys/fs/cgroup
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    restart: always
+    uts: host    
+    logging:
+      options: 
+        max-size: "100m"
+    command:
+    - "hostname"
+    entrypoint: "./docker-entrypoint.sh"
+
+
+  access:
+    container_name: access
+    uts: host
+    command:
+    - "hostname"
+    image: iblocker/access:v2.0.7
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    network_mode: "host"
+##    privileged: true
+    logging:
+      options: 
+        max-size: "100m"
+    volumes:
+    - /etc/nftables.conf:/etc/nftables.nft
+    - /opt/IB/hostapd.conf:/etc/hostapd/hostapd.conf
+    - /etc/localtime:/etc/localtime:ro
+    - /etc/timezone:/etc/timezone:ro
+    restart: always
+    entrypoint: "./docker-entrypoint.sh"
+
+  motionqs:
+    image: iblocker/motionqs:v2.0.7
+    cap_add:
+    - SYS_ADMIN
+    security_opt:
+    - seccomp:unconfined
+    ports:
+    - "30101:30101"
+    - "30103:30103"
+    - "30105:30105"
+    - "30107:30107"
+    - "30109:30109"
+    - "30111:30111"
+    - "2022:2022"
+    volumes:
+    - /opt/IB/authorized_keys:/opt/oqs-ssh/authorized_keys
+    - /opt/IB/sshd_config:/opt/oqs-ssh/sshd_config
+    - /etc/localtime:/etc/localtime:ro
+    - /etc/timezone:/etc/timezone:ro
+    - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    container_name: motionqs
+    uts: host
+    command:
+    - "hostname"
+    restart: unless-stopped
+    entrypoint: "./entrypoint.sh"
+
+```
