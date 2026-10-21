@@ -649,6 +649,54 @@ E.g.
 ```
 
 -----------------------------------//-----------------------------------------
+## NFTABLES
+
+/etc/nftables.nft below:
+
+```
+#!/usr/sbin/nft -f
+flush ruleset
+#define home_ip = w.x.y.z
+#define wan_if = eth0
+#define dck_web_if = wlan0
+#define server_ip = a.b.c.d
+table inet filter {
+        chain input {
+                type filter hook input priority filter; policy drop;
+                iifname lo accept;
+                ct state established,related accept
+                ct state invalid drop;
+                icmp type echo-request counter limit rate 1/second accept;
+                tcp dport ssh accept;
+                ip6 nexthdr icmpv6 accept;
+                tcp dport { http, https } accept;
+                tcp dport 8081 accept;                 
+                tcp dport 8082 accept;
+                tcp dport 8083 accept;
+                tcp dport 8084 accept;
+                tcp dport 3000 accept;
+                tcp dport 9100 accept;
+                tcp dport 2022 accept;
+        }
+        chain forward {
+                type filter hook forward priority filter; policy accept;
+                ct state established,related accept
+                ct state invalid drop;
+                ether saddr { 11:22:33:44:55:66 } oifname eth0 drop;
+                iifname wlan0 accept;
+        }
+        chain output {
+                type filter hook output priority filter; policy accept;
+        }
+        chain postrouting {
+                type nat hook postrouting priority srcnat; policy accept;
+                oifname eth0 masquerade;
+        }
+}
+```
+Commands:  ```nft -f /etc/nftables.nft, nft list tables, nft list table inet filter```
+
+-----------------------------------//-----------------------------------------
 
 ## Install Armbian on Rockpi 4C+
 
@@ -711,7 +759,7 @@ sync
 echo "Done!"
 ```
 
-1. Insert the microSD card in SBC, ppower on via button, boot and set the user and password
+1. Insert the microSD card in SBC, power on via button, boot and set the user and password. An ```apt update``` followed by ```apt upgrade``` and ```reboot``` is recommended.
 
 The ssh is enabled and the eth0 and wlan0 are up un running. Use ```arp -a``` to find out the IP for rockpi-4cplus
 
