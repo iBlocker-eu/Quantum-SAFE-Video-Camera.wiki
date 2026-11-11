@@ -4,6 +4,8 @@
 
 2. Write it to your microSD card as below:
 
+sudo umount /dev/sdb*
+
 ```sudo dd if=iBlocker-k3s.img of=/dev/sdb bs=4M conv=fsync  status=progress```
 
 3. Insert the microSD card in your iBlocker device. After boot please check:
