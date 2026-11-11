@@ -4,7 +4,8 @@
 
 3. Insert the microSD card in your iBlocker device. After boot please check:
 
-```kubectl get all -A
+```
+kubectl get all -A
 NAMESPACE     NAME                                          READY   STATUS      RESTARTS       AGE
 kube-system   pod/coredns-577d995dff-6xczl                  1/1     Running     2 (59m ago)    3h10m
 kube-system   pod/helm-install-gateway-api-crd-bn887        0/1     Completed   0              3h10m
