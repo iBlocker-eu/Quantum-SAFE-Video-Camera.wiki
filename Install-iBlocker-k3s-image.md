@@ -1,4 +1,8 @@
-0. Image created with: ```sudo dd if=/dev/sdb of=iBlocker-k3s.img bs=4M conv=fsync  status=progress```
+0. Image created with: 
+
+```sudo umount /dev/sdb*``
+
+```sudo dd if=/dev/sdb of=iBlocker-k3s.img bs=4M conv=fsync  status=progress```
 
 1. Download the iBlocker-k3s.img from http://www.2transfer.eu/iblocker/camera/iBlocker-k3s.img
 
