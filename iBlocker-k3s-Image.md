@@ -1,1 +1,0 @@
-Alpine Linux 3.24 plus k3s
