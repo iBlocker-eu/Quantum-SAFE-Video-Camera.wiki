@@ -1,5 +1,7 @@
 1. Download the iBlocker-k3s.img from http://www.2transfer.eu/iblocker/camera/iBlocker-k3s.img
+
 2. Write it to your microSD card as below:
+
 ```sudo dd if=iBlocker-k3s.img of=/dev/sdb bs=4M conv=fsync  status=progress```
 
 3. Insert the microSD card in your iBlocker device. After boot please check:
