@@ -1,3 +1,5 @@
+0. Image created with: sudo dd if=/dev/sdb of=iBlocker-k3s.img bs=4M conv=fsync  status=progress
+
 1. Download the iBlocker-k3s.img from http://www.2transfer.eu/iblocker/camera/iBlocker-k3s.img
 
 2. Write it to your microSD card as below:
