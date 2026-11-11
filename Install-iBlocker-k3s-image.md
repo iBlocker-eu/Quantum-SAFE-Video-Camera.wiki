@@ -1,6 +1,6 @@
 0. Image created with: 
 
-```sudo umount /dev/sdb*``
+```sudo umount /dev/sdb*```
 
 ```sudo dd if=/dev/sdb of=iBlocker-k3s.img bs=4M conv=fsync  status=progress```
 
