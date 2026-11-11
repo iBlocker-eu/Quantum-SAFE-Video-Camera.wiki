@@ -48,4 +48,37 @@ kube-system   job.batch/helm-install-gateway-api-crd   Complete   1/1           
 kube-system   job.batch/helm-install-traefik           Complete   1/1           3m29s      3h10m
 kube-system   job.batch/helm-install-traefik-crd       Complete   1/1           2m44s      3h10m
 ```
+4. Check the microSD card:
 
+```
+lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT
+NAME         SIZE FSTYPE MOUNTPOINT
+mmcblk0      3.7G        
+├─mmcblk0p1  300M vfat   /boot
+└─mmcblk0p2  1.6G ext4   /
+```
+
+5. Extend the size to maximum remaining space:
+
+```
+apk add parted e2fsprogs
+(1/1) Installing parted (3.7-r0)
+Executing busybox-1.37.0-r31.trigger
+OK: 455.6 MiB in 267 packages
+
+# parted /dev/mmcblk0 print
+Model: SD USD (sd/mmc)
+Disk /dev/mmcblk0: 4025MB
+Sector size (logical/physical): 512B/512B
+Partition Table: msdos
+Disk Flags: 
+
+Number  Start   End     Size    Type     File system  Flags
+ 1      1049kB  316MB   315MB   primary  fat32        boot, lba
+ 2      316MB   2003MB  1687MB  primary  ext4
+
+# parted /dev/mmcblk0 resizepart 2 100%
+
+# reboot
+
+```
