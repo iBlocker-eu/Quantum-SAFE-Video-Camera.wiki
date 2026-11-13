@@ -822,137 +822,32 @@ mkfs.ext4 -F /dev/sdb1
 or use below script prepare_PI_card.sh (microSD=/dev/sdb) 
 
 ```
-
-
-
-
-DOCKER BASED iBlokcer
-1. Card preparation:
-Connect the card to Ubuntu and launch ./prepare_PI_Alpine_card.sh
-
-2. Boot iBlocker from the card and # setup-alpine
-https://github.com/iBlocker-eu/Quantum-SAFE-Video-Camera/wiki/iBlocker-Access-POINT
-
-
-
-
-
-#!/bin/bash
-set -Eeuo pipefail
+!/bin/bash
 
 DISK="/dev/sdb"
-IMAGE="alpine-rpi-3.24.3-aarch64.tar.gz"
-BOOT_SIZE="300MiB"
+IMAGE="Armbian_26.5.1_Rpi4b_trixie_current_6.18.32_minimal.img.xz"
 
 # Root check
-if [[ $EUID -ne 0 ]]; then
-    echo "Run the script as root!"
-    exit 1
-fi
+[[ $EUID -ne 0 ]] && { echo "Run as root!"; exit 1; }
 
-# Disk and archive checks
-if [[ ! -b "$DISK" ]]; then
-    echo "Disk $DISK does not exist. EXIT!!!"
-    exit 1
-fi
+# Disk check
+[[ ! -b "$DISK" ]] && { echo "$DISK does not exist."; exit 1; }
 
-if [[ ! -f "$IMAGE" ]]; then
-    echo "Archive $IMAGE does not exist. EXIT!!!"
-    exit 1
-fi
+echo "Unmounting partitions..."
+lsblk -nr -o MOUNTPOINT "$DISK" | grep -v '^$' | xargs -r umount
 
-# Required commands
-for cmd in parted mkfs.vfat mkfs.ext4 lsblk \
-           wipefs mount umount tar partprobe; do
-    command -v "$cmd" >/dev/null 2>&1 || {
-        echo "Lipseste comanda: $cmd"
-        exit 1
-    }
-done
+echo "WARNING: All data on $DISK will be erased!"
+read -p "Continue? (yes/no): " confirm
+[[ "$confirm" != "yes" ]] && exit 0
 
-echo "WARNING: data from $DISK will be deleted!"
-lsblk "$DISK"
-read -r -p "Write YES to continue: " confirm
-[[ "$confirm" == "YES" ]] || exit 0
+echo "Delete signatures..."
+wipefs -a "$DISK"
 
-# Unmount all mounted partitions belonging to the disk
-while read -r part; do
-    [[ -n "$part" ]] || continue
-    while read -r mountpoint; do
-        [[ -n "$mountpoint" ]] || continue
-        umount "$mountpoint"
-    done < <(findmnt -rn -S "$part" -o TARGET)
-done < <(lsblk -lnpo NAME "$DISK" | tac)
-
-# Temporary mount directory
-MNT=$(mktemp -d)
-cleanup() {
-    mountpoint -q "$MNT" && umount "$MNT" || true
-    mountpoint -q "$MNT/rototfs" && umount "$MNT/rootfs" || true
-    rmdir "$MNT/rootfs" "$MNT" 2>/dev/null || true
-}
-trap cleanup EXIT
-
-echo "Delete existent signatures..."
-wipefs -af "$DISK"
-
-echo "Create MBR..."
-parted -s "$DISK" mklabel msdos
-
-echo "Create partitition FAT32 of 300 MiB..."
-parted -s "$DISK" mkpart primary fat32 1MiB "$BOOT_SIZE"
-parted -s "$DISK" set 1 boot on
-
-echo "Create partition ext4 - rest of the disksize..."
-parted -s "$DISK" mkpart primary ext4 "$BOOT_SIZE" 100%
-
-partprobe "$DISK"
-udevadm settle
-
-# Determine partition device names
-if [[ "$DISK" =~ [0-9]$ ]]; then
-    PART1="${DISK}p1"
-    PART2="${DISK}p2"
-else
-    PART1="${DISK}1"
-    PART2="${DISK}2"
-fi
-
-# Wait for partition devices
-for part in "$PART1" "$PART2"; do
-    for i in {1..10}; do
-        [[ -b "$part" ]] && break
-        sleep 1
-    done
-    [[ -b "$part" ]] || {
-        echo "Partitia $part nu a aparut."
-        exit 1
-    }
-done
-
-echo "Formating FAT32..."
-mkfs.vfat -F 32 -n ALPINE_BOOT "$PART1"
-
-echo "Formating ext4..."
-mkfs.ext4 -F -L ALPINE_ROOT "$PART2"
-
-echo "Mount partitition FAT32..."
-mount "$PART1" "$MNT"
-
-echo "Extract archive Alpine on FAT32..."
-tar -xzvf "$IMAGE" -C "$MNT"
+echo "Writing Armbian image..."
+xzcat "$IMAGE" | dd of="$DISK" bs=4M  conv=fsync
 
 sync
-umount "$MNT"
-
-echo "Boot files installation completed."
-echo
-echo "Created partitions:"
-lsblk -f "$DISK"
-echo
-echo "WARNING: The ext4 partition is formatted, but it does not contain"
-echo "an Alpine root filesystem. This must be installed separately"
-echo "if the archive contains only the boot files."
+echo "Done!"
 ```
 
 1. Insert the microSD card in SBC, ppower on via button, boot and set the user and password
