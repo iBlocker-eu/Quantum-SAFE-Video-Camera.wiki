@@ -65,7 +65,7 @@ mmcblk0      3.7G
 5. Extend the size to maximum remaining space:
 
 ```
-apk add parted e2fsprogs e2fsprogs-extra
+# apk add parted e2fsprogs e2fsprogs-extra
 (1/1) Installing parted (3.7-r0)
 Executing busybox-1.37.0-r31.trigger
 OK: 455.6 MiB in 267 packages
