@@ -55,7 +55,7 @@ kube-system   job.batch/helm-install-traefik-crd       Complete   1/1           
 4. Check the microSD card:
 
 ```
-lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT
+# lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT
 NAME         SIZE FSTYPE MOUNTPOINT
 mmcblk0      3.7G        
 ├─mmcblk0p1  300M vfat   /boot
