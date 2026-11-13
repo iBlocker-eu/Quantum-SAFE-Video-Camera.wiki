@@ -83,10 +83,8 @@ Number  Start   End     Size    Type     File system  Flags
 
 # parted /dev/mmcblk0 resizepart 2 100%
 
-# reboot
-
 # resize2fs /dev/mmcblk0p2
 
-
+# reboot
 
 ```
