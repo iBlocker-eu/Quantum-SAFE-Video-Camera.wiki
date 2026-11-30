@@ -391,3 +391,11 @@ INFO [07-13|10:38:55] Envelope encryption state                logger=secrets en
 Admin password changed successfully ✔
 ```
 -----------//-------------
+
+## Add Dashboard Variable
+
+After Dashboad import, in case of ```Error: Datasource $DS_Prometheus not found```, add a variable as below:
+
+Data source (Settings → Variables → New → Type: Data source → Type: Prometheus) named exactly ```DS_PROMETHEUS```
+
+-----------//-------------
